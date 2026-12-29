@@ -573,7 +573,7 @@ async function moBanDo(){
     dm:{type:'vector',tiles:[dem.contourProtocolUrl({thresholds:{11:[100,500],12:[50,250],13:[20,100],14:[10,50],15:[5,25]},elevationKey:'ele',levelKey:'level',contourLayer:'c'})],maxzoom:15}},
     layers:[{id:'nen',type:'background',paint:{'background-color':'#16301f'}},{id:'vt',type:'raster',source:'vt'},
     {id:'dm',type:'line',source:'dm','source-layer':'c',layout:{visibility:B.dm?'visible':'none'},paint:{'line-color':'#fff','line-opacity':['match',['get','level'],1,.85,.5],'line-width':['match',['get','level'],1,1.6,.8]}},
-    {id:'duong',type:'raster',source:'duong',layout:{visibility:B.nhan?'visible':'none'}},{id:'ten',type:'raster',source:'ten',layout:{visibility:B.nhan?'visible':'none'}}]}});
+    {id:'duong',type:'raster',source:'duong',maxzoom:18.2,layout:{visibility:B.nhan?'visible':'none'}},{id:'ten',type:'raster',source:'ten',maxzoom:18.2,layout:{visibility:B.nhan?'visible':'none'}}]}});
   lePad();apKB();ganKim();map.on('zoom',()=>{if(document.activeElement!==$('rZ')||!keoZ)$('rZ').value=map.getZoom()});$('rZ').value=B.z;
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');
   map.on('load',()=>{san=true;const at=document.querySelector('#map .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}map.addSource('lb',{type:'image',url:anhLB(),coordinates:goc4()});map.addLayer({id:'lb',type:'raster',source:'lb',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}});
@@ -612,7 +612,7 @@ function boAnh(){if(!anhG)return;map.removeLayer('anhG');map.removeSource('anhG'
 $('bAnhG').onclick=()=>{if(anhG)boAnh();else $('fAnhG').click()};$('fAnhG').onchange=e=>{chenAnh(e.target.files[0]);e.target.value=''};
 addEventListener('paste',e=>{if(tab!=='BD')return;const f=[...e.clipboardData.files].find(f=>/^image/.test(f.type));if(f){e.preventDefault();chenAnh(f)}});
 function lePad(){const H=$('tBD').clientHeight;if(!H)return;const t=$('bdTren').offsetTop+$('bdTren').offsetHeight,b=$('duoi').offsetHeight,g=H-t-b;pad={top:t,bottom:b};if(map)map.setPadding({top:t,bottom:b,left:0,right:0});const c=document.querySelector('.cot'),y=c.offsetTop+c.offsetHeight+6;$('tBD').style.setProperty('--tt',y+'px');$('tBD').style.setProperty('--th',Math.max(80,Math.min(300,H-b-y-20))+'px')}
-const banKinh=()=>{if(ghim)return ghim.r*S.bd.co/ghim.co;const c=map.getContainer(),px=Math.min(c.clientWidth,Math.max(200,c.clientHeight-pad.top-pad.bottom))/2*S.bd.co/100;return px*40075016.7*Math.cos(map.getCenter().lat*RD)/(512*2**map.getZoom())};
+const banKinh=()=>{if(ghim)return ghim.r*S.bd.co/ghim.co;const c=map.getContainer(),px=Math.min(c.clientWidth,Math.max(200,c.clientHeight-pad.top-pad.bottom)*.83)/2*S.bd.co/100;return px*40075016.7*Math.cos(map.getCenter().lat*RD)/(512*2**map.getZoom())};
 const huongThat=()=>d360((ghim?ghim.b:map.getBearing())+le);
 const docBD=()=>r1(huongThat()-doTu());
 let anhCu='',anhK='';
