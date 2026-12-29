@@ -42,7 +42,7 @@ nav svg,.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-widt
 <style>
 #tLB{padding:8px 0;justify-content:space-between;align-items:center}
 #san{position:relative;--d:min(100vw - 14px,100dvh - var(--st) - var(--sb) - 412px,720px);width:var(--d);height:var(--d);touch-action:none;flex:none}
-#san.to{overflow:hidden}#xoay{position:absolute;inset:0;transition:none}#san.to #phong{transform:scale(2);transform-origin:50% 1%}#phong{position:absolute;inset:0}
+#tLB{overflow:hidden;touch-action:none}#tLB>.doc,#tLB>.ttin,#tLB>.hang{position:relative;z-index:2}#phong{position:absolute;inset:0;transform-origin:0 0}#kim path{stroke-width:calc(var(--sw,.9px)/var(--z,1))}
 #cLB{width:100%;height:100%;display:block;will-change:transform;border-radius:50%;box-shadow:0 6px 26px #0007}
 #kim{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
 #tb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
@@ -57,8 +57,8 @@ nav svg,.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-widt
 </style>
 <section id="tLB">
  <div class="doc"><b id="lH"></b><span id="lHd"></span><i id="lHm"></i></div>
- <div id="san"><div id="phong"><canvas id="cLB"></canvas><div id="tb"></div></div>
- <svg id="kim" viewBox="0 0 200 200"><path d="M100 -7V207M-1 100H201" stroke="#E5121A" stroke-width=".9"/><path d="M100 -9l-6 8h12z" fill="#E5121A"/><path d="M92 207h16" stroke="#E5121A" stroke-width="1.4"/><g id="bot"><circle cx="100" cy="100" r="3.4" fill="#22B14C" fill-opacity=".75" stroke="#fff" stroke-width=".7"/></g></svg></div>
+ <div id="san"><div id="phong"><canvas id="cLB"></canvas><div id="tb"></div>
+ <svg id="kim" viewBox="0 0 200 200"><path d="M100 -7V207M-1 100H201" stroke="#E5121A" stroke-width=".9"/><path d="M100 -9l-6 8h12z" fill="#E5121A" style="stroke:none"/><path d="M92 207h16" stroke="#E5121A" style="--sw:1.4px"/><g id="bot"><circle cx="100" cy="100" r="3.4" fill="#22B14C" fill-opacity=".75" stroke="#fff" stroke-width=".7"/></g></svg></div></div>
  <div class="doc"><span id="lTd"></span><i id="lTm"></i><b id="lT"></b></div>
  <div class="ttin" id="lQ"></div>
  <div class="hang"><button class="nut" id="bCB">Bật cảm biến</button><button class="nut phu" id="bKhoa" hidden>Khoá</button><button class="nut phu" id="bTo" aria-pressed="false">Phóng to</button><button class="nut phu" id="bDo">Nhập độ</button></div>
@@ -443,9 +443,9 @@ function doiMat(){luu();$('mats').querySelectorAll('button').forEach(b=>b.setAtt
 function htmlTB(h){const T=tinhBan(S.van,h,S.the),v=n=>n===S.van?' class="v"':'';return`<div class="tb">${luoi(h).map(c=>`<div${c===T.ch?' class="hg"':''}><s${v(T.S.ban[c])}>${T.S.ban[c]}</s><s${v(T.H.ban[c])}>${T.H.ban[c]}</s><u>${T.vb[c]}</u></div>`).join('')}</div>`}
 
 /* ---- THẺ LA BÀN ---- */
-let khoa=false,cb=false,dangTo=false,tbK='';
+let khoa=false,cb=false,tbK='',Z=1,zx=0,zy=0;
 function veLB(){const w=$('san').clientWidth;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);
-  const o=veLaBan($('cLB'),{px:Math.min(2400,Math.round(w*dpr*(dangTo?2:1.25))),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:.72});
+  const o=veLaBan($('cLB'),{px:Math.min(3400,Math.round(w*dpr*Math.max(1.25,Z))),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:.72});
   $('tb').hidden=!S.tb;const c=w*o.trong*.985*.735;$('tb').style.width=c+'px';$('tb').style.fontSize=c/3*.27+'px';tbK='';dat(S.h)}
 function dat(h){S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=docSon(t);if(tab==='LB')Hdang=d;
   $('cLB').style.transform=`rotate(${-d}deg)`;
@@ -460,9 +460,24 @@ function dat(h){S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=docSon(t);if(tab
   const k=[a.i,S.van,S.the].join();if(k!==tbK){tbK=k;$('tb').innerHTML=htmlTB(d)}
   luu()}
 /* kéo tay */
-{let g=null;const goc=e=>{const r=$('san').getBoundingClientRect();return dangTo?-(e.clientX-r.left)/r.width*52:Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY)*180/Math.PI};
-$('san').onpointerdown=e=>{if(cb&&!khoa)return;g=[goc(e),S.h];try{$('san').setPointerCapture(e.pointerId)}catch(_){}};
-$('san').onpointermove=e=>{if(g)dat(dangTo?g[1]+(goc(e)-g[0]):g[1]-lech(goc(e),g[0]))};$('san').onpointerup=$('san').onpointercancel=()=>g=null}
+{let g=null;const ngon=new Map(),goc=e=>{const r=$('san').getBoundingClientRect(),c=Z*r.width/2;return Math.atan2(e.clientX-r.left-zx-c,-(e.clientY-r.top-zy-c))*180/Math.PI};let hai=null;
+const doHai=()=>{const[a,b]=[...ngon.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.hypot(a[0]-b[0],a[1]-b[1])}};
+$('tLB').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ngon.set(e.pointerId,[e.clientX,e.clientY]);if(ngon.size===2){g=null;hai=doHai();return}if($('san').contains(e.target)&&!(cb&&!khoa)){g=[goc(e),S.h];try{$('san').setPointerCapture(e.pointerId)}catch(_){}}});
+$('tLB').addEventListener('pointermove',e=>{if(ngon.has(e.pointerId))ngon.set(e.pointerId,[e.clientX,e.clientY]);if(hai&&ngon.size===2){const n=doHai();if(hai.d>8)phong(n.d/hai.d,n.x,n.y,n.x-hai.x,n.y-hai.y);hai=n}else if(g)dat(g[1]-lech(goc(e),g[0]))});
+const buong=e=>{ngon.delete(e.pointerId);g=null;hai=null};for(const t of['pointerup','pointercancel'])addEventListener(t,buong);
+self.__ngon=ngon}
+/* phóng to thu nhỏ quanh con trỏ */
+let zHen;
+function datZ(){const w=$('san').clientWidth,k=(v)=>Math.max(w-Z*w,Math.min(0,v));if(Z<1.02){Z=1}zx=k(zx);zy=k(zy);const st=`translate(${zx}px,${zy}px) scale(${Z})`;$('phong').style.transform=Z===1?'':st;$('phong').style.setProperty('--z',Z);
+  $('bTo').textContent=Z>1?'Thu nhỏ':'Phóng to';$('bTo').setAttribute('aria-pressed',Z>1);if(Z===1)$('san').classList.remove('to');clearTimeout(zHen);zHen=setTimeout(()=>{if(tab==='LB')veLB()},160)}
+function phong(f,x,y,dx=0,dy=0){const r=$('san').getBoundingClientRect(),n=Math.max(1,Math.min(8,Z*f)),px=x-r.left,py=y-r.top;f=n/Z;zx=px-(px-zx)*f+dx;zy=py-(py-zy)*f+dy;Z=n;$('san').classList.remove('to');datZ()}
+/* bàn di chuột: chụm hai ngón (Chrome gửi wheel + ctrlKey, Safari gửi gesture) hoặc vuốt lên xuống */
+const heSo=e=>Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode===1?16:1)))*(e.ctrlKey?.012:.004));
+$('tLB').addEventListener('wheel',e=>{e.preventDefault();if(Z>1&&!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){zx-=e.deltaX;datZ()}else phong(heSo(e),e.clientX,e.clientY)},{passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+{let s0=1;const cham=()=>self.__ngon.size>0||navigator.maxTouchPoints>1;
+addEventListener('gesturestart',e=>{e.preventDefault();s0=1},{passive:false});
+addEventListener('gesturechange',e=>{e.preventDefault();if(cham())return;const f=e.scale/s0;s0=e.scale;if(tab==='LB')phong(f,e.clientX,e.clientY);else if(tab==='MB')phongNha(f,e.clientX,e.clientY);else if(tab==='BD'&&map){const r=map.getContainer().getBoundingClientRect();map.easeTo({zoom:map.getZoom()+Math.log2(f),around:map.unproject([e.clientX-r.left,e.clientY-r.top]),duration:0})}},{passive:false})}
 /* cảm biến */
 let hx=null,hy=null,laAbs=false,cuoi=0;
 function nhanCB(e){
@@ -488,7 +503,7 @@ async function batCB(){
   setTimeout(()=>{if(!cb)$('lTin').textContent=tin},2500)}
 $('bCB').onclick=batCB;$('bot').style.display='none';
 $('bKhoa').onclick=()=>{khoa=!khoa;$('bKhoa').textContent=khoa?'Mở khoá':'Khoá';$('bKhoa').classList.toggle('bat',khoa)};
-$('bTo').onclick=()=>{dangTo=!dangTo;$('san').classList.toggle('to',dangTo);$('bTo').setAttribute('aria-pressed',dangTo);$('bTo').textContent=dangTo?'Thu nhỏ':'Phóng to';veLB()};
+$('bTo').onclick=()=>{const w=$('san').clientWidth;if(Z>1){Z=1;zx=zy=0}else{Z=2;zx=-w/2;zy=0;$('san').classList.add('to')}datZ()};
 
 /* ---- hộp thoại ---- */
 const dl=$('dl');dl.onclick=e=>{if(e.target===dl)dl.close()};
@@ -540,7 +555,7 @@ async function moBanDo(){
   map.on('load',()=>{san=true;const at=document.querySelector('#map .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}map.addSource('lb',{type:'image',url:anhLB(),coordinates:goc4()});map.addLayer({id:'lb',type:'raster',source:'lb',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}});
     map.addSource('truc',{type:'geojson',data:trucGJ()});map.addLayer({id:'truc',type:'line',source:'truc',layout:{'line-cap':'round'},paint:{'line-color':'#FF2A33','line-width':['get','w']}});
     veDiem();capBD()});
-  map.on('move',capBD);map.on('moveend',()=>{const c=map.getCenter();Object.assign(B,{c:[c.lng,c.lat],z:map.getZoom(),b:map.getBearing()});luu()});
+  map.scrollZoom.setZoomRate(1/60);map.on('move',capBD);map.on('moveend',()=>{const c=map.getCenter();Object.assign(B,{c:[c.lng,c.lat],z:map.getZoom(),b:map.getBearing()});luu()});
   const canTam=()=>{const e=map.getTerrain()?map.queryTerrainElevation(map.getCenter()):0;if(e!==null&&Math.abs(e-map.getCenterElevation())>1&&!map.isMoving())map.setCenterElevation(e)};map.on('idle',canTam);map.on('moveend',()=>setTimeout(canTam,0));
   map.on('click',e=>{if(!datDiem)return;S.diem.push({t:datDiem,p:[e.lngLat.lng,e.lngLat.lat]});datDiem=null;$('mTin').textContent='';luu();veDiem()});
 }
@@ -618,7 +633,8 @@ $('fAnh').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(
 {const p=new Map(),k=$('khung');let c=null;const tt=()=>{const a=[...p.values()];return a.length<2?{x:a[0][0],y:a[0][1],d:0}:{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}};
 k.onpointerdown=e=>{p.set(e.pointerId,[e.clientX,e.clientY]);try{k.setPointerCapture(e.pointerId)}catch(_){}c=tt()};
 k.onpointermove=e=>{if(!p.has(e.pointerId))return;p.set(e.pointerId,[e.clientX,e.clientY]);const n=tt();nT.x+=n.x-c.x;nT.y+=n.y-c.y;if(c.d&&n.d)nT.s=Math.max(.2,Math.min(8,nT.s*n.d/c.d));c=n;veMB2()};
-k.onpointerup=k.onpointercancel=e=>{p.delete(e.pointerId);if(p.size)c=tt()};k.onwheel=e=>{e.preventDefault();nT.s=Math.max(.2,Math.min(8,nT.s*(e.deltaY<0?1.08:.925)));veMB2()}}
+k.onpointerup=k.onpointercancel=e=>{p.delete(e.pointerId);if(p.size)c=tt()};k.addEventListener('wheel',e=>{e.preventDefault();phongNha(heSo(e),e.clientX,e.clientY)},{passive:false})}
+function phongNha(f,x,y){const r=$('khung').getBoundingClientRect(),n=Math.max(.2,Math.min(8,nT.s*f)),px=x-r.left-r.width/2,py=y-r.top-r.height/2;f=n/nT.s;nT.x=px-(px-nT.x)*f;nT.y=py-(py-nT.y)*f;nT.s=n;veMB2()}
 
 /* ---- THẺ TINH BÀN ---- */
 function luan(){
