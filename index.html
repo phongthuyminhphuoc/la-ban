@@ -365,7 +365,6 @@ function veLaBan(cv,o){
   const cong=(s,tam,r,sz,c)=>{x.font='700 '+sz*U+'px '+FONT;const ch=[...s],W=ch.map(k=>x.measureText(k).width/U+.006),T=W.reduce((p,q)=>p+q,0);let a=tam+T/2/r*180/Math.PI;ch.forEach((k,i)=>{const d=W[i]/r*180/Math.PI;tx(a-d/2,r,k,sz,c);a-=d})};
   const bg=o.nen??1;
   x.beginPath();x.arc(C,C,U,0,2*Math.PI);x.moveTo(C+hole*U,C);x.arc(C,C,hole*U,0,2*Math.PI,true);x.fillStyle=`rgba(${M.giay},${bg})`;x.fill();
-  if(o.long){x.beginPath();x.arc(C,C,hole*U,0,7);x.fillStyle=`rgba(${M.giay},1)`;x.fill()}
   const sN=o.han?HAN:SON.map(s=>s.toUpperCase());
   const mauHK=i=>DUONG.has(SON[i])?M.do_:M.luc;
   const vong24=(r1,r2,lb,sz,mau,chuNen)=>{for(let i=0;i<24;i++){const a=i*15+lb;if(chuNen){const n=chuNen(i);if(n)fill(r1,r2,a-7.5,a+7.5,n)}ray(a-7.5,r1,r2);tx(a,(r1+r2)/2,sN[i],o.han?sz*1.05:sz,mau(i),700,.225)}circ(r1);circ(r2)};
