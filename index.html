@@ -44,7 +44,7 @@ nav svg,.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-widt
 #tLB{padding:8px 0;justify-content:space-between;align-items:center}
 #san{position:relative;--d:min(100vw - 14px,100dvh - var(--st) - var(--sb) - 412px,720px);width:var(--d);height:var(--d);touch-action:none;flex:none}
 #tLB{overflow:hidden;touch-action:none}#tLB>.doc,#tLB>.ttin,#tLB>.hang{position:relative;z-index:2}#phong{position:absolute;inset:0;transform-origin:0 0}#kim path{stroke-width:calc(var(--sw,.9px)/var(--z,1))}
-#cLB{width:100%;height:100%;display:block;will-change:transform;border-radius:50%;box-shadow:0 6px 26px #0007}
+#cLB{width:100%;height:100%;display:block;will-change:transform;border-radius:50%}
 #kim{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
 #tb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 .tb{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1;border:2px solid var(--muc);border-radius:9%;overflow:hidden;color:var(--muc);background:#FFF9E6}
@@ -75,6 +75,7 @@ nav svg,.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-widt
 #duoi{position:absolute;left:0;right:0;bottom:8px;z-index:3;display:grid;gap:6px;justify-items:center;pointer-events:none}#duoi>*{pointer-events:auto}
 .but{display:flex;align-items:center;gap:4px;background:#5E090Ddd;border-radius:24px;padding:2px}.but button{min-width:48px;height:44px;font-size:24px;color:var(--vang)}.but output{min-width:64px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .tam{background:#5E090Dee;border-radius:16px;padding:10px 14px;width:min(94%,460px)}.tam label{display:grid;grid-template-columns:86px 1fr;align-items:center;font-size:15px}
+#pLop{position:absolute;z-index:5;cursor:grab;touch-action:none;padding-top:0;box-shadow:0 4px 18px #0009}#pLop.keo{cursor:grabbing}.tay{position:relative;height:44px;display:grid;place-items:center}.tay span{width:56px;height:6px;border-radius:3px;background:var(--vang)}.tay button{position:absolute;right:-8px;top:0;width:44px;height:44px;font-size:26px;color:var(--vang)}
 #bdLoi{position:absolute;inset:0;z-index:4;background:var(--do);display:grid;place-content:center;gap:12px;padding:24px;text-align:center}#bdLoi p{margin:0;font-size:17px}
 .diem{padding:3px 8px;border-radius:9px;background:var(--dam);color:#fff;font:700 14px/1.15 'BC',sans-serif;border:2px solid var(--vang);white-space:nowrap;text-align:center}.diem::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--vang);border-bottom:0}
 .maplibregl-ctrl-bottom-left{z-index:4!important;max-width:88%}.maplibregl-ctrl-attrib{font:12px sans-serif!important;color:#222}
@@ -85,8 +86,8 @@ nav svg,.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-widt
  <div class="lop noi doc"><b id="mH"></b><span id="mHd"></span></div>
  <div class="cot trai"><button class="ic" id="bGhim" aria-pressed="false">Lập cực</button><button class="ic" id="bDiem">+ Điểm</button><button class="ic" id="bLuu">Đã lưu</button></div>
  <div class="cot"><button class="ic" id="b3D" aria-pressed="false">3D</button><button class="ic" id="bGPS" aria-label="Về vị trí của tôi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button><button class="ic" id="bTheo" aria-label="Xoay theo điện thoại" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l7 19-7-5-7 5z"/></svg></button><button class="ic" id="bLop">Lớp</button><button class="ic" id="bChup">Chụp</button></div>
- <div id="duoi"><div class="tam" id="pLop" hidden><label>Cỡ la bàn<input type="range" id="rCo" min="20" max="100"></label><label>Độ đậm<input type="range" id="rDam" min="0" max="100"></label><div class="hang" style="padding:6px 0 0"><button class="nut phu" id="bDongMuc">Đồng mức</button><button class="nut phu" id="bNhan">Tên đường</button><button class="nut phu" id="bAn">Ẩn la bàn</button></div></div>
- <div class="noi doc" style="padding:0"><span id="mTd"></span><b id="mT"></b><i id="mTin"></i></div>
+ <div class="tam" id="pLop" hidden><div class="tay"><span></span><button id="xLop" aria-label="Đóng bảng">×</button></div><label>Cỡ la bàn<input type="range" id="rCo" min="20" max="100"></label><label>Nền la bàn<input type="range" id="rDam" min="0" max="100"></label><div class="hang" style="padding:6px 0 0"><button class="nut phu" id="bDongMuc">Đồng mức</button><button class="nut phu" id="bNhan">Tên đường</button><button class="nut phu" id="bAn">Ẩn la bàn</button></div></div>
+ <div id="duoi"><div class="noi doc" style="padding:0"><span id="mTd"></span><b id="mT"></b><i id="mTin"></i></div>
  <div class="but"><button id="bTru" aria-label="Giảm 0,1 độ">‹</button><output id="oLe">0,0°</output><button id="bCong" aria-label="Tăng 0,1 độ">›</button><button id="bDo2" style="font-size:17px;padding:0 10px">Độ</button></div></div>
  <div id="bdLoi" hidden><p style="font-size:22px;color:var(--vang)">Bản đồ chưa mở được ở đây</p><p id="bdLy"></p><button class="nut" id="bThuLai">Thử lại</button></div>
 </section>
@@ -360,9 +361,10 @@ function veLaBan(cv,o){
   const rad=d=>(d-90)*Math.PI/180,hole=HOLE[o.mat];
   const seg=(r1,r2,a1,a2)=>{x.beginPath();x.arc(C,C,r2*U,rad(a1),rad(a2));x.arc(C,C,r1*U,rad(a2),rad(a1),true);x.closePath()};
   const fill=(r1,r2,a1,a2,c)=>{seg(r1,r2,a1,a2);x.fillStyle=c;x.fill()};
-  const circ=(r,w=.0022,c=M.den)=>{x.beginPath();x.arc(C,C,r*U,0,7);x.lineWidth=w*U;x.strokeStyle=c;x.stroke()};
-  const ray=(a,r1,r2,w=.0018,c=M.den)=>{const t=rad(a);x.beginPath();x.moveTo(C+Math.cos(t)*r1*U,C+Math.sin(t)*r1*U);x.lineTo(C+Math.cos(t)*r2*U,C+Math.sin(t)*r2*U);x.lineWidth=w*U;x.strokeStyle=c;x.stroke()};
-  const tx=(a,r,s,sz,c,w=700,max)=>{x.save();x.translate(C,C);x.rotate(a*Math.PI/180);x.translate(0,-r*U);x.rotate(Math.PI);x.font=w+' '+sz*U+'px '+FONT;x.fillStyle=c;x.fillText(s,0,sz*U*.04,max?max*U:undefined);x.restore()};
+  const vien=o.vien&&(o.nen??1)<.6,HAO='rgba(255,248,226,.92)';
+  const circ=(r,w=.0022,c=M.den)=>{x.beginPath();x.arc(C,C,r*U,0,7);if(vien){x.lineWidth=(w+.004)*U;x.strokeStyle='rgba(255,248,226,.6)';x.stroke()}x.lineWidth=w*U;x.strokeStyle=c;x.stroke()};
+  const ray=(a,r1,r2,w=.0018,c=M.den)=>{const t=rad(a);x.beginPath();x.moveTo(C+Math.cos(t)*r1*U,C+Math.sin(t)*r1*U);x.lineTo(C+Math.cos(t)*r2*U,C+Math.sin(t)*r2*U);if(vien&&r1>0){x.lineWidth=(w+.003)*U;x.strokeStyle='rgba(255,248,226,.55)';x.stroke()}x.lineWidth=w*U;x.strokeStyle=c;x.stroke()};
+  const tx=(a,r,s,sz,c,w=700,max)=>{x.save();x.translate(C,C);x.rotate(a*Math.PI/180);x.translate(0,-r*U);x.rotate(Math.PI);x.font=w+' '+sz*U+'px '+FONT;if(vien&&c!=='#fff'){x.lineJoin='round';x.lineWidth=sz*U*.26;x.strokeStyle=HAO;x.strokeText(s,0,sz*U*.04,max?max*U:undefined)}x.fillStyle=c;x.fillText(s,0,sz*U*.04,max?max*U:undefined);x.restore()};
   const cong=(s,tam,r,sz,c)=>{x.font='700 '+sz*U+'px '+FONT;const ch=[...s],W=ch.map(k=>x.measureText(k).width/U+.006),T=W.reduce((p,q)=>p+q,0);let a=tam+T/2/r*180/Math.PI;ch.forEach((k,i)=>{const d=W[i]/r*180/Math.PI;tx(a-d/2,r,k,sz,c);a-=d})};
   const bg=o.nen??1;
   x.beginPath();x.arc(C,C,U,0,2*Math.PI);x.moveTo(C+hole*U,C);x.arc(C,C,hole*U,0,2*Math.PI,true);x.fillStyle=`rgba(${M.giay},${bg})`;x.fill();
@@ -393,7 +395,7 @@ function veLaBan(cv,o){
   if(o.mat==='tamnguyen'){
     const TB=t=>({'Phệ Hạp':'P.HẠP','Vô Vọng':'V.VỌNG','Gia Nhân':'G.NHÂN','Đồng Nhân':'Đ.NHÂN','Trung Phu':'T.PHU','Quy Muội':'Q.MUỘI','Đại Súc':'Đ.SÚC','Tiểu Súc':'T.SÚC','Đại Tráng':'Đ.TRÁNG','Đại Hữu':'Đ.HỮU','Đại Quá':'Đ.QUÁ','Tiểu Quá':'T.QUÁ'}[t]||t.toUpperCase());
     const g=o.to>=1&&o.to<=9?QUE.map(q=>q.van===o.to?'O':''):o.to?giaDinh(...GIADINH.find(z=>z[0]===o.to)):[];
-    fill(.78,.868,0,359.999,`rgba(255,242,122,${Math.max(bg,.75)})`);
+    fill(.78,.868,0,359.999,`rgba(255,242,122,${bg})`);
     QUE.forEach((q,k)=>{const a=k*5.625,m=q.giua,c=g[k];
       if(c)fill(.61,.735,a,a+5.625,c==='R'?M.do_:c==='O'?M.cam:M.lam);
       const cc=c==='R'?'#fff':M.den;
@@ -423,7 +425,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
 const S=Object.assign({mat:'son24',to:'',han:false,tb:true,van:vanNam(namXuan()),the:false,nam:namXuan(),sat:[],h:120.9,
-  bd:{c:[105.8342,21.0278],z:16,b:0,co:80,dam:72,tu:true,dm:false,nhan:true},luu:[],diem:[],mb:{h:120,xoay:0,co:92}},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})());
+  bd:{c:[105.8342,21.0278],z:16,b:0,co:80,dam:0,tu:true,dm:false,nhan:true},luu:[],diem:[],mb:{h:120,xoay:0,co:92}},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})());
+if(!S.nenTrong){S.nenTrong=1;S.bd.dam=0}
 let hen;const luu=()=>{clearTimeout(hen);hen=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
 const satBat=()=>satNam(S.nam).filter(s=>S.sat.includes(s.k));
 const nhanSon=d=>{const s=docSon(r1(d));return`${s.ten} ${s.han} ${TINH8[cungIdx(s.i)]}`};
@@ -446,7 +449,7 @@ function htmlTB(h){const T=tinhBan(S.van,h,S.the),v=n=>n===S.van?' class="v"':''
 /* ---- THẺ LA BÀN ---- */
 let khoa=false,cb=false,tbK='',Z=1,zx=0,zy=0;
 function veLB(){const w=$('san').clientWidth;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);
-  const o=veLaBan($('cLB'),{px:Math.min(3400,Math.round(w*dpr*Math.max(1.25,Z))),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:.72});
+  const o=veLaBan($('cLB'),{px:Math.min(3400,Math.round(w*dpr*Math.max(1.25,Z))),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:0});
   $('tb').hidden=!S.tb;const c=w*o.trong*.985*.735;$('tb').style.width=c+'px';$('tb').style.fontSize=c/3*.27+'px';tbK='';dat(S.h)}
 function dat(h){S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=docSon(t);if(tab==='LB')Hdang=d;
   $('cLB').style.transform=`rotate(${-d}deg)`;
@@ -557,7 +560,7 @@ async function moBanDo(){
     map.addSource('truc',{type:'geojson',data:trucGJ()});map.addLayer({id:'truc',type:'line',source:'truc',layout:{'line-cap':'round'},paint:{'line-color':'#FF2A33','line-width':['get','w']}});
     veDiem();capBD()});
   map.scrollZoom.setZoomRate(1/60);map.on('move',capBD);map.on('moveend',()=>{const c=map.getCenter();Object.assign(B,{c:[c.lng,c.lat],z:map.getZoom(),b:map.getBearing()});luu()});
-  const canTam=()=>{const e=map.getTerrain()?map.queryTerrainElevation(map.getCenter()):0;if(e!==null&&Math.abs(e-map.getCenterElevation())>1&&!map.isMoving())map.setCenterElevation(e)};map.on('idle',canTam);map.on('moveend',()=>setTimeout(canTam,0));
+  const canTam=()=>{if(!map.getContainer().clientWidth)return;const e=map.getTerrain()?map.queryTerrainElevation(map.getCenter()):0;if(e!==null&&Math.abs(e-map.getCenterElevation())>1&&!map.isMoving())map.setCenterElevation(e)};map.on('idle',canTam);map.on('moveend',()=>setTimeout(canTam,0));
   map.on('click',e=>{if(!datDiem)return;S.diem.push({t:datDiem,p:[e.lngLat.lng,e.lngLat.lat]});datDiem=null;$('mTin').textContent='';luu();veDiem()});
 }
 $('bThuLai').onclick=()=>{$('bdLoi').hidden=true;moBanDo()};
@@ -567,12 +570,12 @@ const banKinh=()=>{if(ghim)return ghim.r*S.bd.co/ghim.co;const c=map.getContaine
 const huongThat=()=>d360((ghim?ghim.b:map.getBearing())+le);
 const docBD=()=>r1(huongThat()-doTu());
 let anhCu='',anhK='';
-function anhLB(){const k=JSON.stringify([S.mat,S.to,S.han,S.sat,S.nam,S.bd.dam]);if(k!==anhK){const c=document.createElement('canvas');veLaBan(c,{px:2048,mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:S.bd.dam/100,vach:true});anhCu=c.toDataURL('image/png');anhK=k}return anhCu}
+function anhLB(){const k=JSON.stringify([S.mat,S.to,S.han,S.sat,S.nam,S.bd.dam]);if(k!==anhK){const c=document.createElement('canvas');veLaBan(c,{px:2048,mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:S.bd.dam/100,vach:true,vien:true});anhCu=c.toDataURL('image/png');anhK=k}return anhCu}
 function goc4(){const c=tamBD(),R=banKinh()/.985*Math.SQRT2,d=doTu();return[-45,45,135,225].map(a=>dich(c[0],c[1],a+d,R))}
 function trucGJ(){const c=tamBD(),R=banKinh(),h=huongThat(),f=(w,...p)=>({type:'Feature',properties:{w},geometry:{type:'LineString',coordinates:p}}),D=(a,m,g=c)=>dich(g[0],g[1],a,m);
   const dau=D(h,R*1.16),duoi=D(h+180,R*1.12),n=24;const line=Array.from({length:n+1},(_,i)=>{const t=-1.12+2.28*i/n;return t<0?D(h+180,-t*R):D(h,t*R)});
   return{type:'FeatureCollection',features:an?[]:[f(3,...line),f(1.6,D(h-90,R),c,D(h+90,R)),f(3,D(h+215-180-180+180,0,dau),D(h+145,R*.09,dau)),f(3,dau,D(h+215,R*.09,dau)),f(3,D(h-90,R*.09,duoi),D(h+90,R*.09,duoi))]}}
-function capBD(){if(!map)return;const d=docBD(),t=r1(d+180),r=banKinh();if(tab==='BD')Hdang=d;
+function capBD(){if(!map||!map.getContainer().clientWidth)return;const d=docBD(),t=r1(d+180),r=banKinh();if(tab==='BD')Hdang=d;
   $('mH').textContent='Hướng '+nhanSon(d);$('mHd').textContent=so(d)+'°';$('mT').textContent='Toạ '+nhanSon(t);$('mTd').textContent=so(t)+'°';$('oLe').textContent=so(le).replace('-','−')+'°';
   if(!datDiem)$('mTin').textContent=`Bán kính ${r>=1000?so(r/1000,2)+' km':Math.round(r)+' m'} · `+(S.bd.tu?`Bắc từ, lệch ${so(doTu()).replace('-','−')}°`:'Bắc thật');
   if(san){map.getSource('lb').setCoordinates(goc4());map.getSource('truc').setData(trucGJ());nhanDiem()}}
@@ -595,7 +598,12 @@ $('bLuu').onclick=()=>{if(!map)return;hop('Vị trí đã lưu',`<form id="fL" c
 $('b3D').onclick=()=>{if(!san)return;const v=!map.getTerrain();map.setTerrain(v?{source:'dc',exaggeration:1.3}:null);map.easeTo({pitch:v?58:0,duration:700});$('b3D').setAttribute('aria-pressed',v)};
 $('bGPS').onclick=()=>{if(!map)return;if(!navigator.geolocation){$('mTin').textContent='Máy không hỗ trợ định vị.';return}$('mTin').textContent='Đang định vị…';navigator.geolocation.getCurrentPosition(p=>{if(ghim)doiGhim(null);map.flyTo({center:[p.coords.longitude,p.coords.latitude],zoom:17.5})},()=>{$('mTin').textContent='Chưa định vị được. Thầy cho phép quyền Vị trí rồi thử lại.'},{enableHighAccuracy:true,timeout:15000})};
 $('bTheo').onclick=async()=>{if(!map)return;theo=!theo;$('bTheo').setAttribute('aria-pressed',theo);if(theo&&!cb){await batCB();setTimeout(()=>{if(!cb){theo=false;$('bTheo').setAttribute('aria-pressed',false);$('mTin').textContent='Không đọc được cảm biến la bàn.'}},2700)}};
-$('bLop').onclick=()=>$('pLop').hidden=!$('pLop').hidden;
+/* bảng Lớp: nắm vào chỗ trống hoặc thanh trên cùng để kéo đi, nhớ vị trí */
+function datLop(){const p=$('pLop'),m=$('tBD');if(p.hidden)return;const W=m.clientWidth-p.offsetWidth,H=m.clientHeight-p.offsetHeight,v=S.lop||[.5,.62],x=Math.max(0,Math.min(1,v[0]))*W,y=Math.max(0,Math.min(1,v[1]))*H;p.style.left=x+'px';p.style.top=y+'px'}
+$('bLop').onclick=()=>{$('pLop').hidden=!$('pLop').hidden;datLop()};$('xLop').onclick=()=>$('pLop').hidden=true;
+{const p=$('pLop');let g=null;p.addEventListener('pointerdown',e=>{if(e.target.closest('input,button'))return;g=[e.clientX-p.offsetLeft,e.clientY-p.offsetTop];p.setPointerCapture(e.pointerId);p.classList.add('keo')});
+p.addEventListener('pointermove',e=>{if(!g)return;const m=$('tBD'),W=m.clientWidth-p.offsetWidth,H=m.clientHeight-p.offsetHeight,k=(v,M)=>M>0?Math.max(0,Math.min(1,v/M)):0;S.lop=[k(e.clientX-g[0],W),k(e.clientY-g[1],H)];datLop()});
+for(const t of['pointerup','pointercancel'])p.addEventListener(t,()=>{if(g){g=null;p.classList.remove('keo');luu()}})}
 $('rCo').value=S.bd.co;$('rDam').value=S.bd.dam;$('rCo').oninput=e=>{S.bd.co=+e.target.value;luu();capBD()};$('rDam').oninput=e=>{S.bd.dam=+e.target.value;luu();veBD()};
 const lopNut=()=>{$('bDongMuc').classList.toggle('bat',S.bd.dm);$('bNhan').classList.toggle('bat',S.bd.nhan);$('bAn').textContent=an?'Hiện la bàn':'Ẩn la bàn'};lopNut();
 const vis=(l,v)=>map&&map.getLayer(l)&&map.setLayoutProperty(l,'visibility',v?'visible':'none');
@@ -623,7 +631,7 @@ function veMB(){if($('tMB').hidden)return;const k=$('khung'),dpr=Math.min(device
   const kw=nha.naturalWidth||nha.width,kh=nha.naturalHeight||nha.height,v=Math.min(w/kw,h/kh)*.86*nT.s;
   x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fff';x.fillRect(0,0,w,h);x.translate(w/2+nT.x,h/2+nT.y);x.rotate(S.mb.xoay*RD);x.scale(v,v);x.drawImage(nha,-kw/2,-kh/2);
   const m=$('cMB');m.width=w*dpr;m.height=h*dpr;const y=m.getContext('2d'),D=Math.min(w,h*1.02)*S.mb.co/100*.96,t=document.createElement('canvas');
-  veLaBan(t,{px:Math.min(2400,Math.round(D*dpr*1.2)),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:.86,vach:true});
+  veLaBan(t,{px:Math.min(2400,Math.round(D*dpr*1.2)),mat:S.mat,to:S.to,han:S.han,sat:satBat(),nen:0,vach:true,vien:true});
   y.setTransform(dpr,0,0,dpr,0,0);y.translate(w/2,h/2);y.save();y.rotate(-S.mb.h*RD);y.drawImage(t,-D/2,-D/2,D,D);y.restore();y.strokeStyle=y.fillStyle='#E5121A';y.lineWidth=2;y.beginPath();y.moveTo(0,-D/2-6);y.lineTo(0,D/2+6);y.stroke();y.beginPath();y.moveTo(0,-D/2-12);y.lineTo(-9,-D/2+3);y.lineTo(9,-D/2+3);y.fill();
   $('nH').textContent=`Hướng ${nhanSon(S.mb.h)}, toạ ${nhanSon(S.mb.h+180)}`;$('oNH').textContent=so(S.mb.h)+'°';$('oNX').textContent=so(S.mb.xoay)+'°';$('oNC').textContent=S.mb.co+'%';$('rNH').value=S.mb.h;$('rNX').value=S.mb.xoay;$('rNC').value=S.mb.co;
   $('mbNhan').textContent=laMau?'Bản vẽ mẫu, mặt tiền quay lên trên':'Mặt tiền quay lên trên';if(tab==='MB')Hdang=S.mb.h}
@@ -664,7 +672,7 @@ function luan(){
 /* nền kem vân sóng: phần sáng đặt đúng tâm la bàn */
 function datNen(){const m=document.querySelector('main'),W=m.clientWidth,H=m.clientHeight;if(!W)return;let cx=W/2,cy=H/2;if(tab==='LB'){const a=m.getBoundingClientRect(),r=$('san').getBoundingClientRect();cx=r.left-a.left+r.width/2;cy=r.top-a.top+r.height/2}
   const q=m.style,k=Math.min(Math.max(W*1.04,H*.8),1250);q.setProperty('--ks',k+'px');q.setProperty('--kx',cx-k*.478+'px');q.setProperty('--ky',cy-k*1.3382*.5+'px')}
-const roV=new ResizeObserver(()=>{datNen();if(tab==='LB')veLB();if(tab==='MB')veMB2();if(tab==='BD'&&map)map.resize()});roV.observe(document.querySelector('main'));
+const roV=new ResizeObserver(()=>{datNen();if(tab==='LB')veLB();if(tab==='MB')veMB2();if(tab==='BD'){datLop();if(map)map.resize()}});roV.observe(document.querySelector('main'));
 self.__lb={S,dat,get map(){return map},docBD,get Hdang(){return Hdang},batCB};
 doiMat();mo('LB');document.fonts.load("700 20px BC",'Ấ字A').then(()=>{if(tab==='LB')veLB();datNen()});
 }
