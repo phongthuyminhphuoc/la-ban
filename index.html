@@ -586,14 +586,14 @@ function veLaBan(cv,o){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
-const BAN='29.12.2026-5';
+const BAN='29.12.2026-6';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
 /* đọc dữ liệu cũ trong máy và lọc từng mục, để dữ liệu hỏng hay của bản cũ không làm treo phần mềm */
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined;
   const diem=v=>mang(v).filter(d=>d&&['long','sa','thuy'].includes(d.t)&&td2(d.p)),goc=v=>mang(v).filter(g=>typeof g==='number'&&isFinite(g)),van=v=>[1,2,3,4,5,6,7,8,9].includes(v)?v:null;
   return{mat:HOLE[o.mat]?o.mat:'son24',cuc:CUCTS[o.cuc]?o.cuc:'kim',to:DACBIET[o.to]||GIADINH.some(g=>g[0]===o.to)||[1,2,3,4,6,7,8,9].includes(o.to)?o.to:'',han:bo(o.han,false),tb:bo(o.tb,true),the:bo(o.the,false),van:van(o.van)||vanNam(namXuan()),nam:namXuan(),
     sat:mang(o.sat).filter(k=>['ts','nh','tp','mk','tt'].includes(k)),satMo:bo(o.satMo,false),goc:goc(o.goc),diem:diem(o.diem),h:soH(o.h,0,360,120.9),hBD:soH(o.hBD,0,360,null),hTay:soH(o.hTay,0,360,0),ng:['LB','BD','MB','TAY'].includes(o.ng)?o.ng:'LB',ngDo:o.ngDo==='BD'?'BD':'LB',lop:mang(o.lop).length===2?o.lop.map(x=>soH(x,0,1,.5)):undefined,
-    bd:{c:td2(b.c)?b.c:[105.8342,21.0278],z:soH(b.z,1,21,16),b:cu?0:soH(b.b,-360,360,0),le:soH(cu?b.b:b.le,-360,360,0),kb:bo(b.kb,true),co:soH(b.co,20,100,80),dam:o.nenTrong?soH(b.dam,0,100,0):0,tu:bo(b.tu,true),dm:bo(b.dm,false),nhan:bo(b.nhan,true),gg:bo(b.gg,true)},nenTrong:1,
+    bd:{c:td2(b.c)?b.c:[105.8342,21.0278],z:soH(b.z,1,21,16),b:cu?0:soH(b.b,-360,360,0),le:soH(cu?b.b:b.le,-360,360,0),kb:bo(b.kb,true),co:soH(b.co,20,100,80),dam:o.nenTrong?soH(b.dam,0,100,0):0,tu:bo(b.tu,true),dm:bo(b.dm,false),nhan:bo(b.nhan,true),nenG:bo(b.nenG,true)},nenTrong:1,
     mb:{h:soH(m.h,0,359.9,120),xoay:soH(m.xoay,-180,180,0),co:soH(m.co,30,140,92)},
     luu:mang(o.luu).filter(l=>l&&td2(l.c)&&typeof l.b==='number'&&isFinite(l.b)).map(l=>({ten:String(l.ten||'Vị trí'),c:l.c,b:l.b,r:soH(l.r,1,1e7,60),co:soH(l.co,20,100,80),z:soH(l.z,1,21,17),diem:diem(l.diem),goc:goc(l.goc),van:van(l.van)}))}})();
 let hen;const luu=()=>{clearTimeout(hen);hen=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
@@ -747,9 +747,9 @@ async function moBanDo(){
     ten:{type:'raster',tiles:[NHAN_+'World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},
     dc:{type:'raster-dem',tiles:[dem.sharedDemProtocolUrl],encoding:'terrarium',maxzoom:14,tileSize:256,attribution:'Địa hình: Mapzen/AWS'},
     dm:{type:'vector',tiles:[dem.contourProtocolUrl({thresholds:{11:[100,500],12:[50,250],13:[20,100],14:[10,50],15:[5,25]},elevationKey:'ele',levelKey:'level',contourLayer:'c'})],maxzoom:15}},
-    layers:[{id:'nen',type:'background',layout:{visibility:B.gg?'none':'visible'},paint:{'background-color':'#16301f'}},{id:'vt',type:'raster',source:'vt',layout:{visibility:B.gg?'none':'visible'}},
+    layers:[{id:'nen',type:'background',layout:{visibility:B.nenG?'none':'visible'},paint:{'background-color':'#16301f'}},{id:'vt',type:'raster',source:'vt',layout:{visibility:B.nenG?'none':'visible'}},
     {id:'dm',type:'line',source:'dm','source-layer':'c',layout:{visibility:B.dm?'visible':'none'},paint:{'line-color':'#fff','line-opacity':['match',['get','level'],1,.85,.5],'line-width':['match',['get','level'],1,1.6,.8]}},
-    {id:'duong',type:'raster',source:'duong',maxzoom:18.2,layout:{visibility:B.nhan&&!B.gg?'visible':'none'}},{id:'ten',type:'raster',source:'ten',maxzoom:18.2,layout:{visibility:B.nhan&&!B.gg?'visible':'none'}}]}});
+    {id:'duong',type:'raster',source:'duong',maxzoom:18.2,layout:{visibility:B.nhan&&!B.nenG?'visible':'none'}},{id:'ten',type:'raster',source:'ten',maxzoom:18.2,layout:{visibility:B.nhan&&!B.nenG?'visible':'none'}}]}});
   lePad();apKB();ganKim();map.on('zoom',()=>{if(document.activeElement!==$('rZ')||!keoZ)$('rZ').value=map.getZoom()});$('rZ').value=B.z;
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   const gonNguon=()=>{const at=document.querySelector('#map .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}};map.on('load',gonNguon);map.on('style.load',()=>{gonNguon();setTimeout(gonNguon,50)});
@@ -776,12 +776,13 @@ $('bGG').onclick=e=>{if(!map){e.preventDefault();return}$('bGG').href=linkGG()};
 /* ---- nền Google Maps ----
    Dùng khung nhúng miễn phí của Google (Chia sẻ, Nhúng bản đồ): không cần mã API. Khung nằm dưới, bản đồ trong suốt mang la bàn nằm trên;
    kéo hay phóng thì khung cũ đi theo tay, dừng lại thì nạp khung mới đúng chỗ. */
-const dangGG=()=>S.bd.gg&&!anhG;
+/* xem 3D chỉ mượn tạm ảnh Esri (khung nhúng của Google không có độ cao), tắt 3D là về lại Google */
+let tam3D=false;const dangGG=()=>S.bd.nenG&&!anhG&&!tam3D,nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
 let ggHen,ggKhoa='',ggLan=0,ggO=null,ggCho=null;
 const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=W>=1100?0:document.querySelector('#duoi .bang').offsetHeight;return{t,w:W,h:Math.max(60,H-t-d)}};
-function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.gg);$('bNenE').classList.toggle('bat',!S.bd.gg);if(!map||!san)return;
+function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.nenG&&!tam3D);$('bNenE').classList.toggle('bat',!S.bd.nenG||tam3D);if(!map||!san)return;
   for(const l of['nen','vt'])vis(l,!g);vis('duong',!g&&S.bd.nhan);vis('ten',!g&&S.bd.nhan);
-  if(g){if(map.getTerrain()){map.setTerrain(null);$('b3D').setAttribute('aria-pressed',false)}if(!S.bd.kb||map.getPitch()||map.getBearing()){map.stop();const h=huongThat();S.bd.kb=true;if(!ghim)le=h;map.jumpTo({bearing:0,pitch:0});apKB()}map.setMaxPitch(0);const v=vungGG();map.setMaxZoom(Math.max(19,Math.min(20,19+Math.log2(Math.min(v.w,v.h)/205))))}
+  if(g){if(map.getTerrain()){map.setTerrain(null);nut3D(false)}if(!S.bd.kb||map.getPitch()||map.getBearing()){map.stop();const h=huongThat();S.bd.kb=true;if(!ghim)le=h;map.jumpTo({bearing:0,pitch:0});apKB()}map.setMaxPitch(0);const v=vungGG();map.setMaxZoom(Math.max(19,Math.min(20,19+Math.log2(Math.min(v.w,v.h)/205))))}
   else{map.setMaxPitch(75);map.setMaxZoom(21);$('gg').replaceChildren();ggKhoa='';ggO=ggCho=null}
   $('rZ').max=map.getMaxZoom();lePad();napGG();capBD()}
 function henGG(){if(!dangGG())return;clearTimeout(ggHen);ggHen=setTimeout(napGG,260)}
@@ -795,7 +796,7 @@ function napGG(){if(!map||!san||!dangGG()||tab!=='BD'||map.isMoving())return;con
   if(ggCho&&ggCho.o!==ggO?.o)ggCho.o.remove();if(ggO)ggCho=moi;else ggO=moi;f.onload=()=>setTimeout(thay,900);setTimeout(thay,6000);o.append(f);e.prepend(o);dayGG()}
 /* giữ khung đúng chỗ trong lúc bản đồ đang di chuyển */
 function dayGG(){if(!dangGG())return;for(const g of[ggO,ggCho]){if(!g||!g.o.isConnected)continue;const p=map.project(g.c),k=2**(map.getZoom()-g.z);g.o.style.transform=`translate(${p.x-g.v.w/2}px,${p.y-g.v.t-g.v.h/2}px) scale(${k})`}}
-function datNenBD(g){if(S.bd.gg===g)return;S.bd.gg=g;luu();apGG()}
+function datNenBD(g){if(S.bd.nenG===g&&!tam3D)return;tam3D=false;S.bd.nenG=g;luu();apGG()}
 $('bNenG').onclick=()=>datNenBD(true);$('bNenE').onclick=()=>datNenBD(false);
 /* đọc toạ độ từ: số thập phân, độ phút giây, hoặc link Google Maps */
 function docToaDo(s){
@@ -869,7 +870,12 @@ $('bLuu').onclick=()=>{if(!map)return;hop('Vị trí đã lưu',`${anhG?'<p>Đan
   $('fL').onsubmit=e=>{e.preventDefault();const c=tamBD();S.luu.unshift({ten:$('iL').value.trim()||'Vị trí '+(S.luu.length+1),c,b:huongThat(),r:banKinh(),co:S.bd.co,z:map.getZoom(),diem:JSON.parse(JSON.stringify(S.diem)),goc:[...S.goc],van:S.van});luu();$('bLuu').click()};
   $('dlN').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{boAnh();const l=S.luu[+b.dataset.m];le=0;S.diem=JSON.parse(JSON.stringify(l.diem||[]));S.goc=[...(l.goc||[])];$('bGoc').classList.toggle('bat',S.goc.length>0);S.van=l.van||S.van;ghim={c:l.c,r:l.r,co:l.co,b:l.b};map.jumpTo({center:l.c,zoom:l.z,bearing:S.bd.kb?0:l.b});doiGhim(ghim);veDiem();veGoc();doiMat();dl.close()});
   $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Xoá hẳn?';b.classList.add('bat');return}S.luu.splice(+b.dataset.x,1);luu();$('bLuu').click()})};
-$('b3D').onclick=()=>{if(!san)return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}if(S.bd.gg){datNenBD(false);bao('Chế độ 3D dùng ảnh Esri. Muốn về ảnh Google, thầy vào Lớp.',7000)}const v=!map.getTerrain();map.setTerrain(v?{source:'dc',exaggeration:1.3}:null);$('b3D').setAttribute('aria-pressed',v);/* đợi khung chỉnh lề xong rồi mới nghiêng, để chuyển động không bị ngắt giữa chừng */setTimeout(()=>{if(!!map.getTerrain()===v)map.easeTo({pitch:v?58:0,duration:700})},180)};
+$('b3D').onclick=()=>{if(!san)return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}const v=!map.getTerrain();
+  if(v&&dangGG()){tam3D=true;apGG();bao('Xem 3D bằng ảnh Esri, vì ảnh Google nhúng không có thế núi. Bấm 2D để về ảnh Google.',8000)}
+  map.setTerrain(v?{source:'dc',exaggeration:1.3}:null);nut3D(v);
+  /* đợi khung chỉnh lề xong rồi mới nghiêng, để chuyển động không bị ngắt giữa chừng */
+  setTimeout(()=>{if(!!map.getTerrain()===v)map.easeTo({pitch:v?58:0,duration:700})},180);
+  if(!v&&tam3D){bao('');setTimeout(()=>{if(tam3D&&!map.getTerrain()){tam3D=false;apGG()}},950)}};
 $('bGPS').onclick=()=>{if(!map)return;if(!navigator.geolocation){bao('Máy không hỗ trợ định vị.');return}bao('Đang định vị…',16000);navigator.geolocation.getCurrentPosition(p=>{bao('');boAnh();if(ghim)doiGhim(null);map.flyTo({center:[p.coords.longitude,p.coords.latitude],zoom:17.5})},()=>{bao('Chưa định vị được. Thầy cho phép quyền Vị trí rồi thử lại.')},{enableHighAccuracy:true,timeout:15000})};
 $('bTheo').onclick=async()=>{if(!map)return;theo=!theo;$('bTheo').setAttribute('aria-pressed',theo);if(theo&&!cb){await batCB();setTimeout(()=>{if(!cb){theo=false;$('bTheo').setAttribute('aria-pressed',false);bao('Không đọc được cảm biến la bàn.')}},2700)}};
 /* bảng Lớp: nắm vào chỗ trống hoặc thanh trên cùng để kéo đi, nhớ vị trí */
