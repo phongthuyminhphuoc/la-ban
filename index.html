@@ -51,8 +51,8 @@ nav svg{width:23px;height:23px}
 #phong{position:absolute;inset:0;transform-origin:0 0}#kim path{stroke-width:calc(var(--sw,.9px)/var(--z,1))}#cLB{width:100%;height:100%;display:block;will-change:transform;border-radius:50%}
 #kim{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%;stroke-linecap:butt}
 #tb{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}#san.to #tb{display:none}#kim2{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:.16em;aspect-ratio:1;font-family:'BVP','BC',system-ui,sans-serif}.tb div{background:#FFFDF7;border:1px solid #D8C9AE;border-radius:.42em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-height:0;overflow:hidden}.tb .giua{background:#F3E6C4;border-color:#8A5D0B}.tb .hu{border:.13em solid #C8242B}.tb .to{border:.13em solid #15803D}
-.tb i{font-size:.62em;font-weight:500;color:#6B5646;white-space:nowrap}.tb .hu i{color:#C8242B;font-weight:700}.tb .to i{color:#15803D;font-weight:700}.tb span{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;margin:.1em 0 .14em}.tb b{font-size:1.36em;font-weight:700}.tb b.hung{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}.tb u{font-size:.84em;font-weight:700;text-decoration:none}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:.16em;aspect-ratio:1;font-family:'BVP','BC',system-ui,sans-serif}.tb div{background:#FFFDF7;border:1px solid #D8C9AE;border-radius:.42em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-height:0;overflow:hidden}.tb .giua{background:#F3E6C4;border-color:#8A5D0B}.tb .hu{border:.1em solid #C8242B}.tb .to{border:.1em solid #15803D}
+.tb span{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;padding:0 .3em;margin-bottom:.3em}.tb b{font-size:1.08em;font-weight:700}.tb b.hung{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}.tb u{font-size:.72em;font-weight:700;text-decoration:none}
 #lBang{position:relative;z-index:2;width:calc(100% - 20px);max-width:540px;background:var(--kem);border-radius:18px;box-shadow:var(--bong);padding:10px 6px 5px;display:grid;gap:7px;margin-bottom:8px}
 .ghi{font-size:15px;line-height:1.25;text-align:center;padding:6px 12px 0;border-top:1px solid var(--vien);margin:0 6px;color:#4a3526}.ghi:empty{display:none}#lTin{color:var(--do2)}
 /* thẻ Đo hướng nhà */
@@ -537,8 +537,7 @@ function mo(t){tab=t;for(const k of['LB','BD','MB','LU'])$('t'+k).hidden=k!==t;$
 function doiMat(){luu();{const m=matDang(),N={lucphap:['Lục Pháp','Tam Nguyên 六法'],longmon:['Long Môn','Bát Cục 八局']}[m[0]]||(m[4]?[CUCTS[m[4]][0],'Trường Sinh 長生']:m[3]&&isNaN(m[3])&&m[1].startsWith('GĐ')?[m[1].slice(3),'Gia đình 卦']:[m[1],m[2]||'Tam Nguyên 三元']);$('matTen').textContent=N[0];$('matHan').textContent=N[1]}veSatN();if(tab==='LB')veLB();if(tab==='BD')veBD(true);if(tab==='MB')veMB();if(tab==='LU')luan()}
 
 /* ---- tinh bàn ---- */
-const TEN8={1:'Bắc',8:'Đ.Bắc',3:'Đông',4:'Đ.Nam',9:'Nam',2:'T.Nam',7:'Tây',6:'T.Bắc',5:'Trung'};
-function htmlTB(h){const T=tinhBan(S.van,h,S.the),x=n=>`<b class="e-${HANHSAO[n]}${saoHung(n,S.van)?' hung':''}">${n}</b>`;return`<div class="tb">${luoi(h).map(c=>`<div class="${c===5?'giua':c===T.ch?'hu':c===T.ct?'to':''}"><i>${TEN8[c]}</i><span>${x(T.S.ban[c])}${x(T.H.ban[c])}</span><u class="e-${HANHSAO[T.vb[c]]}">${T.vb[c]}</u></div>`).join('')}</div>`}
+function htmlTB(h){const T=tinhBan(S.van,h,S.the),x=n=>`<b class="e-${HANHSAO[n]}${saoHung(n,S.van)?' hung':''}">${n}</b>`;return`<div class="tb">${luoi(h).map(c=>`<div class="${c===5?'giua':c===T.ch?'hu':c===T.ct?'to':''}" data-c="${c}"><span>${x(T.S.ban[c])}${x(T.H.ban[c])}</span><u class="e-${HANHSAO[T.vb[c]]}">${T.vb[c]}</u></div>`).join('')}</div>`}
 
 /* ---- THẺ LA BÀN ---- */
 let khoa=false,cb=false,tbK='',Z=1,zx=0,zy=0;
