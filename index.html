@@ -78,7 +78,7 @@ nav svg{width:23px;height:23px}
 .thap .truot{display:none}.thap #ria{min-height:23px}.thap #mTin{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thap .cot{gap:5px}
 @media (min-width:1100px){#duoi{right:auto;left:66px;bottom:10px;width:430px}#duoi .bang{margin-bottom:0}#ria{padding-inline:4px}}
 /* nền Google Maps nhúng: chừa chỗ để thấy đủ logo, nguồn ảnh và nút Mở trong Maps của Google */
-#gg{position:absolute;left:0;right:0;overflow:hidden;background:#e8e2d4}#gg>div{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+#gg{position:absolute;left:0;right:0;overflow:hidden;background:#e8e2d4}#gg>div{position:absolute;left:0;top:0;transform-origin:0 0}#ggN{position:absolute;z-index:3;right:0;bottom:var(--pd,200px);padding:1px 7px;background:#fffc;color:#222;font:11px/1.4 sans-serif;text-decoration:none}@media (min-width:1100px){#ggN{bottom:0}}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
 #tBD.gg{background:var(--kem)}.gg #ria{padding-bottom:42px}.gg .cot{top:118px}.gg.thap .cot{gap:4px;top:112px}.gg.thap .cot:not(.trai){top:66px}.gg.thap .ic{width:40px;height:40px}.gg.thap #ria{padding-bottom:36px}.gg #map .maplibregl-ctrl-bottom-right{display:none}.gg #tim input{box-shadow:inset 0 0 0 1px var(--vien)}
 .gg #bNhan{display:none}.gg #bDongMuc{grid-column:1/-1}
 /* đo hướng từ ảnh chụp */
@@ -126,7 +126,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:100
  <div class="cu"><button id="bCB"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l6.5 17-6.5-4.5L5.5 20z"/></svg><span>Bật cảm biến</span></button><button id="bKhoa" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Khoá</span></button><button id="bTo" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Phóng to</span></button><button id="bDo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.500h.1M12 9.500h.1M16 9.500h.1M8 14.500h8"/></svg><span>Nhập độ</span></button></div></div>
 </section>
 <section id="tBD" hidden>
- <div id="gg" hidden aria-hidden="true"></div><div id="map"></div>
+ <div id="gg" hidden aria-hidden="true"></div><div id="map"></div><a id="ggN" hidden href="https://www.google.com/maps" target="_blank" rel="noopener">Ảnh, dữ liệu bản đồ © Google và đối tác · Mở trong Maps</a>
  <form id="tim"><input type="text" id="iTim" placeholder="Địa chỉ, toạ độ hoặc link Google Maps" aria-label="Tìm địa chỉ, toạ độ hoặc link Google Maps" enterkeyhint="search" autocomplete="off"><button aria-label="Tìm"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg></button></form>
  <button id="bAnhD" title="Đo hướng nhà từ ảnh chụp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path d="M7.500 12.500L12 8.500l4.500 4M9 12v4h6v-4"/></svg>Đo ảnh</button>
  <div class="cot trai"><button class="ic" id="bBac" aria-pressed="true" aria-label="Giữ Bắc ở trên" title="Giữ Bắc ở trên"><svg id="kimBac" viewBox="0 0 40 40" width="34" height="34"><path d="M20 5l5.500 15h-11z" fill="#D3151C"/><path d="M20 35l5.500-15h-11z" fill="#2A5FB8"/><circle cx="20" cy="20" r="2" fill="#fff"/></svg></button><button class="ic" id="bGhim" aria-pressed="false" aria-label="Lập cực" title="Lập cực: ghim la bàn xuống đất"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21v-8M12 13l-4-9h8z"/><path d="M7 21h10"/></svg></button><button class="ic" id="bLuu" aria-label="Vị trí đã lưu" title="Vị trí đã lưu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
@@ -586,7 +586,7 @@ function veLaBan(cv,o){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
-const BAN='29.12.2026-6';
+const BAN='29.12.2026-7';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
 /* đọc dữ liệu cũ trong máy và lọc từng mục, để dữ liệu hỏng hay của bản cũ không làm treo phần mềm */
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined;
@@ -772,31 +772,42 @@ const oDH=new Map();function caoDo(lo,la){const z=13,n=2**z,X=(lo+180)/360*n,Y=(
 /* 0h: Bắc ở trên, 0t: nhìn thẳng từ trên xuống */
 let lanE=0;async function capEarth(){if(!map)return;const lan=++lanE,c=tamBD(),m=map.getContainer().clientHeight*40075016.7*Math.cos(c[1]*RD)/(512*2**map.getZoom()),e=await caoDo(c[0],c[1]);if(lan!==lanE)return;const d=Math.max(110,Math.min(2e6,m/.63));$('bGE').href=$('aGE').href=`https://earth.google.com/web/@${c[1].toFixed(6)},${c[0].toFixed(6)},${(e??0).toFixed(0)}a,${(e===null?Math.max(d,4500):d).toFixed(0)}d,35y,0h,0t,0r`}
 let henE;const capEarth2=()=>{clearTimeout(henE);henE=setTimeout(capEarth,400)};
-$('bGG').onclick=e=>{if(!map){e.preventDefault();return}$('bGG').href=linkGG()};
+$('ggN').onclick=()=>{$('ggN').href=linkGG()};$('bGG').onclick=e=>{if(!map){e.preventDefault();return}$('bGG').href=linkGG()};
 /* ---- nền Google Maps ----
    Dùng khung nhúng miễn phí của Google (Chia sẻ, Nhúng bản đồ): không cần mã API. Khung nằm dưới, bản đồ trong suốt mang la bàn nằm trên;
    kéo hay phóng thì khung cũ đi theo tay, dừng lại thì nạp khung mới đúng chỗ. */
-/* xem 3D chỉ mượn tạm ảnh Esri (khung nhúng của Google không có độ cao), tắt 3D là về lại Google */
-let tam3D=false;const dangGG=()=>S.bd.nenG&&!anhG&&!tam3D,nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
+/* 3D trên nền Google: nghiêng chính tấm ảnh (không có thế núi). 3D trên nền Esri: có địa hình nổi */
+let xem3D=false;const dangGG=()=>S.bd.nenG&&!anhG,nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
 let ggHen,ggKhoa='',ggLan=0,ggO=null,ggCho=null;
 const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=W>=1100?0:document.querySelector('#duoi .bang').offsetHeight;return{t,w:W,h:Math.max(60,H-t-d)}};
-function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.nenG&&!tam3D);$('bNenE').classList.toggle('bat',!S.bd.nenG||tam3D);if(!map||!san)return;
+const GOC_G=52;
+function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.nenG);$('bNenE').classList.toggle('bat',!S.bd.nenG);if(!map||!san)return;
   for(const l of['nen','vt'])vis(l,!g);vis('duong',!g&&S.bd.nhan);vis('ten',!g&&S.bd.nhan);
-  if(g){if(map.getTerrain()){map.setTerrain(null);nut3D(false)}if(!S.bd.kb||map.getPitch()||map.getBearing()){map.stop();const h=huongThat();S.bd.kb=true;if(!ghim)le=h;map.jumpTo({bearing:0,pitch:0});apKB()}map.setMaxPitch(0);const v=vungGG();map.setMaxZoom(Math.max(19,Math.min(20,19+Math.log2(Math.min(v.w,v.h)/205))))}
-  else{map.setMaxPitch(75);map.setMaxZoom(21);$('gg').replaceChildren();ggKhoa='';ggO=ggCho=null}
+  if(g){if(map.getTerrain())map.setTerrain(null);if(!S.bd.kb||map.getBearing()||map.getPitch()>GOC_G||(!xem3D&&map.getPitch())){map.stop();const h=huongThat();S.bd.kb=true;if(!ghim)le=h;map.jumpTo({bearing:0,pitch:xem3D?Math.min(map.getPitch(),GOC_G):0});apKB()}map.setMaxPitch(xem3D?GOC_G:0);const v=vungGG();map.setMaxZoom(Math.max(19,Math.min(20,19+Math.log2(Math.min(v.w,v.h)/205))))}
+  else{map.setMaxPitch(75);map.setMaxZoom(21);$('gg').replaceChildren();$('ggN').hidden=true;ggKhoa='';ggO=ggCho=null}
   $('rZ').max=map.getMaxZoom();lePad();napGG();capBD()}
 function henGG(){if(!dangGG())return;clearTimeout(ggHen);ggHen=setTimeout(napGG,260)}
 function napGG(){if(!map||!san||!dangGG()||tab!=='BD'||map.isMoving())return;const v=vungGG(),e=$('gg');if(!v.w)return;e.style.top=v.t+'px';e.style.height=v.h+'px';
-  const z=map.getZoom(),c=map.unproject([v.w/2,v.t+v.h/2]),gz=Math.max(3,Math.min(20,Math.round(z+1))),s=2**(z+1-gz),d=3345*156543.034*Math.cos(c.lat*RD)/2**gz,k=[c.lng.toFixed(6),c.lat.toFixed(6),z.toFixed(3),v.w,v.h].join();if(k===ggKhoa){dayGG();return}ggKhoa=k;
-  const o=document.createElement('div'),f=document.createElement('iframe'),lan=++ggLan,moi={o,c:[c.lng,c.lat],z,v};f.style.cssText=`width:${v.w/s}px;height:${v.h/s}px;transform:scale(${s})`;f.referrerPolicy='no-referrer-when-downgrade';f.title='Google Maps';f.tabIndex=-1;
+  /* phần mặt đất đang thấy (khi nghiêng thì rộng dần về phía xa), tính bằng điểm ảnh ở cấp phóng z */
+  const z=map.getZoom(),N=512*2**z,g4=[[0,v.t],[v.w,v.t],[v.w,v.t+v.h],[0,v.t+v.h]].map(q=>{const l=map.unproject(q);return[mX(l.lng)*N,mY(l.lat)*N]}),X=g4.map(q=>q[0]),Y=g4.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y1=Math.max(...Y),y0=Math.max(Math.min(...Y),y1-5*v.h),rong=x1-x0,cao=y1-y0,ny=(y0+y1)/2/N,c={lng:(x0+x1)/2/N*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*ny)))/RD};
+  let gz=Math.max(3,Math.min(20,Math.round(z+1)));while(gz>3&&rong*cao/4**(z+1-gz)>7e6)gz--;const s=2**(z+1-gz),d=3345*156543.034*Math.cos(c.lat*RD)/2**gz,k=[c.lng.toFixed(6),c.lat.toFixed(6),z.toFixed(3),Math.round(rong),Math.round(cao)].join();if(k===ggKhoa){dayGG();return}ggKhoa=k;
+  const o=document.createElement('div'),f=document.createElement('iframe'),lan=++ggLan,moi={o,x:x0/N,y:y0/N,z,w:rong,h:cao};o.style.cssText=`width:${rong}px;height:${cao}px`;f.style.cssText=`width:${rong/s}px;height:${cao/s}px;transform:scale(${s})`;f.referrerPolicy='no-referrer-when-downgrade';f.title='Google Maps';f.tabIndex=-1;
   /* 1d: khoảng nhìn ứng với cấp phóng gz; 5e1: ảnh vệ tinh có tên đường */
   f.src=`https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d${d.toFixed(3)}!2d${c.lng.toFixed(7)}!3d${c.lat.toFixed(7)}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1svi!2s`;
   /* khung mới nằm dưới khung cũ cho tới khi hiện hình */
   let xong=false;const thay=()=>{if(xong)return;xong=true;if(lan!==ggLan){if(ggO!==moi)o.remove();return}ggO=moi;ggCho=null;for(const x of[...e.children])if(x!==o)x.remove();dayGG()};
   if(ggCho&&ggCho.o!==ggO?.o)ggCho.o.remove();if(ggO)ggCho=moi;else ggO=moi;f.onload=()=>setTimeout(thay,900);setTimeout(thay,6000);o.append(f);e.prepend(o);dayGG()}
-/* giữ khung đúng chỗ trong lúc bản đồ đang di chuyển */
-function dayGG(){if(!dangGG())return;for(const g of[ggO,ggCho]){if(!g||!g.o.isConnected)continue;const p=map.project(g.c),k=2**(map.getZoom()-g.z);g.o.style.transform=`translate(${p.x-g.v.w/2}px,${p.y-g.v.t-g.v.h/2}px) scale(${k})`}}
-function datNenBD(g){if(S.bd.nenG===g&&!tam3D)return;tam3D=false;S.bd.nenG=g;luu();apGG()}
+const mX=l=>(l+180)/360,mY=a=>(1-Math.asinh(Math.tan(a*RD))/Math.PI)/2;
+/* giữ khung đúng chỗ khi bản đồ di chuyển hay nghiêng: tìm phép chiếu đưa bốn điểm của khung tới đúng bốn điểm trên màn hình */
+function dayGG(){if(!dangGG())return;const t=parseFloat($('gg').style.top)||0;$('ggN').hidden=map.getPitch()<1;for(const g of[ggO,ggCho]){if(!g||!g.o.isConnected)continue;const N=512*2**g.z,P=(u,v)=>{const y=g.y+v/N,p=map.project([(g.x+u/N)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))/RD]);return[p.x,p.y-t]};
+  if(!map.getPitch()){const a=P(0,0);g.o.style.transform=`translate(${a[0]}px,${a[1]}px) scale(${2**(map.getZoom()-g.z)})`;continue}
+  /* lấy bốn điểm quanh tâm la bàn, luôn ở trước mắt nhìn */
+  const c=map.getCenter(),cu=(mX(c.lng)-g.x)*N,cv=(mY(c.lat)-g.y)*N,r=160*2**(g.z-map.getZoom()),[A,B,C,D]=[P(cu-r,cv-r),P(cu+r,cv-r),P(cu+r,cv+r),P(cu-r,cv+r)];
+  const dx1=B[0]-C[0],dx2=D[0]-C[0],sx=A[0]-B[0]+C[0]-D[0],dy1=B[1]-C[1],dy2=D[1]-C[1],sy=A[1]-B[1]+C[1]-D[1],m=dx1*dy2-dx2*dy1,G=(sx*dy2-dx2*sy)/m,H=(dx1*sy-sx*dy1)/m,a=B[0]-A[0]+G*B[0],b=D[0]-A[0]+H*D[0],e=B[1]-A[1]+G*B[1],f=D[1]-A[1]+H*D[1];
+  /* đổi từ ô vuông đơn vị về toạ độ của khung */
+  const q=1/(2*r),U=(cu-r)*q,V=(cv-r)*q,w=1-G*U-H*V;
+  g.o.style.transform=`matrix3d(${[a*q/w,e*q/w,0,G*q/w,b*q/w,f*q/w,0,H*q/w,0,0,1,0,(A[0]-a*U-b*V)/w,(A[1]-e*U-f*V)/w,0,1].map(x=>+x.toPrecision(12)).join()})`}}
+function datNenBD(g){if(S.bd.nenG===g)return;S.bd.nenG=g;luu();apGG();if(xem3D)ap3D()}
 $('bNenG').onclick=()=>datNenBD(true);$('bNenE').onclick=()=>datNenBD(false);
 /* đọc toạ độ từ: số thập phân, độ phút giây, hoặc link Google Maps */
 function docToaDo(s){
@@ -818,7 +829,7 @@ const doTu=()=>S.bd.tu?magDecl(tamBD()[1],tamBD()[0]):0;
 let pad={top:0,bottom:0},anhG=null,diemA=[];const dsD=()=>anhG?diemA:S.diem;
 /* đặt ảnh chụp làm nền đo: điểm (tam) của ảnh nằm đúng tâm la bàn, vùng nhà bán kính Ra nằm gọn trong la bàn */
 function datAnh(c,tam,Ra,noi){boAnh();
-  if(ghim)doiGhim(null);if(map.getTerrain())$('b3D').click();const h=huongThat();le=h;map.stop();map.jumpTo({center:noi||map.getCenter(),bearing:0,pitch:0});if(!S.bd.kb){S.bd.kb=true;apKB()}
+  if(ghim)doiGhim(null);if(xem3D){xem3D=false;nut3D(false);map.setTerrain(null)}const h=huongThat();le=h;map.stop();map.jumpTo({center:noi||map.getCenter(),bearing:0,pitch:0});if(!S.bd.kb){S.bd.kb=true;apKB()}
   const t=map.getCenter(),met=banKinh()*.62/Ra,a=(x,y)=>{const X=(x-tam[0])*met,Y=(tam[1]-y)*met,e=dich(t.lng,t.lat,90,1000),n=dich(t.lng,t.lat,0,1000);return[t.lng+(e[0]-t.lng)*X/1000,t.lat+(n[1]-t.lat)*Y/1000]},w=c.width,g=c.height;
   map.addLayer({id:'cheA',type:'background',paint:{'background-color':'#1d1512'}},'lb');map.addSource('anhG',{type:'image',url:c.toDataURL('image/jpeg',.93),coordinates:[a(0,0),a(w,0),a(w,g),a(0,g)]});map.addLayer({id:'anhG',type:'raster',source:'anhG',paint:{'raster-fade-duration':0}},'lb');anhG=c;diemA=[];veDiem();$('bAnhG').textContent='Bỏ ảnh chụp';$('bAnhG').classList.add('bat');$('pLop').hidden=true;apGG();capBD()}
 function boAnh(){if(!anhG)return;map.removeLayer('anhG');map.removeSource('anhG');map.removeLayer('cheA');anhG=null;diemA=[];veDiem();$('bAnhG').textContent='Đo từ ảnh chụp';$('bAnhG').classList.remove('bat');apGG();capBD()}
@@ -870,12 +881,10 @@ $('bLuu').onclick=()=>{if(!map)return;hop('Vị trí đã lưu',`${anhG?'<p>Đan
   $('fL').onsubmit=e=>{e.preventDefault();const c=tamBD();S.luu.unshift({ten:$('iL').value.trim()||'Vị trí '+(S.luu.length+1),c,b:huongThat(),r:banKinh(),co:S.bd.co,z:map.getZoom(),diem:JSON.parse(JSON.stringify(S.diem)),goc:[...S.goc],van:S.van});luu();$('bLuu').click()};
   $('dlN').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{boAnh();const l=S.luu[+b.dataset.m];le=0;S.diem=JSON.parse(JSON.stringify(l.diem||[]));S.goc=[...(l.goc||[])];$('bGoc').classList.toggle('bat',S.goc.length>0);S.van=l.van||S.van;ghim={c:l.c,r:l.r,co:l.co,b:l.b};map.jumpTo({center:l.c,zoom:l.z,bearing:S.bd.kb?0:l.b});doiGhim(ghim);veDiem();veGoc();doiMat();dl.close()});
   $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Xoá hẳn?';b.classList.add('bat');return}S.luu.splice(+b.dataset.x,1);luu();$('bLuu').click()})};
-$('b3D').onclick=()=>{if(!san)return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}const v=!map.getTerrain();
-  if(v&&dangGG()){tam3D=true;apGG();bao('Xem 3D bằng ảnh Esri, vì ảnh Google nhúng không có thế núi. Bấm 2D để về ảnh Google.',8000)}
-  map.setTerrain(v?{source:'dc',exaggeration:1.3}:null);nut3D(v);
+$('b3D').onclick=()=>{if(!san)return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}xem3D=!xem3D;if(xem3D&&dangGG())bao('Ảnh Google nhìn nghiêng. Muốn thấy núi nổi lên, thầy vào Lớp chọn Ảnh Esri.',7000);else bao('');ap3D()};
+function ap3D(){const g=dangGG();nut3D(xem3D);map.setTerrain(xem3D&&!g?{source:'dc',exaggeration:1.3}:null);if(xem3D&&g)map.setMaxPitch(GOC_G);
   /* đợi khung chỉnh lề xong rồi mới nghiêng, để chuyển động không bị ngắt giữa chừng */
-  setTimeout(()=>{if(!!map.getTerrain()===v)map.easeTo({pitch:v?58:0,duration:700})},180);
-  if(!v&&tam3D){bao('');setTimeout(()=>{if(tam3D&&!map.getTerrain()){tam3D=false;apGG()}},950)}};
+  const v=xem3D;setTimeout(()=>{if(xem3D!==v||anhG)return;map.easeTo({pitch:v?(dangGG()?GOC_G:58):0,duration:700});if(!v&&dangGG())setTimeout(()=>{if(!xem3D)apGG()},900)},180)}
 $('bGPS').onclick=()=>{if(!map)return;if(!navigator.geolocation){bao('Máy không hỗ trợ định vị.');return}bao('Đang định vị…',16000);navigator.geolocation.getCurrentPosition(p=>{bao('');boAnh();if(ghim)doiGhim(null);map.flyTo({center:[p.coords.longitude,p.coords.latitude],zoom:17.5})},()=>{bao('Chưa định vị được. Thầy cho phép quyền Vị trí rồi thử lại.')},{enableHighAccuracy:true,timeout:15000})};
 $('bTheo').onclick=async()=>{if(!map)return;theo=!theo;$('bTheo').setAttribute('aria-pressed',theo);if(theo&&!cb){await batCB();setTimeout(()=>{if(!cb){theo=false;$('bTheo').setAttribute('aria-pressed',false);bao('Không đọc được cảm biến la bàn.')}},2700)}};
 /* bảng Lớp: nắm vào chỗ trống hoặc thanh trên cùng để kéo đi, nhớ vị trí */
