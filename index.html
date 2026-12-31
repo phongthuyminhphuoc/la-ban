@@ -19,7 +19,7 @@
 :root{color-scheme:light;--do:#8F0F14;--do2:#B4161C;--dam:#6A0A0F;--vang:#F2C14E;--giay:#FFF6DC;--muc:#241812;--nhat:#76604C;--kem:#FFFBF1;--vien:#E7D5AC;--nen2:#F6EACB;--bong:0 1px 2px #5a30101f,0 6px 20px #5a301024;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--kem);color:var(--muc);font:600 17px/1.4 'BC',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none}
+html{background:#f8e7b9}body{background:#f8e7b9;color:var(--muc);font:600 17px/1.4 'BC',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 p{margin:0}em,i{font-style:normal}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 :focus-visible{outline:2px solid var(--do2);outline-offset:2px}[hidden]{display:none!important}
@@ -35,7 +35,7 @@ header h1{flex:1;margin:0;font-size:20px;line-height:1.1;font-weight:700;color:v
 #mMat{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 8px 0 11px;border-radius:12px;background:var(--giay);color:var(--do);font-weight:700;font-size:17px;line-height:1.05;white-space:nowrap;text-align:left}#mMat small{display:block;font-size:13px;font-weight:600;color:var(--nhat);margin-top:1px}
 #mCai{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--giay)}#mCai:active{background:var(--dam)}
 /* thanh dưới */
-nav{flex:none;display:flex;background:var(--kem);border-top:1px solid var(--vien);padding:3px 6px calc(var(--sb) + 3px);z-index:6}
+nav{flex:none;display:flex;background:#f8e7b9;padding:3px 6px calc(var(--sb) + 3px);z-index:6}
 nav button{flex:1;min-height:50px;font-size:14px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--nhat);position:relative}nav [aria-current=page]{color:var(--do);font-weight:700}nav [aria-current=page]::before{content:"";position:absolute;top:-4px;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--do)}
 nav svg{width:23px;height:23px}
 /* thẻ toạ hướng, hàng công cụ: dùng chung */
@@ -80,14 +80,21 @@ nav svg{width:23px;height:23px}
 .thap .truot{display:none}.thap #ria{min-height:23px}.thap #mTin{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thap .cot{gap:5px}
 @media (min-width:1100px){#duoi{right:auto;left:66px;bottom:10px;width:430px}#duoi .bang{margin-bottom:0}#ria{padding-inline:4px}}
 /* nền Google Maps nhúng: chừa chỗ để thấy đủ logo, nguồn ảnh và nút Mở trong Maps của Google */
-#gg{position:absolute;left:0;right:0;overflow:hidden}#lot{position:absolute;inset:0}#lot .maplibregl-ctrl-bottom-right{bottom:var(--pd,200px)}#gg>div{transition:opacity .25s;position:absolute;left:0;top:0;transform-origin:0 0}#ggN{position:absolute;z-index:3;right:0;bottom:var(--pd,200px);padding:1px 7px;background:#fffc;color:#222;font:11px/1.4 sans-serif;text-decoration:none}@media (min-width:1100px){#ggN{bottom:0}}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+#gg{position:absolute;left:0;right:0;overflow:hidden}#lot{position:absolute;inset:0;isolation:isolate}#lot .maplibregl-ctrl-bottom-right{bottom:0}#lot .maplibregl-ctrl-attrib{margin:0;padding:0 5px;background:none;color:#fffc!important;font:9px/11px sans-serif!important}#lot .maplibregl-ctrl-attrib a{color:inherit}#gg>div{transition:opacity .25s;position:absolute;left:0;top:0;transform-origin:0 0}#ggN{position:absolute;z-index:3;right:0;bottom:var(--pd,200px);padding:1px 7px;background:#fffc;color:#222;font:11px/1.4 sans-serif;text-decoration:none}@media (min-width:1100px){#ggN{bottom:0}}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
 #tBD.gg{background:none}.gg #ria{padding-bottom:42px}.gg .cot{top:118px}.gg.thap .cot{gap:4px;top:112px}.gg.thap .cot:not(.trai){top:66px}.gg.thap .ic{width:40px;height:40px}.gg.thap #ria{padding-bottom:36px}.gg #map .maplibregl-ctrl-bottom-right{display:none}.gg #tim input{box-shadow:inset 0 0 0 1px var(--vien)}
 .gg #bNhan{display:none}.gg #bDongMuc{grid-column:1/-1}
 /* thế đất */
 #dVe{display:grid;gap:8px}#dDoc{min-height:22px;text-align:center;font-size:16px}#dSvg{width:100%;height:auto;touch-action:pan-y;cursor:crosshair}#dSvg text{font:600 13px 'BC',sans-serif;fill:var(--nhat);stroke:none}#dSvg .dm{fill:var(--muc);font-size:14px}#dSvg .vl{stroke:#e7d5ac;stroke-width:1}#dSvg .dt{fill:#8A5D0B2b;stroke:none}#dSvg .dn{stroke:#8A5D0B;stroke-width:2}#dSvg .nh{stroke:#C8161D;stroke-width:1.500;stroke-dasharray:4 3}#dSvg .nc{fill:#C8161D;stroke:var(--kem);stroke-width:2}#dSvg .rv{stroke:var(--muc);stroke-width:1}#dSvg rect{stroke:none}#dSvg .rc{fill:var(--muc);stroke:var(--kem);stroke-width:2}#dVe table{width:100%;border-collapse:collapse;font-size:16px}#dVe th,#dVe td{padding:6px 4px;text-align:left;border-top:1px solid var(--vien);line-height:1.25}#dVe th{font-weight:600;color:#4a3526}#dVe small,.nho{font-size:13px;color:var(--nhat);line-height:1.35}.diem.cao{line-height:1.35}
 /* bảng dưới của Đo hướng nhà: gọn, không khung không nền; nền Esri trải kín màn hình nên lót màu kem phẳng cho dễ đọc */
 #duoi .bang{gap:3px;padding:5px 8px 1px}#duoi .but button,#duoi .but input{height:38px}#duoi .cu button{min-height:42px;gap:1px}#duoi .cu svg{width:20px;height:20px}
-@media (max-width:1099px){#duoi .bang{max-width:none;margin:0;border-radius:0;box-shadow:none;background:#f8e7b9}#duoi .bang>*{max-width:560px;margin-inline:auto}.gg #duoi .bang{background:none}#duoi .but button{background:#fffbf1b3}}
+#duoi .bang{max-width:none;margin:0;border-radius:0;box-shadow:none;background:none}#duoi .bang>*{max-width:560px;margin-inline:auto}#duoi{padding-bottom:var(--nv,0px)}
+/* chữ sáng có bóng để đọc được trên ảnh vệ tinh; dải mờ tối dần chỉ để đỡ chữ */
+html:has(body.tran),body.tran{background:#1c261a}
+.tran nav{position:absolute;left:0;right:0;bottom:0;background:none}.tran nav button{color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000}.tran nav [aria-current=page]{color:#FFD873}.tran nav [aria-current=page]::before{background:#FFD873}
+.tran :is(nav,#duoi .cu) svg{filter:drop-shadow(0 1px 2px #000c)}
+#tBD::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:calc(var(--pd,200px) + 34px);background:linear-gradient(#0000,#0007 45%,#000a);pointer-events:none}
+#duoi .bang{color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000}#duoi .th :is(em,i){color:#f7ecd3}#duoi .th span{color:#FFD873}#duoi .cu button{color:#fff}#duoi .cu button:active{background:#fff3}
+#duoi .but button{background:none;color:#fff;text-shadow:inherit;box-shadow:inset 0 0 0 1px #fff7}#duoi .but button:active{background:#fff3}#duoi .but input{background:none;border:1px solid #FFD873;color:#FFD873;text-shadow:inherit}#duoi #satN{text-shadow:none;color:var(--muc)}
 @media (max-width:425px){:is(#lBang,#duoi) .th b{font-size:18px}:is(#lBang,#duoi) .th span{font-size:18px;margin-left:4px}}
 @media (max-width:384px){:is(#lBang,#duoi) .th b,:is(#lBang,#duoi) .th span{font-size:17px}}
 /* đo hướng từ ảnh chụp */
@@ -103,7 +110,7 @@ nav svg{width:23px;height:23px}
 @media (min-width:900px){#dA{display:grid;grid-template:auto 1fr/1fr 400px}#dA .dau2{grid-column:1/-1}#khungA:has(#aMoi:not([hidden])){grid-column:1/-1}#aBang{border-top:0;border-left:1px solid var(--vien);align-content:start;padding:18px 16px;gap:16px;overflow-y:auto}}
 /* thẻ Bản vẽ nhà */
 #khung{flex:1;position:relative;overflow:hidden;background:#fff;touch-action:none}#cNha,#cMB{position:absolute;inset:0;width:100%;height:100%}#cMB{pointer-events:none}
-#tMB .bang{border-radius:0;margin-bottom:0;max-width:none;justify-items:center;padding-inline:14px}#tMB .bang>*{width:100%;max-width:560px}#tMB label{display:grid;grid-template-columns:80px 1fr 52px;align-items:center;font-size:15px}#tMB output{text-align:right;font-variant-numeric:tabular-nums}#tMB .bang b{font-size:20px;text-align:center;color:var(--do)}
+#tMB .bang{background:none;box-shadow:none;border-radius:0;margin-bottom:0;max-width:none;justify-items:center;padding-inline:14px}#tMB .bang>*{width:100%;max-width:560px}#tMB label{display:grid;grid-template-columns:80px 1fr 52px;align-items:center;font-size:15px}#tMB output{text-align:right;font-variant-numeric:tabular-nums}#tMB .bang b{font-size:20px;text-align:center;color:var(--do)}
 #mbNhan{position:absolute;left:10px;top:10px;background:var(--kem);box-shadow:var(--bong);border-radius:10px;padding:5px 11px;font-size:15px}
 /* thẻ Tinh bàn: theo giao diện Huyền Không Phi Tinh của thầy */
 #tLU{--line:#D8C9AE;--acc:#7A1F2B;--gold:#8A5D0B;--mid:#F3E6C4;--cell:#FFFDF7;--mu:#6B5646;--good:#14633F;--bad:#A12A2A;overflow-y:auto;display:block;padding:12px 10px 28px;user-select:text;-webkit-user-select:text;font-family:'BVP','BC',system-ui,sans-serif;font-weight:500;font-size:15px;line-height:1.5;color:#2A1A12}
@@ -595,7 +602,7 @@ function veLaBan(cv,o){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
-const BAN='31.12.2026-7';
+const BAN='31.12.2026-8';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
 /* đọc dữ liệu cũ trong máy và lọc từng mục, để dữ liệu hỏng hay của bản cũ không làm treo phần mềm */
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined;
@@ -639,7 +646,9 @@ function docMat(d){const t=r1(d+180),cT=SO8[cungIdx(docSon(t).i)],cH=SO8[cungIdx
 const IC={LB:'<circle cx="12" cy="12" r="10"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',BD:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',MB:'<path d="M3 21V9l9-6 9 6v12zM3 14h7v7M14 21v-7h7"/>',LU:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'};
 $('nav').innerHTML=[['LB','La bàn'],['BD','Đo hướng nhà'],['MB','Bản vẽ nhà'],['LU','Tinh bàn']].map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</button>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)mo(b.dataset.t)};
-function mo(t){tab=t;for(const k of['LB','BD','MB','LU'])$('t'+k).hidden=k!==t;$('nav').querySelectorAll('button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+/* thẻ Đo hướng nhà: bản đồ tràn xuống tận đáy, hàng thẻ và bảng số nằm thẳng trên ảnh, không nền */
+const apTran=()=>{document.body.classList.toggle('tran',tab==='BD'&&$('dA').hidden&&$('bdLoi').hidden);$('tBD').style.setProperty('--nv',nv()+'px')},nv=()=>document.body.classList.contains('tran')?$('nav').offsetHeight:0;
+function mo(t){tab=t;apTran();for(const k of['LB','BD','MB','LU'])$('t'+k).hidden=k!==t;$('nav').querySelectorAll('button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('mMat').hidden=t==='LU';if(!khoiDong&&t!=='LU'&&(t!=='BD'||S.hBD!==null)){S.ng=t;if(t!=='MB')S.ngDo=t;luu()}if(t==='LB')veLB();if(t==='BD')moBanDo();if(t==='MB')veMB();if(t==='LU')luan();datNen()}
 function doiMat(){luu();{const m=matDang(),N={lucphap:['Lục Pháp','Tam Nguyên 六法'],longmon:['Long Môn','Bát Cục 八局']}[m[0]]||(m[4]?[CUCTS[m[4]][0],'Trường Sinh 長生']:m[3]&&isNaN(m[3])&&m[1].startsWith('GĐ')?[m[1].slice(3),'Gia đình 卦']:[m[1],m[2]||'Tam Nguyên 三元']);$('matTen').textContent=N[0];$('matHan').textContent=N[1]}veSatN();if(tab==='LB')veLB();if(tab==='BD')veBD(true);if(tab==='MB')veMB();if(tab==='LU')luan()}
 
@@ -795,7 +804,7 @@ TROI={'sky-color':'#8fbfe0','horizon-color':'#e8f0f2','fog-color':'#dfe8ea','sky
 canh3D=()=>{map.setMaxPitch(xem3D?82:Math.max(75,map.getPitch()));map.setTerrain(xem3D?{source:'dc',exaggeration:1.3}:null);map.setSky(xem3D?TROI:undefined);vis('dm',xem3D?S.bd.dm3:S.bd.dm);map.setPaintProperty('dm','line-opacity',xem3D?['match',['get','level'],1,.6,.32]:['match',['get','level'],1,.85,.5]);apKB();lopNut();setTimeout(gonNguon,60);setTimeout(gonNguon,900)},
 nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
 let ggHen,ggKhoa='',ggLan=0,ggO=null,ggCho=null;
-const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=W>=1100?0:document.querySelector('#duoi .bang').offsetHeight;return{t,w:W,h:Math.max(60,H-t-d)}};
+const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=(W>=1100?0:document.querySelector('#duoi .bang').offsetHeight)+nv();return{t,w:W,h:Math.max(60,H-t-d)}};
 const GOC_G=52;
 function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=$('lot').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.nenG);$('bNenE').classList.toggle('bat',!S.bd.nenG);if(!map||!san)return;
   for(const l of['nen','vt'])vis(l,!g);vis('duong',!g&&S.bd.nhan);vis('ten',!g&&S.bd.nhan);
@@ -809,7 +818,7 @@ function henGG(){if(!dangGG())return;clearTimeout(ggHen);ggHen=setTimeout(napGG,
 function ngungGG(){clearTimeout(ggHen);if(ggCho){ggCho.o.remove();ggCho=null;ggLan++;ggKhoa=''}}
 /* bản đồ lót: ảnh Esri ghép ô, chạy đúng theo tay, nằm dưới khung Google. Chỗ nào Google chưa kịp tải thì thấy lớp này, không còn nền trống */
 let lot=null,vg=null;
-function datVung(){vg=vungGG();for(const q of[$('gg')]){q.style.top=vg.t+'px';q.style.height=vg.h+'px'}$('lot').style.clipPath=`inset(${vg.t}px 0 ${Math.max(0,$('tBD').clientHeight-vg.t-vg.h)}px 0)`}
+function datVung(){vg=vungGG();for(const q of[$('gg')]){q.style.top=vg.t+'px';q.style.height=vg.h+'px'}}
 function moLot(){if(lot){lot.resize();theoLot();return}
   lot=new maplibregl.Map({container:'lot',interactive:false,center:map.getCenter(),zoom:map.getZoom(),maxPitch:75,maxZoom:21,fadeDuration:0,pixelRatio:Math.min(devicePixelRatio||1,2),attributionControl:{compact:false},style:{version:8,sources:{
     vt:{type:'raster',tiles:['esri://{z}/{x}/{y}'],tileSize:256,maxzoom:19,attribution:'© Esri, Maxar'},
@@ -867,7 +876,7 @@ function datAnh(c,tam,Ra,noi){boAnh();thoiDiem();
   map.addLayer({id:'cheA',type:'background',paint:{'background-color':'#1d1512'}},'lb');map.addSource('anhG',{type:'image',url:c.toDataURL('image/jpeg',.93),coordinates:[a(0,0),a(w,0),a(w,g),a(0,g)]});map.addLayer({id:'anhG',type:'raster',source:'anhG',paint:{'raster-fade-duration':0}},'lb');anhG=c;diemA=[];veDiem();$('bAnhG').textContent='Bỏ ảnh chụp';$('bAnhG').classList.add('bat');$('pLop').hidden=true;apGG();capBD()}
 function boAnh(){if(!anhG)return;map.removeLayer('anhG');map.removeSource('anhG');map.removeLayer('cheA');anhG=null;diemA=[];veDiem();$('bAnhG').textContent='Đo từ ảnh chụp';$('bAnhG').classList.remove('bat');apGG();capBD()}
 $('bAnhG').onclick=()=>{if(anhG)boAnh();else $('bAnhD').click()};$('bAnhL').onclick=()=>$('bAnhD').click();
-function lePad(){const H=$('tBD').clientHeight;if(!H)return;const t=$('tim').offsetTop+$('tim').offsetHeight+4,rong=$('tBD').clientWidth>=1100,b=rong?14:$('duoi').offsetHeight,vb=$('duoi').offsetHeight;pad={top:t,bottom:b};if(map){const o=map.getPadding(),l=rong?340:0;if(o.top!==t||o.bottom!==b||o.left!==l)map.setPadding({top:t,bottom:b,left:l,right:0})}const c=document.querySelector('.cot'),y=c.offsetTop+c.offsetHeight+10,q=$('tBD').style;q.setProperty('--tt',y+'px');const con=H-(rong?20:vb)-y-4;$('tBD').classList.toggle('thap',con<74);q.setProperty('--th',Math.max(70,Math.min(260,con))+'px');q.setProperty('--pd',rong?'14px':document.querySelector('#duoi .bang').offsetHeight+4+'px')}
+function lePad(){const H=$('tBD').clientHeight;if(!H)return;const t=$('tim').offsetTop+$('tim').offsetHeight+4,rong=$('tBD').clientWidth>=1100,b=rong?14+nv():$('duoi').offsetHeight,vb=$('duoi').offsetHeight;pad={top:t,bottom:b};if(map){const o=map.getPadding(),l=rong?340:0;if(o.top!==t||o.bottom!==b||o.left!==l)map.setPadding({top:t,bottom:b,left:l,right:0})}const c=document.querySelector('.cot'),y=c.offsetTop+c.offsetHeight+10,q=$('tBD').style;q.setProperty('--tt',y+'px');const con=H-(rong?20+nv():vb)-y-4;$('tBD').classList.toggle('thap',con<74);q.setProperty('--th',Math.max(70,Math.min(260,con))+'px');q.setProperty('--pd',(rong?14:document.querySelector('#duoi .bang').offsetHeight+4)+nv()+'px')}
 const banKinh=()=>{if(ghim)return ghim.r*S.bd.co/ghim.co;const c=map.getContainer(),px=Math.min(c.clientWidth,Math.max(200,c.clientHeight-pad.top-pad.bottom)*.83)/2*S.bd.co/100;return px*40075016.7*Math.cos(map.getCenter().lat*RD)/(512*2**map.getZoom())};
 const huongThat=()=>d360((ghim?ghim.b:map.getBearing())+le);
 const docBD=()=>r1(huongThat()-doTu());
@@ -1197,6 +1206,9 @@ async function docCao(p){if(!cCao){const e=document.createElement('div');e.class
   try{const z=capZ(m),[a,n]=await Promise.all([layCao(p[0],p[1],z),layCao(c[0],c[1],z)]);if(lan!==lanCao||!cCao)return;e.innerHTML=`${dau}<br>Cao ${Math.round(a)} m, ${hon(a-n)}`}catch(_){if(lan===lanCao)e.textContent=dau+' · chưa đọc được cao độ'}}
 $('bThe').onclick=theDat;
 
+{const mo2=new MutationObserver(()=>{const c=document.body.classList.contains('tran');apTran();if(c!==document.body.classList.contains('tran')&&map){map.resize();lePad();if(san&&dangGG())apGG()}});for(const i of['dA','bdLoi'])mo2.observe($(i),{attributes:true,attributeFilter:['hidden']})}
+/* tự lên bản mới: mở phần mềm hoặc quay lại sau khi rời đi thì hỏi số bản trên trang, khác thì tải lại đúng thẻ đang xem */
+{let hoi=0;const xem=async()=>{if(!/^http/.test(location.protocol)||document.hidden||Date.now()-hoi<6e4)return;hoi=Date.now();try{const r=await fetch('ban.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const b=(await r.text()).trim();if(!/^\d\d\.\d\d\.\d{4}-\d+$/.test(b)||b===BAN||location.search==='?v='+b||dl.open||!$('dA').hidden||anhG)return;luuNgay();location.replace(location.pathname+'?v='+b+(tab==='BD'?'#do':''))}catch(_){}};document.addEventListener('visibilitychange',xem);addEventListener('pageshow',xem);setTimeout(xem,300)}
 self.__lb={S,dat,mui(){const c=tamBD(),q=map.project(dich(c[0],c[1],huongThat(),banKinh()*1.14)),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},tam(){const q=map.project(tamBD()),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},get map(){return map},get lot(){return lot},docBD,get Hdang(){return hNg(S.ng)},batCB};
 doiMat();mo(/^#do/.test(location.hash)?'BD':'LB');khoiDong=false;document.fonts.load("700 20px BC",'Ấ字A').then(()=>{if(tab==='LB')veLB();datNen()});
 }
