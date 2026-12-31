@@ -595,7 +595,7 @@ function veLaBan(cv,o){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
-const BAN='31.12.2026-6';
+const BAN='31.12.2026-7';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
 /* đọc dữ liệu cũ trong máy và lọc từng mục, để dữ liệu hỏng hay của bản cũ không làm treo phần mềm */
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined;
@@ -750,7 +750,8 @@ async function moBanDo(){
     let l=0,d=null,loi=null;for(;l<=5&&z-l>=10||l===0;l++){try{d=await lay(z-l,x>>l,y>>l);if(d.byteLength!==2521)break}catch(e){if(ab.signal.aborted)throw e;loi=e;d=null;if(z-l<19)throw e}}
     if(!d)throw loi||new Error('Không có ảnh');if(!l||d.byteLength===2521)return{data:d};
     const i=await createImageBitmap(new Blob([d])),n=2**l,w=i.width/n,c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(i,x%n*w,y%n*w,w,w,0,0,256,256);return{data:await(await new Promise(r=>c.toBlob(r,'image/jpeg',.94))).arrayBuffer()}});
-  const B=S.bd;
+  const B=S.bd;/* lần trước tắt máy lúc đang quay 3D: mở lại thì Bắc ở trên, giữ nguyên số độ */
+  if((B.kb||B.nenG)&&B.b){le=d360(le+B.b);B.le=le;B.b=0}
   map=new maplibregl.Map({container:'map',center:B.c,zoom:B.z,bearing:B.b,maxPitch:75,maxZoom:21,attributionControl:false,canvasContextAttributes:{antialias:(devicePixelRatio||1)<2},style:{version:8,sources:{
     vt:{type:'raster',tiles:['esri://{z}/{x}/{y}'],tileSize:devicePixelRatio>=1.5?128:256,maxzoom:19,attribution:'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics'},
     duong:{type:'raster',tiles:[NHAN_+'World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},
