@@ -620,7 +620,7 @@ function veLaBan(cv,o){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
 const KEY='mp-laban-1';
-const BAN='31.12.2026-9';
+const BAN='31.12.2026-10';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
 const diemL=v=>mang(v).filter(d=>d&&['long','sa','thuy'].includes(d.t)&&td2(d.p)),gocL=v=>mang(v).filter(g=>typeof g==='number'&&isFinite(g)),vanL=v=>[1,2,3,4,5,6,7,8,9].includes(v)?v:null,
 locLuu=v=>mang(v).filter(l=>l&&td2(l.c)&&typeof l.b==='number'&&isFinite(l.b)).map(l=>({ten:String(l.ten||'Vị trí').slice(0,80),c:l.c,b:l.b,r:soH(l.r,1,1e7,60),co:soH(l.co,20,100,80),z:soH(l.z,1,21,17),diem:diemL(l.diem),goc:gocL(l.goc),van:vanL(l.van),the:bo(l.the,undefined)}));
@@ -869,7 +869,7 @@ function napGG(){if(!map||!san||!dangGG()||tab!=='BD'||map.isMoving())return;dat
   const lan=++ggLan,moi=khungGG(c,{x:x0/N,y:y0/N,z,w:rong,h:cao},gz),{o,f}=moi;
   /* khung mới để trong suốt cho tới khi có hình, rồi mới hiện dần lên trên khung cũ */
   if(ggCho)ggCho.o.remove();ggCho=moi;let xong=false;const thay=()=>{if(xong||lan!==ggLan||ggCho!==moi)return;xong=true;const cu=ggO;ggO=moi;ggCho=null;dayGG();setTimeout(()=>{if(cu)cu.o.remove()},320)};
-  f.onload=()=>setTimeout(thay,1300);setTimeout(thay,9000);o.style.opacity=.01;o.append(f);e.append(o);dayGG()}
+  /* mạng yếu thì khung nạp lâu, ảnh trong khung còn lâu hơn: đợi theo tốc độ mạng, khỏi hiện mảng xám che ảnh lót */const t0=performance.now();f.onload=()=>setTimeout(thay,Math.max(1300,Math.min(6000,(performance.now()-t0)*6)));setTimeout(thay,15000);o.style.opacity=.01;o.append(f);e.append(o);dayGG()}
 /* dựng một khung nhúng: 1d là khoảng nhìn ứng với cấp phóng gz; 5e1 là ảnh vệ tinh có tên đường */
 function khungGG(c,g,gz){const o=document.createElement('div'),f=document.createElement('iframe'),s=2**(g.z+1-gz),d=3345*156543.034*Math.cos(c.lat*RD)/2**gz;o.style.cssText=`width:${g.w}px;height:${g.h}px`;f.style.cssText=`width:${g.w/s}px;height:${g.h/s}px;transform:scale(${s})`;f.referrerPolicy='no-referrer-when-downgrade';f.title='Google Maps';f.tabIndex=-1;
   f.src=`https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d${d.toFixed(3)}!2d${c.lng.toFixed(7)}!3d${c.lat.toFixed(7)}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1svi!2s`;return{...g,o,f}}
