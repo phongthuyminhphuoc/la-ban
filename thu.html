@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>La Bàn Minh Phước (bản thử)</title><meta name="robots" content="noindex">
+<title>La Bàn Phong Thuỷ Minh Phước</title>
 <meta name="claude:search" content="La bàn phong thuỷ 羅盤 trên điện thoại: ba mặt 24 Sơn Hướng, Tam Hợp, Tam Nguyên; đặt la bàn lên bản đồ vệ tinh hoặc bản vẽ nhà; lập tinh bàn Huyền Không Phi Tinh, xem sát trong năm. Giao diện đỏ sơn mài, mặt la bàn vàng. Feng shui compass, luopan.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 :root{color-scheme:light;--do:#8F0F14;--do2:#B4161C;--dam:#6A0A0F;--vang:#F2C14E;--giay:#FFF6DC;--muc:#241812;--nhat:#76604C;--kem:#FFFBF1;--vien:#E7D5AC;--nen2:#F6EACB;--bong:0 1px 2px #5a30101f,0 6px 20px #5a301024;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--kem);color:var(--muc);font:600 17px/1.4 'BC',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none}
+html{background:#f8e7b9}body{background:#f8e7b9;color:var(--muc);font:600 17px/1.4 'BC',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 p{margin:0}em,i{font-style:normal}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 :focus-visible{outline:2px solid var(--do2);outline-offset:2px}[hidden]{display:none!important}
@@ -35,7 +35,7 @@ header h1{flex:1;margin:0;font-size:20px;line-height:1.1;font-weight:700;color:v
 #mMat{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 8px 0 11px;border-radius:12px;background:var(--giay);color:var(--do);font-weight:700;font-size:17px;line-height:1.05;white-space:nowrap;text-align:left}#mMat small{display:block;font-size:13px;font-weight:600;color:var(--nhat);margin-top:1px}
 #mCai{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--giay)}#mCai:active{background:var(--dam)}
 /* thanh dưới */
-nav{flex:none;display:flex;background:var(--kem);border-top:1px solid var(--vien);padding:3px 6px calc(var(--sb) + 3px);z-index:6}
+nav{flex:none;display:flex;background:#f8e7b9;padding:3px 6px calc(var(--sb) + 3px);z-index:6}
 nav button{flex:1;min-height:50px;font-size:14px;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--nhat);position:relative}nav [aria-current=page]{color:var(--do);font-weight:700}nav [aria-current=page]::before{content:"";position:absolute;top:-4px;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--do)}
 nav svg{width:23px;height:23px}
 /* thẻ toạ hướng, hàng công cụ: dùng chung */
@@ -80,12 +80,23 @@ nav svg{width:23px;height:23px}
 .thap .truot{display:none}.thap #ria{min-height:23px}.thap #mTin{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thap .cot{gap:5px}
 @media (min-width:1100px){#duoi{right:auto;left:66px;bottom:10px;width:430px}#duoi .bang{margin-bottom:0}#ria{padding-inline:4px}}
 /* nền Google Maps nhúng: chừa chỗ để thấy đủ logo, nguồn ảnh và nút Mở trong Maps của Google */
-#gg{position:absolute;left:0;right:0;overflow:hidden}#lot{display:none}#ttCho{position:absolute;z-index:3;left:50%;top:40%;transform:translate(-50%,-50%);padding:7px 14px;border-radius:12px;background:var(--kem);box-shadow:var(--bong);font-size:15px;white-space:nowrap}.nam{position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;display:none;touch-action:none;cursor:grab}.tt .nam{display:block}.tt:not(.khoa) #map,.tt:not(.khoa) #map *{pointer-events:none!important}.tt:not(.khoa) #map :is(.nam,.nhanGoc){pointer-events:auto!important}.tt:not(.khoa):not(.keoKim) #gg iframe{pointer-events:auto}.tt .truot.trai,.tt #thuoc{visibility:hidden}#lot .maplibregl-ctrl-bottom-right{bottom:var(--pd,200px)}#gg>div{transition:opacity .25s;position:absolute;left:0;top:0;transform-origin:0 0}#ggN{position:absolute;z-index:3;right:0;bottom:var(--pd,200px);padding:1px 7px;background:#fffc;color:#222;font:11px/1.4 sans-serif;text-decoration:none}@media (min-width:1100px){#ggN{bottom:0}}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
-#tBD.gg{background:none}.gg #ria{padding-bottom:42px}.gg .cot{top:118px}.gg.thap .cot{gap:4px;top:112px}.gg.thap .cot:not(.trai){top:66px}.gg.thap .ic{width:40px;height:40px}.gg.thap #ria{padding-bottom:36px}.gg #map .maplibregl-ctrl-bottom-right{display:none}.gg #tim input{box-shadow:inset 0 0 0 1px var(--vien)}
-.gg #bNhan{display:none}.gg #bDongMuc{grid-column:1/-1}
+#gg{position:absolute;left:0;right:0;overflow:hidden}#gg::before{content:"Đang tải ảnh Google…";position:absolute;left:0;right:0;top:52px;text-align:center;color:#fffc;font-size:14px}#gg>div{transition:opacity .25s;position:absolute;left:0;top:0;transform-origin:0 0}#ggN{position:absolute;z-index:3;right:0;bottom:var(--pd,200px);padding:1px 7px;background:#fffc;color:#222;font:11px/1.4 sans-serif;text-decoration:none}@media (min-width:1100px){#ggN{bottom:0}}#gg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+#tBD.gg{background:#1f2a22}.gg #ria{padding-bottom:42px}.gg .cot{top:118px}.gg.thap .cot{gap:4px;top:112px}.gg.thap .cot:not(.trai){top:66px}.gg.thap .ic{width:40px;height:40px}.gg.thap #ria{padding-bottom:36px}.gg #map .maplibregl-ctrl-bottom-right{display:none}.gg #tim input{box-shadow:inset 0 0 0 1px var(--vien)}
+.gg #bNhan{display:none}#iDo[aria-invalid=true]{border-color:#ff6b5e!important;color:#ffb3ab!important}#satN>b{align-self:center;padding:0 3px;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}.gg #bDongMuc{grid-column:1/-1}
+/* thế đất */
+#dVe{display:grid;gap:8px}#dDoc{min-height:22px;text-align:center;font-size:16px}#dSvg{width:100%;height:auto;touch-action:pan-y;cursor:crosshair}#dSvg text{font:600 13px 'BC',sans-serif;fill:var(--nhat);stroke:none}#dSvg .dm{fill:var(--muc);font-size:14px}#dSvg .vl{stroke:#e7d5ac;stroke-width:1}#dSvg .dt{fill:#8A5D0B2b;stroke:none}#dSvg .dn{stroke:#8A5D0B;stroke-width:2}#dSvg .nh{stroke:#C8161D;stroke-width:1.500;stroke-dasharray:4 3}#dSvg .nc{fill:#C8161D;stroke:var(--kem);stroke-width:2}#dSvg .rv{stroke:var(--muc);stroke-width:1}#dSvg rect{stroke:none}#dSvg .rc{fill:var(--muc);stroke:var(--kem);stroke-width:2}#dVe table{width:100%;border-collapse:collapse;font-size:16px}#dVe th,#dVe td{padding:6px 4px;text-align:left;border-top:1px solid var(--vien);line-height:1.25}#dVe th{font-weight:600;color:#4a3526}#dVe small,.nho{font-size:13px;color:var(--nhat);line-height:1.35}.diem.cao{line-height:1.35}
 /* bảng dưới của Đo hướng nhà: gọn, không khung không nền; nền Esri trải kín màn hình nên lót màu kem phẳng cho dễ đọc */
 #duoi .bang{gap:3px;padding:5px 8px 1px}#duoi .but button,#duoi .but input{height:38px}#duoi .cu button{min-height:42px;gap:1px}#duoi .cu svg{width:20px;height:20px}
-@media (max-width:1099px){#duoi .bang{max-width:none;margin:0;border-radius:0;box-shadow:none;background:#f8e7b9}#duoi .bang>*{max-width:560px;margin-inline:auto}.gg #duoi .bang{background:none}#duoi .but button{background:#fffbf1b3}}
+#duoi .bang{max-width:none;margin:0;border-radius:0;box-shadow:none;background:none}#duoi .bang>*{max-width:560px;margin-inline:auto}#duoi{padding-bottom:var(--nv,0px)}
+/* chữ sáng có bóng để đọc được trên ảnh vệ tinh; dải mờ tối dần chỉ để đỡ chữ */
+html:has(body.tran),body.tran{background:#1c261a}
+.tran nav{position:absolute;left:0;right:0;bottom:0;background:none}.tran nav button{color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000}.tran nav [aria-current=page]{color:#FFD873}.tran nav [aria-current=page]::before{background:#FFD873}
+.tran :is(nav,#duoi .cu) svg{filter:drop-shadow(0 1px 2px #000c)}
+@media (min-width:1100px){.gg #duoi::before{content:"";position:absolute;z-index:-1;left:-170px;right:-170px;top:-70px;bottom:-10px;background:radial-gradient(ellipse 50% 100% at 50% 100%,#000c 30%,#000a 58%,#0004 82%,#0000);pointer-events:none}}#tBD::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:calc(var(--pd,200px) + 34px);background:linear-gradient(#0000,#0007 45%,#000a);pointer-events:none}
+#duoi .bang{color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000}#duoi .th :is(em,i){color:#f7ecd3}#duoi .th span{color:#FFD873}#duoi .cu button{color:#fff}#duoi .cu button:active{background:#fff3}
+#duoi .but button{background:none;color:#fff;text-shadow:inherit;box-shadow:inset 0 0 0 1px #fff7}#duoi .but button:active{background:#fff3}#duoi .but input{background:none;border:1px solid #FFD873;color:#FFD873;text-shadow:inherit}#duoi #satN{text-shadow:none;color:var(--muc)}
+@media (max-width:425px){:is(#lBang,#duoi) .th b{font-size:18px}:is(#lBang,#duoi) .th span{font-size:18px;margin-left:4px}}
+@media (max-width:384px){:is(#lBang,#duoi) .th b,:is(#lBang,#duoi) .th span{font-size:17px}}
 /* đo hướng từ ảnh chụp */
 #dA{position:absolute;inset:0;z-index:8;background:var(--kem);display:flex;flex-direction:column}#dA .dau2{flex:none;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-bottom:1px solid var(--vien)}#dA h2{flex:1;margin:0;font-size:20px;line-height:1.15;color:var(--do)}#aDong{width:44px;height:44px;font-size:28px;color:var(--nhat)}
 #khungA{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;background:var(--kem)}#cA{position:absolute;inset:0;width:100%;height:100%}
@@ -99,7 +110,7 @@ nav svg{width:23px;height:23px}
 @media (min-width:900px){#dA{display:grid;grid-template:auto 1fr/1fr 400px}#dA .dau2{grid-column:1/-1}#khungA:has(#aMoi:not([hidden])){grid-column:1/-1}#aBang{border-top:0;border-left:1px solid var(--vien);align-content:start;padding:18px 16px;gap:16px;overflow-y:auto}}
 /* thẻ Bản vẽ nhà */
 #khung{flex:1;position:relative;overflow:hidden;background:#fff;touch-action:none}#cNha,#cMB{position:absolute;inset:0;width:100%;height:100%}#cMB{pointer-events:none}
-#tMB .bang{border-radius:0;margin-bottom:0;max-width:none;justify-items:center;padding-inline:14px}#tMB .bang>*{width:100%;max-width:560px}#tMB label{display:grid;grid-template-columns:80px 1fr 52px;align-items:center;font-size:15px}#tMB output{text-align:right;font-variant-numeric:tabular-nums}#tMB .bang b{font-size:20px;text-align:center;color:var(--do)}
+#tMB .bang{background:none;box-shadow:none;border-radius:0;margin-bottom:0;max-width:none;justify-items:center;padding-inline:14px}#tMB .bang>*{width:100%;max-width:560px}#tMB label{display:grid;grid-template-columns:80px 1fr 52px;align-items:center;font-size:15px}#tMB output{text-align:right;font-variant-numeric:tabular-nums}#tMB .bang b{font-size:20px;text-align:center;color:var(--do)}
 #mbNhan{position:absolute;left:10px;top:10px;background:var(--kem);box-shadow:var(--bong);border-radius:10px;padding:5px 11px;font-size:15px}
 /* thẻ Tinh bàn: theo giao diện Huyền Không Phi Tinh của thầy */
 #tLU{--line:#D8C9AE;--acc:#7A1F2B;--gold:#8A5D0B;--mid:#F3E6C4;--cell:#FFFDF7;--mu:#6B5646;--good:#14633F;--bad:#A12A2A;overflow-y:auto;display:block;padding:12px 10px 28px;user-select:text;-webkit-user-select:text;font-family:'BVP','BC',system-ui,sans-serif;font-weight:500;font-size:15px;line-height:1.5;color:#2A1A12}
@@ -121,6 +132,20 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:100
 .dl .hang{justify-content:flex-start}.dl .sat{display:flex;align-items:center;gap:8px}.dl .sat::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
 .muc{display:flex;gap:8px;align-items:center;border-top:1px solid var(--vien);padding-top:9px}.muc>span{flex:1;line-height:1.25}
 .luoiM{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.luoiM button{display:grid;justify-items:center;gap:5px;padding:8px 2px 9px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--vien);font-size:15px;line-height:1.1;font-weight:700}.luoiM button:nth-child(5):last-child{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:8px 14px;text-align:left}.luoiM button:nth-child(5):last-child canvas{width:60px}.luoiM canvas{width:min(100% - 8px,76px);aspect-ratio:1}.luoiM small{display:block;font-size:13px;color:var(--nhat);font-weight:600;margin-top:2px}.luoiM [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--do2);color:var(--do);background:#FFF1E4}
+/* ===== KHÔNG NỀN: mọi thẻ chỉ có một mặt nền liền tới đáy; nút, ô, bảng số nằm thẳng trên đó. Đang bật thì đổi màu và có viền ===== */
+nav{background:var(--kem)}.sang nav{position:absolute;left:0;right:0;bottom:0;background:none}.sang :is(#tLB,#tMB){padding-bottom:var(--nh,58px)}
+.cu [aria-pressed=true],.cu .bat{background:none;color:var(--do2);box-shadow:inset 0 0 0 1.5px var(--do2)}
+#khung{background:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),#0000);mask-image:linear-gradient(#000 calc(100% - 20px),#0000)}#mbNhan{background:none;box-shadow:none;padding:0;color:var(--nhat)}
+.sang #tLU{padding-bottom:calc(var(--nh,58px) + 34px);-webkit-mask-image:linear-gradient(#000 calc(100% - var(--nh,58px) - 26px),#0000 calc(100% - var(--nh,58px)));mask-image:linear-gradient(#000 calc(100% - var(--nh,58px) - 26px),#0000 calc(100% - var(--nh,58px)))}
+#tLU :is(.khoi,.dau div,.o,.o.giua,.hop){background:none}#tLU .khoi{border:0;padding:4px 4px 10px}#tLU tr:first-child th{background:none}#tLU .nut.phu{background:none}#tLU .nut.bat{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}#tLU{--line:#c9ae7c;--mu:#5d4838}.dau{gap:2px 8px}.dau div{padding:2px}
+#tBD :is(.ic,#tim input,#bAnhD){background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff9;text-shadow:0 1px 3px #000,0 0 3px #000}#tBD :is(.ic,#tim,#bAnhD) svg{filter:drop-shadow(0 1px 2px #000)}#tim input::placeholder{color:#fff;opacity:1}#tBD #tim button{color:#fff}
+#tBD .ic[aria-pressed=true]{color:#FFD873;box-shadow:inset 0 0 0 2px #FFD873}.truot::before{display:none}.truot input{filter:drop-shadow(0 1px 2px #000)}
+#duoi .cu :is([aria-pressed=true],.bat){background:none;color:#FFD873;box-shadow:inset 0 0 0 1.5px #FFD873}#duoi #satN button:not([aria-pressed=true]){background:none;color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000;box-shadow:inset 0 0 0 1px #fff7,inset 0 -4px 0 var(--c)}#duoi #satN [aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff}
+#bSat.co:not(.bat)::after{box-shadow:0 0 0 1.5px #fff}
+#tBD::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:66px;background:linear-gradient(#0008,#0000);pointer-events:none}
+#tBD :is(.ic,#tim,#bAnhD) svg{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2.5px #000)}#tBD :is(.ic,#tim input,#bAnhD){box-shadow:inset 0 0 0 1px #fffc,0 0 5px #0009,inset 0 0 14px #0005;text-shadow:0 0 2px #000,0 1px 4px #000}
+#tBD .ic[aria-pressed=true]{color:#FFD873!important;box-shadow:inset 0 0 0 2px #FFD873,0 0 5px #0009,inset 0 0 14px #0005!important}
+#mbNhan{font-size:13px;line-height:1.2;max-width:104px;left:8px;top:8px}@media (min-width:900px){#mbNhan{max-width:none;font-size:15px}#san{--d:min(100vw - 14px,100dvh - var(--st) - var(--sb) - 300px,760px)}#lBang{margin-top:18px}}
 </style></head><body>
 <header><h1>La Bàn 羅盤<small>Phong Thuỷ Huyền Không Minh Phước</small></h1><button id="mMat" aria-haspopup="dialog"><span><span id="matTen"></span><small id="matHan"></small></span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button id="mCai" aria-label="Tuỳ chỉnh"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
 <main>
@@ -131,18 +156,18 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:100
  <div class="cu"><button id="bCB"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l6.5 17-6.5-4.5L5.5 20z"/></svg><span>Bật cảm biến</span></button><button id="bKhoa" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Khoá</span></button><button id="bTo" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Phóng to</span></button><button id="bDo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.500h.1M12 9.500h.1M16 9.500h.1M8 14.500h8"/></svg><span>Nhập độ</span></button></div></div>
 </section>
 <section id="tBD" hidden>
- <div id="lot" hidden></div><div id="gg" hidden></div><div id="ttCho" hidden>Đang tải ảnh Google…</div><div id="map"></div><a id="ggN" hidden href="https://www.google.com/maps" target="_blank" rel="noopener">Ảnh, dữ liệu bản đồ © Google và đối tác · Mở trong Maps</a>
+ <div id="gg" hidden aria-hidden="true"></div><div id="map"></div><a id="ggN" hidden href="https://www.google.com/maps" target="_blank" rel="noopener">Ảnh, dữ liệu bản đồ © Google và đối tác · Mở trong Maps</a>
  <form id="tim"><input type="text" id="iTim" placeholder="Địa chỉ, toạ độ hoặc link Google Maps" aria-label="Tìm địa chỉ, toạ độ hoặc link Google Maps" enterkeyhint="search" autocomplete="off"><button aria-label="Tìm"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg></button></form>
  <button id="bAnhD" title="Đo hướng nhà từ ảnh chụp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path d="M7.500 12.500L12 8.500l4.500 4M9 12v4h6v-4"/></svg>Đo ảnh</button>
  <div class="cot trai"><button class="ic" id="bBac" aria-pressed="true" aria-label="Giữ Bắc ở trên" title="Giữ Bắc ở trên"><svg id="kimBac" viewBox="0 0 40 40" width="34" height="34"><path d="M20 5l5.500 15h-11z" fill="#D3151C"/><path d="M20 35l5.500-15h-11z" fill="#2A5FB8"/><circle cx="20" cy="20" r="2" fill="#fff"/></svg></button><button class="ic" id="bGhim" aria-pressed="false" aria-label="Lập cực" title="Lập cực: ghim la bàn xuống đất"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21v-8M12 13l-4-9h8z"/><path d="M7 21h10"/></svg></button><button class="ic" id="bLuu" aria-label="Vị trí đã lưu" title="Vị trí đã lưu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>
  <div class="cot"><button class="ic" id="bGPS" aria-label="Về vị trí của tôi" title="Về vị trí của tôi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button class="ic" id="bTheo" aria-label="Quay theo điện thoại" title="Quay theo điện thoại" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l6.5 17-6.5-4.5L5.5 20z"/></svg></button><button class="ic" id="b3D" aria-pressed="false">3D</button></div>
  <div class="truot trai"><input type="range" id="rZ" min="4" max="21" step=".05" aria-label="Phóng to thu nhỏ bản đồ" title="Phóng to thu nhỏ bản đồ"></div>
  <div class="truot phai"><input type="range" id="rCo" min="20" max="100" aria-label="Cỡ la bàn" title="Cỡ la bàn"></div>
- <div id="pLop" hidden><div class="tay"><span></span><button id="xLop" aria-label="Đóng bảng">×</button></div><label>Nền la bàn<input type="range" id="rDam" min="0" max="100"></label><div class="hang"><button class="nut phu" id="bNenG">Ảnh Google</button><button class="nut phu" id="bNenE">Ảnh Esri</button><button class="nut phu" id="bNhan">Tên đường</button><button class="nut phu" id="bDongMuc">Đường đồng mức</button><a class="nut phu" id="bGG" href="https://www.google.com/maps" target="_blank" rel="noopener">Mở Google Maps</a><a class="nut phu" id="bGE" href="https://earth.google.com/web/" target="_blank" rel="noopener">Mở Google Earth</a><button class="nut phu" style="grid-column:1/-1" id="bAnhG">Đo từ ảnh chụp</button></div></div>
+ <div id="pLop" hidden><div class="tay"><span></span><button id="xLop" aria-label="Đóng bảng">×</button></div><label>Nền la bàn<input type="range" id="rDam" min="0" max="100"></label><div class="hang"><button class="nut phu" id="bNhan">Tên đường</button><button class="nut phu" id="bDongMuc">Đường đồng mức</button><a class="nut phu" id="bGG" href="https://www.google.com/maps" target="_blank" rel="noopener">Mở Google Maps</a><a class="nut phu" id="bGE" href="https://earth.google.com/web/" target="_blank" rel="noopener">Mở Google Earth</a><button class="nut phu" style="grid-column:1/-1" id="bAnhG">Đo từ ảnh chụp</button></div></div>
  <div id="duoi"><div id="ria"><div id="thuoc"><span id="oThuoc"></span></div><span id="mTin" role="status"></span><span id="riaP"></span></div>
  <div class="bang"><div class="th"><div><p><em>Toạ 坐</em><span id="mTd"></span></p><b id="mT"></b><i id="mTm"></i></div><button id="bDo2" aria-label="Nhập độ hoặc chọn sơn hướng"><p><em>Hướng 向</em><span id="mHd"></span></p><b id="mH"></b><i id="mHm"></i></button></div><div id="satN" hidden></div>
  <div class="but"><button data-n="-1" aria-label="Giảm 1 độ">−1°</button><button data-n="-.1" aria-label="Giảm 0,1 độ">−0,1</button><input type="text" inputmode="decimal" id="iDo" aria-label="Độ hướng nhà" autocomplete="off"><button data-n=".1" aria-label="Tăng 0,1 độ">+0,1</button><button data-n="1" aria-label="Tăng 1 độ">+1°</button></div>
- <div class="cu"><button id="bKhoaBD" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Khoá</span></button><button id="bGoc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 20h15M5 20L16 5M12.5 20a8 8 0 0 0-3-6"/></svg><span>Góc</span></button><button id="bDiem"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s6.5-6.2 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></svg><span>Điểm</span></button><button id="bSat" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/></svg><span>Sát</span></button><button id="bLop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.500 8.500zM3.500 13L12 17.500 20.500 13"/></svg><span>Lớp</span></button><button id="bAn" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><span>Ẩn</span></button><button id="bChup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.500 7.500H8l1.500-2.500h5L16 7.500h4.500v11.500h-17z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Chụp</span></button></div></div></div>
+ <div class="cu"><button id="bKhoaBD" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Khoá</span></button><button id="bGoc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 20h15M5 20L16 5M12.5 20a8 8 0 0 0-3-6"/></svg><span>Góc</span></button><button id="bDiem"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s6.5-6.2 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></svg><span>Điểm</span></button><button id="bThe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2.500 19l6.500-11 4 6.500 2.500-3.500 6 8z"/></svg><span>Thế đất</span></button><button id="bSat" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/></svg><span>Sát</span></button><button id="bLop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.500 8.500zM3.500 13L12 17.500 20.500 13"/></svg><span>Lớp</span></button><button id="bAn" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><span>Ẩn</span></button><button id="bChup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.500 7.500H8l1.500-2.500h5L16 7.500h4.500v11.500h-17z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Chụp</span></button></div></div></div>
  <div id="bdLoi" hidden><b>Bản đồ chưa mở được ở đây</b><p id="bdLy"></p><button class="nut" id="bThuLai">Thử lại</button><button class="nut phu" id="bAnhL">Đo hướng từ ảnh chụp</button></div>
  <div id="dA" hidden><div class="dau2"><h2>Đo hướng từ ảnh chụp</h2><button id="aDong" aria-label="Đóng">×</button></div>
  <div id="khungA"><canvas id="cA"></canvas><div id="aMoi"><ol><li>Mở Google Maps (bật ảnh vệ tinh) hoặc Google Earth, phóng to cho nhà nằm gọn giữa màn hình.</li><li>Tắt chế độ 3D. Nếu thấy hình la bàn nhỏ thì bấm vào đó để Bắc quay về phía trên.</li><li>Chụp màn hình, rồi chọn ảnh đó ở đây. Trên máy tính có thể dán thẳng ảnh vào.</li></ol><button class="nut" id="aChon">Chọn ảnh chụp</button><div class="hang"><a class="nut phu" id="aGG" href="https://www.google.com/maps" target="_blank" rel="noopener">Mở Google Maps</a><a class="nut phu" id="aGE" href="https://earth.google.com/web/" target="_blank" rel="noopener">Mở Google Earth</a></div></div></div>
@@ -331,9 +356,13 @@ function khiSao(sao,van){const d=mod(sao-van,9);return d===0?'Vượng 旺':d===
 const vanNam=y=>{const m=mod(y-1864,180);return Math.floor(m/20)+1};
 /* ---- địa lý ---- */
 const RD=Math.PI/180;
-function dich(lng,lat,brg,m){const R=6378137,d=m/R,b=brg*RD,p=lat*RD,l=lng*RD,p2=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(b));return[(l+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(p2)))/RD,p2/RD]}
-function phuongVi(a,b){const p=a[1]*RD,q=b[1]*RD,l=(b[0]-a[0])*RD;return d360(Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l))/RD)}
-function khoangCach(a,b){const p=a[1]*RD,q=b[1]*RD,x=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[0]-a[0])*RD/2)**2;return 2*6378137*Math.asin(Math.sqrt(x))}
+/* Trái Đất dẹt: coi là hình cầu thì phương vị lệch tới 0,19° ở hướng chéo. Tính theo elipxoit WGS84, vĩ độ giữa; xa quá 60 km thì dùng công thức cầu */
+const E2=.00669437999014,bkE=p=>{const w=1-E2*Math.sin(p)**2;return[6378137*(1-E2)/w**1.5,6378137/Math.sqrt(w)]};
+const dichCau=(l,p,b,m)=>{const d=m/6378137,p2=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(b));return[(l+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(p2)))/RD,p2/RD]};
+function dich(lng,lat,brg,m){const b=brg*RD,p=lat*RD,l=lng*RD;if(m>6e4||Math.abs(lat)>84)return dichCau(l,p,b,m);let dp=0,dl=0;for(let i=0;i<4;i++){const q=p+dp/2,[M,N]=bkE(q),a=b+dl*Math.sin(q)/2;dp=m*Math.cos(a)/M;dl=m*Math.sin(a)/(N*Math.cos(q))}return[(l+dl)/RD,(p+dp)/RD]}
+const giuaE=(a,b)=>{const p=a[1]*RD,q=b[1]*RD,g=(p+q)/2,l=lech(b[0],a[0])*RD,[M,N]=bkE(g);return{x:N*Math.cos(g)*l,y:M*(q-p),t:l*Math.sin(g)/2}};
+function phuongVi(a,b){const e=giuaE(a,b);if(Math.hypot(e.x,e.y)<=6.2e4)return d360((Math.atan2(e.x,e.y)-e.t)/RD);const p=a[1]*RD,q=b[1]*RD,l=(b[0]-a[0])*RD;return d360(Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l))/RD)}
+function khoangCach(a,b){const e=giuaE(a,b),k=Math.hypot(e.x,e.y);if(k<=6.2e4)return k;const p=a[1]*RD,q=b[1]*RD,x=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[0]-a[0])*RD/2)**2;return 2*6378137*Math.asin(Math.sqrt(x))}
 /* ===== CÁC VÒNG THEO 3 MẪU LA BÀN CỦA THẦY ===== */
 /* 24 sơn hướng: cặp số [nửa đầu, nửa sau] của mỗi sơn, đọc từ ảnh mẫu, từ Tý thuận kim đồng hồ */
 const CAP24='49 86 36 72 18 81 27 63 79 16 42 24 61 97 92 38 74 47 83 29 68 94 31 13'.split(' ');
@@ -590,24 +619,30 @@ function veLaBan(cv,o){
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const so=(n,k=1)=>n.toFixed(k).replace('.',','),r1=d=>Math.round(d360(d)*10)/10%360;
-const KEY='mp-laban-thu';/* bản thử: lưu riêng, lần đầu lấy theo bản chính */
-const BAN='THỬ 31.12.2026-5';
+const KEY='mp-laban-1';
+const BAN='01.01.2027-1';
 const soH=(v,lo,hi,md)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):md,bo=(v,md)=>typeof v==='boolean'?v:md,mang=v=>Array.isArray(v)?v:[],td2=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(v[1])<=85&&Math.abs(v[0])<=360;
+const diemL=v=>mang(v).filter(d=>d&&['long','sa','thuy'].includes(d.t)&&td2(d.p)),gocL=v=>mang(v).filter(g=>typeof g==='number'&&isFinite(g)),vanL=v=>[1,2,3,4,5,6,7,8,9].includes(v)?v:null,
+locLuu=v=>mang(v).filter(l=>l&&td2(l.c)&&typeof l.b==='number'&&isFinite(l.b)).map(l=>({ten:String(l.ten||'Vị trí').slice(0,80),c:l.c,b:l.b,r:soH(l.r,1,1e7,60),co:soH(l.co,20,100,80),z:soH(l.z,1,21,17),diem:diemL(l.diem),goc:gocL(l.goc),van:vanL(l.van),the:bo(l.the,undefined)}));
 /* đọc dữ liệu cũ trong máy và lọc từng mục, để dữ liệu hỏng hay của bản cũ không làm treo phần mềm */
-const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('mp-laban-1'))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined;
-  const diem=v=>mang(v).filter(d=>d&&['long','sa','thuy'].includes(d.t)&&td2(d.p)),goc=v=>mang(v).filter(g=>typeof g==='number'&&isFinite(g)),van=v=>[1,2,3,4,5,6,7,8,9].includes(v)?v:null;
-  return{mat:HOLE[o.mat]?o.mat:'son24',cuc:CUCTS[o.cuc]?o.cuc:'kim',to:DACBIET[o.to]||GIADINH.some(g=>g[0]===o.to)||[1,2,3,4,6,7,8,9].includes(o.to)?o.to:'',han:bo(o.han,false),tb:bo(o.tb,true),the:bo(o.the,false),van:van(o.van)||vanNam(namXuan()),nam:namXuan(),
-    sat:mang(o.sat).filter(k=>['ts','nh','tp','mk','tt'].includes(k)),satMo:bo(o.satMo,false),goc:goc(o.goc),diem:diem(o.diem),h:soH(o.h,0,360,120.9),hBD:soH(o.hBD,0,360,null),hTay:soH(o.hTay,0,360,0),ng:['LB','BD','MB','TAY'].includes(o.ng)?o.ng:'LB',ngDo:o.ngDo==='BD'?'BD':'LB',lop:mang(o.lop).length===2?o.lop.map(x=>soH(x,0,1,.5)):undefined,
-    bd:{c:td2(b.c)?b.c:[105.8342,21.0278],z:soH(b.z,1,21,16),b:cu?0:soH(b.b,-360,360,0),le:soH(cu?b.b:b.le,-360,360,0),kb:bo(b.kb,true),co:soH(b.co,20,100,80),dam:o.nenTrong?soH(b.dam,0,100,0):0,tu:bo(b.tu,true),dm:bo(b.dm,false),nhan:bo(b.nhan,true),nenG:bo(b.nenG,true)},nenTrong:1,
+const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!o||typeof o!=='object'||Array.isArray(o))o={};const b=o.bd&&typeof o.bd==='object'?o.bd:{},m=o.mb&&typeof o.mb==='object'?o.mb:{},cu=b.kb===undefined,dd=o.daDo&&typeof o.daDo==='object'?o.daDo:null,gh=b.gh;
+  return{mat:HOLE[o.mat]?o.mat:'son24',cuc:CUCTS[o.cuc]?o.cuc:'kim',to:DACBIET[o.to]||GIADINH.some(g=>g[0]===o.to)||[1,2,3,4,6,7,8,9].includes(o.to)?o.to:'',han:bo(o.han,false),tb:bo(o.tb,true),the:bo(o.the,false),van:vanL(o.van)||vanNam(namXuan()),nam:namXuan(),
+    sat:mang(o.sat).filter(k=>['ts','nh','tp','mk','tt'].includes(k)),satMo:bo(o.satMo,false),goc:gocL(o.goc),diem:diemL(o.diem),h:soH(o.h,0,360,120.9),hBD:soH(o.hBD,0,360,null),hTay:!dd&&o.ng!=='TAY'?null:soH(o.hTay,0,360,null),daDo:dd?{LB:!!dd.LB,BD:!!dd.BD,MB:!!dd.MB}:{LB:typeof o.h==='number'&&o.h!==120.9,BD:typeof o.hBD==='number',MB:typeof m.h==='number'&&m.h!==120},ng:['LB','BD','MB','TAY'].includes(o.ng)?o.ng:'LB',ngDo:['BD','TAY'].includes(o.ngDo)?o.ngDo:'LB',lop:mang(o.lop).length===2?o.lop.map(x=>soH(x,0,1,.5)):undefined,
+    bd:{c:td2(b.c)?b.c:[105.8342,21.0278],z:soH(b.z,1,21,16),b:cu?0:soH(b.b,-360,360,0),le:soH(cu?b.b:b.le,-360,360,0),kb:bo(b.kb,true),co:soH(b.co,20,100,80),dam:o.nenTrong?soH(b.dam,0,100,0):0,tu:bo(b.tu,true),dm:bo(b.dm,false),nhan:bo(b.nhan,true),nenG:true,dm3:bo(b.dm3,true),rd:[500,1000,2000,5000].includes(b.rd)?b.rd:1000,gh:gh&&td2(gh.c)&&[gh.r,gh.co,gh.b].every(x=>typeof x==='number'&&isFinite(x))&&gh.r>0&&gh.co>0?{c:gh.c,r:gh.r,co:gh.co,b:gh.b}:null},nenTrong:1,
     mb:{h:soH(m.h,0,359.9,120),xoay:soH(m.xoay,-180,180,0),co:soH(m.co,30,140,92)},
-    luu:mang(o.luu).filter(l=>l&&td2(l.c)&&typeof l.b==='number'&&isFinite(l.b)).map(l=>({ten:String(l.ten||'Vị trí'),c:l.c,b:l.b,r:soH(l.r,1,1e7,60),co:soH(l.co,20,100,80),z:soH(l.z,1,21,17),diem:diem(l.diem),goc:goc(l.goc),van:van(l.van)}))}})();
-let hen;const luu=()=>{clearTimeout(hen);hen=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
-const luuNgay=()=>{clearTimeout(hen);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};addEventListener('pagehide',luuNgay);document.addEventListener('visibilitychange',()=>{if(document.hidden)luuNgay()});
+    luu:locLuu(o.luu),luuBan:soH(o.luuBan,0,1e9,0)}})();
+/* ghi vào máy. Mở hai thẻ cùng lúc thì danh sách vị trí đã lưu lấy bản sửa sau cùng (luuBan), thẻ mở từ trước không ghi đè mất */
+let hen=0;const dongBo=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&soH(o.luuBan,0,1e9,0)>S.luuBan){S.luu=locLuu(o.luu);S.luuBan=o.luuBan}}catch(e){}},
+ghiMay=()=>{clearTimeout(hen);hen=0;dongBo();try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}},
+luu=()=>{if(!hen)hen=setTimeout(ghiMay,250)},luuNgay=()=>{if(hen)ghiMay()},suaLuu=f=>{dongBo();f();S.luuBan++;return ghiMay()};
+addEventListener('pagehide',luuNgay);document.addEventListener('visibilitychange',()=>{if(document.hidden)luuNgay();else{dongBo();quaNam();if(tab==='LB')veLB()}});
+/* để phần mềm mở qua Lập Xuân hay qua tiết khí thì năm, tháng tự đổi theo */
+let nayN=namXuan(),nayT=thangTiet(Date.now());const quaNam=()=>{const y=namXuan(),t=thangTiet(Date.now());if(y===nayN&&t===nayT)return;if(S.nam===nayN)S.nam=y;nayN=y;nayT=t;doiMat()};setInterval(()=>{if(!document.hidden)quaNam()},6e5);
 const satBat=()=>satNam(S.nam).filter(s=>S.sat.includes(s.k));
 const nhanSon=d=>{const s=docSon(r1(d));return`${s.ten} ${s.han} ${TINH8[cungIdx(s.i)]}`};
 let tab='LB',khoiDong=true;
 /* hướng của từng nguồn đo; S.ng là nguồn dùng gần nhất, để thẻ Tinh bàn luận đúng nhà đang xem */
-const NGUON={LB:'La bàn',BD:'Đo hướng nhà',MB:'Bản vẽ nhà',TAY:'Nhập tay'},hNg=k=>r1(k==='BD'?(S.hBD??S.h):k==='MB'?S.mb.h:k==='TAY'?S.hTay:S.h);
+const NGUON={LB:'La bàn',BD:'Đo hướng nhà',MB:'Bản vẽ nhà',TAY:'Nhập tay'},hNg=k=>r1(k==='BD'?(S.hBD??S.h):k==='MB'?S.mb.h:k==='TAY'?(S.hTay??S.h):S.h);
 
 /* ---- thanh mặt la bàn & điều hướng ---- */
 const MAT=[['Mặt la bàn chính',[['son24','24 Sơn Hướng','二十四山'],['tamhop','Tam Hợp','三合'],['tamnguyen','Tam Nguyên','三元'],['lucphap','Lục Pháp Tam Nguyên','六法']]],
@@ -635,8 +670,10 @@ function docMat(d){const t=r1(d+180),cT=SO8[cungIdx(docSon(t).i)],cH=SO8[cungIdx
 const IC={LB:'<circle cx="12" cy="12" r="10"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',BD:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',MB:'<path d="M3 21V9l9-6 9 6v12zM3 14h7v7M14 21v-7h7"/>',LU:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'};
 $('nav').innerHTML=[['LB','La bàn'],['BD','Đo hướng nhà'],['MB','Bản vẽ nhà'],['LU','Tinh bàn']].map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</button>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)mo(b.dataset.t)};
-function mo(t){tab=t;for(const k of['LB','BD','MB','LU'])$('t'+k).hidden=k!==t;$('nav').querySelectorAll('button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('mMat').hidden=t==='LU';if(!khoiDong&&t!=='LU'&&(t!=='BD'||S.hBD!==null)){S.ng=t;if(t!=='MB')S.ngDo=t;luu()}if(t==='LB')veLB();if(t==='BD')moBanDo();if(t==='MB')veMB();if(t==='LU')luan();datNen()}
+/* thẻ Đo hướng nhà: bản đồ tràn xuống tận đáy, hàng thẻ và bảng số nằm thẳng trên ảnh, không nền */
+const apTran=()=>{document.body.classList.toggle('tran',tab==='BD'&&$('dA').hidden&&$('bdLoi').hidden);document.body.classList.toggle('sang',tab!=='BD');document.body.style.setProperty('--nh',$('nav').offsetHeight+'px');$('tBD').style.setProperty('--nv',nv()+'px')},nv=()=>document.body.classList.contains('tran')?$('nav').offsetHeight:0;
+function mo(t){tab=t;apTran();for(const k of['LB','BD','MB','LU'])$('t'+k).hidden=k!==t;$('nav').querySelectorAll('button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('mMat').hidden=t==='LU';/* chỉ tính là nguồn đo khi thầy đã đo ở thẻ ấy, ghé qua thì không */if(!khoiDong&&t!=='LU'&&S.daDo[t]&&S.ng!==t){S.ng=t;if(t!=='MB')S.ngDo=t;luu()}try{sessionStorage.setItem('mp-the',t+Date.now())}catch(e){}if(t==='LB')veLB();if(t==='BD')moBanDo();if(t==='MB')veMB();if(t==='LU')luan();datNen()}
 function doiMat(){luu();{const m=matDang(),N={lucphap:['Lục Pháp','Tam Nguyên 六法'],longmon:['Long Môn','Bát Cục 八局']}[m[0]]||(m[4]?[CUCTS[m[4]][0],'Trường Sinh 長生']:m[3]&&isNaN(m[3])&&m[1].startsWith('GĐ')?[m[1].slice(3),'Gia đình 卦']:[m[1],m[2]||'Tam Nguyên 三元']);$('matTen').textContent=N[0];$('matHan').textContent=N[1]}veSatN();if(tab==='LB')veLB();if(tab==='BD')veBD(true);if(tab==='MB')veMB();if(tab==='LU')luan()}
 
 /* ---- tinh bàn ---- */
@@ -647,7 +684,7 @@ let khoa=false,cb=false,tbK='',Z=1,zx=0,zy=0;
 function veLB(){const w=$('san').clientWidth;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);
   const o=veLaBan($('cLB'),{px:Math.min(3400,Math.round(w*dpr*Math.max(1.25,Z))),...veO(),nen:0});
   $('tb').hidden=!S.tb;const c=w*o.trong*.985*.735;$('tb').style.width=c+'px';$('tb').style.fontSize=c/3*.27+'px';tbK='';dat(S.h)}
-function dat(h){const cu=S.h;S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=docSon(t);if(tab==='LB'&&d!==cu)S.ng=S.ngDo='LB';
+function dat(h){const cu=S.h;S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=docSon(t);if(tab==='LB'&&d!==cu){S.ng=S.ngDo='LB';S.daDo.LB=true}
   $('cLB').style.transform=`rotate(${-d}deg)`;
   $('lH').textContent=nhanSon(d);$('lHd').textContent=so(d)+'°';$('lHm').textContent=a.mota;
   $('lT').textContent=nhanSon(t);$('lTd').textContent=so(t)+'°';$('lTm').textContent=b.mota;
@@ -659,7 +696,7 @@ function dat(h){const cu=S.h;S.h=r1(h);const d=S.h,t=r1(d+180),a=docSon(d),b=doc
 /* kéo tay */
 {let g=null;const ngon=new Map(),goc=e=>{const r=$('san').getBoundingClientRect(),c=Z*r.width/2;return Math.atan2(e.clientX-r.left-zx-c,-(e.clientY-r.top-zy-c))*180/Math.PI};let hai=null;
 const doHai=()=>{const[a,b]=[...ngon.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.hypot(a[0]-b[0],a[1]-b[1])}};
-$('tLB').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ngon.set(e.pointerId,[e.clientX,e.clientY]);if(ngon.size===2){g=null;hai=doHai();return}if($('san').contains(e.target)&&!(cb&&!khoa)){g=[goc(e),S.h];try{$('san').setPointerCapture(e.pointerId)}catch(_){}}});
+$('tLB').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ngon.set(e.pointerId,[e.clientX,e.clientY]);if(ngon.size===2){g=null;hai=doHai();return}if($('san').contains(e.target)&&cb){if(khoa)$('lTin').textContent='Đang khoá số đo. Bấm Nhập độ để chỉnh, hoặc Mở khoá.';return}if($('san').contains(e.target)){g=[goc(e),S.h];try{$('san').setPointerCapture(e.pointerId)}catch(_){}}});
 $('tLB').addEventListener('pointermove',e=>{if(ngon.has(e.pointerId))ngon.set(e.pointerId,[e.clientX,e.clientY]);if(hai&&ngon.size===2){const n=doHai();if(hai.d>8)phong(n.d/hai.d,n.x,n.y,n.x-hai.x,n.y-hai.y);hai=n}else if(g)dat(g[1]-lech(goc(e),g[0]))});
 const buong=e=>{ngon.delete(e.pointerId);g=null;hai=null};for(const t of['pointerup','pointercancel'])addEventListener(t,buong);
 self.__ngon=ngon}
@@ -676,11 +713,10 @@ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 addEventListener('gesturestart',e=>{e.preventDefault();s0=1},{passive:false});
 addEventListener('gesturechange',e=>{e.preventDefault();if(cham())return;const f=e.scale/s0;s0=e.scale;if(tab==='LB')phong(f,e.clientX,e.clientY);else if(tab==='MB')phongNha(f,e.clientX,e.clientY);else if(tab==='BD'&&map){const r=map.getContainer().getBoundingClientRect();map.easeTo({zoom:map.getZoom()+Math.log2(f),around:map.unproject([e.clientX-r.left,e.clientY-r.top]),duration:0})}},{passive:false})}
 /* cảm biến */
-let nghieng=false,hx=null,hy=null,laAbs=false,cuoi=0;
+let tinCu='',hx=null,hy=null,laAbs=false,cuoi=0;
 function nhanCB(e){
   let h=null;
-  if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;laAbs=true;
-    $('lTin').textContent=e.webkitCompassAccuracy>15||e.webkitCompassAccuracy<0?'La bàn đang nhiễu. Thầy tránh sắt thép, nam châm và xoay máy hình số 8.':''}
+  let nhieu=false;if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;laAbs=true;nhieu=e.webkitCompassAccuracy>15||e.webkitCompassAccuracy<0}
   else if((e.type==='deviceorientationabsolute'||e.absolute)&&e.alpha!==null){h=360-e.alpha;laAbs=true}
   if(h===null)return;
   h+=(screen.orientation&&screen.orientation.angle)||0;cuoi=Date.now();
@@ -689,7 +725,9 @@ function nhanCB(e){
   if(!cb)batXong();
   const gx=Math.max(-14,Math.min(14,-(e.gamma||0)*.7)),gy=Math.max(-14,Math.min(14,-(e.beta||0)*.7));$('bot').setAttribute('transform',`translate(${gx.toFixed(1)} ${gy.toFixed(1)})`);
   if(!khoa&&tab==='LB')dat(m);if(theo&&tab==='BD'&&map)datThat(m+magDecl(tamBD()[1],tamBD()[0]));
-  if(tab==='LB'&&!khoa){const ng=Math.max(Math.abs(e.beta||0),Math.abs(e.gamma||0))>25;if(ng!==nghieng){nghieng=ng;$('lTin').textContent=ng?'Máy đang nghiêng. Thầy đặt nằm ngang để số đo đúng.':''}}}
+  /* một lời nhắc duy nhất, chỉ ghi khi đổi, để không bị lần đọc sau xoá mất */
+  const tin=nhieu?'La bàn đang nhiễu. Thầy tránh sắt thép, nam châm và xoay máy hình số 8.':Math.max(Math.abs(e.beta||0),Math.abs(e.gamma||0))>25?'Máy đang nghiêng. Thầy đặt nằm ngang để số đo đúng.':'';
+  if(!khoa&&tin!==tinCu){tinCu=tin;$('lTin').textContent=tin;if(theo&&tab==='BD')bao(tin,tin?6e4:0)}}
 function batXong(){cb=true;$('bCB').hidden=true;$('bKhoa').hidden=false;$('lTin').textContent='';$('bot').style.display=''}
 async function batCB(){
   $('lTin').textContent='Đang mở cảm biến…';let tin='Ở đây không đọc được cảm biến la bàn. Thầy kéo vòng la bàn hoặc nhập độ.';
@@ -700,16 +738,17 @@ async function batCB(){
   }catch(e){tin='Chưa được phép đọc cảm biến. Thầy cho phép quyền Chuyển động, hoặc xoay la bàn bằng tay.'}
   setTimeout(()=>{if(!cb)$('lTin').textContent=tin},2500)}
 $('bCB').onclick=batCB;$('bot').style.display='none';
-$('bKhoa').onclick=()=>{khoa=!khoa;$('bKhoa').lastElementChild.textContent=khoa?'Mở khoá':'Khoá';$('bKhoa').classList.toggle('bat',khoa)};
+$('bKhoa').onclick=()=>{khoa=!khoa;tinCu='';$('lTin').textContent='';$('bKhoa').lastElementChild.textContent=khoa?'Mở khoá':'Khoá';$('bKhoa').classList.toggle('bat',khoa)};
 $('bTo').onclick=()=>{const w=$('san').clientWidth;if(Z>1){Z=1;zx=zy=0}else{Z=2;zx=-w/2;zy=0;$('san').classList.add('to')}datZ()};
 
 /* ---- hộp thoại ---- */
 const dl=$('dl');dl.onclick=e=>{if(e.target===dl)dl.close()};
 function hop(t,h){$('dlN').innerHTML=`<h2>${t}<button data-dong aria-label="Đóng">×</button></h2>${h}`;$('dlN').querySelector('[data-dong]').onclick=()=>dl.close();if(!dl.open)dl.showModal()}
-const docSo=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?v:null};
+/* độ từ 0 đến 360: 189,5 hoặc 189°30'. Gõ nhầm (1895, 12abc) thì trả null, không đoán */
+const docSo=s=>{const t=String(s).trim();let m=t.match(/^(\d{1,3})(?:[.,](\d*))?\s*(?:°|độ)?$/i),v;if(m)v=+(m[1]+'.'+(m[2]||0));else{m=t.match(/^(\d{1,3})\s*°\s*(\d{1,2})\s*(?:['’′]\s*(?:(\d{1,2})\s*(?:["”″]|'')?)?)?$/);if(!m||+m[2]>59||+(m[3]||0)>59)return null;v=+m[1]+m[2]/60+(m[3]||0)/3600}return v<=360?v:null},SAIDO='Số từ 0 đến 360, ví dụ 189,5';
 function nhapDo(cu,f){
   hop('Nhập độ hướng',`<form id="fD" class="hang"><input type="text" inputmode="decimal" id="iD" value="${so(cu)}" aria-label="Độ" style="flex:1"><button class="nut">Đặt</button></form><h3>Hoặc chọn sơn hướng</h3><div class="hang">${SON.map((s,i)=>`<button class="nut phu" data-s="${i*15}" style="flex:1 0 21%">${s} ${HAN[i]}</button>`).join('')}</div>`);
-  $('iD').select();$('fD').onsubmit=e=>{e.preventDefault();const v=docSo($('iD').value);if(v===null){$('iD').value='';$('iD').placeholder='Chỉ nhập số, ví dụ 189,5';return}f(d360(v));dl.close()};
+  $('iD').select();$('fD').onsubmit=e=>{e.preventDefault();const v=docSo($('iD').value);if(v===null){$('iD').value='';$('iD').placeholder=SAIDO;return}f(d360(v));dl.close()};
   $('dlN').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{f(+b.dataset.s);dl.close()})}
 $('bDo').onclick=$('bSonL').onclick=()=>nhapDo(S.h,v=>{if(cb&&!khoa)$('bKhoa').click();dat(v)});
 function caiDat(){
@@ -724,19 +763,28 @@ function caiDat(){
   $('bMoi').onclick=()=>{luuNgay();location.replace(location.pathname+'?v='+Date.now()+location.hash)};
   const y=$('dlN').scrollTop;
   $('dlN').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
-    if(k==='nam')S.nam+=+v;else if(k==='sat')S.sat=S.sat.includes(v)?S.sat.filter(x=>x!==v):[...S.sat,v];else if(k==='van')S.van=+v;else if(k==='the')S.the=!!+v;else if(k==='tb')S.tb=!S.tb;else if(k==='han')S.han=!!+v;else if(k==='tu')S.bd.tu=!!+v;
+    if(k==='nam')S.nam+=+v;else if(k==='sat')S.sat=S.sat.includes(v)?S.sat.filter(x=>x!==v):[...S.sat,v];else if(k==='van')S.van=+v;else if(k==='the')S.the=!!+v;else if(k==='tb')S.tb=!S.tb;else if(k==='han')S.han=!!+v;else if(k==='tu')doiTu(!!+v);
     const z=$('dlN').scrollTop,z2=dl.scrollTop;doiMat();caiDat();$('dlN').scrollTop=z;dl.scrollTop=z2})}
+/* nhà đứng yên, chỉ đổi cách đọc: số đo trên bản đồ đổi theo ngay, dù đang ở thẻ nào */
+function doiTu(v){if(v===S.bd.tu)return;const c=map?tamBD():S.bd.c,d=magDecl(c[1],c[0]);S.bd.tu=v;if(S.hBD!==null)S.hBD=r1(S.hBD+(v?-d:d));if(map)docGiu=huongThat()-doTu()}
 $('mCai').onclick=caiDat;
 
 /* ---- THẺ BẢN ĐỒ ---- */
-let map=null,theo=false,ghim=null,le=S.bd.le||0,an=false,bdKhoa=false,datDiem=null,mk=[],dem=null,san=false;
+let map=null,theo=false,ghim=S.bd.gh,le=ghim?0:S.bd.le||0,an=false,bdKhoa=false,datDiem=null,mk=[],dem=null,san=false;
+const gonNguon=()=>{const at=document.querySelector('#map .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}};
 const VE_TINH='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',NHAN_='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/',DO_CAO='https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 const thu=u=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';const t=setTimeout(()=>r(false),9000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});
 let dangMo=false;
+/* iPhone thu hồi bộ nhớ hình khi phần mềm nằm chờ. Thư viện chỉ dựng lại bộ vẽ, còn ảnh đã nạp thì mất: nạp lại cả kiểu bản đồ */
+function phucHoi(m,truoc,sau){m.on('webglcontextrestored',()=>{truoc();const k=m.getStyle();delete k.terrain;delete k.sky;m.setTerrain(null);m.once('style.load',sau);m.setStyle(k,{diff:false});
+  /* kho ảnh dùng lại của bộ vẽ còn giữ ảnh đã chết, để đó thì ảnh vệ tinh bị thay bằng mảnh hình khác */m.painter._tileTextures={}})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&map)setTimeout(()=>{const g=map.painter.context.gl;if(!document.hidden&&g.isContextLost()&&!anhG&&$('dA').hidden&&!dl.open){luuNgay();ghiMay();location.reload()}},2500)});
 async function moBanDo(){
-  if(map){map.resize();lePad();veBD(true);capBD();henGG();return}if(dangMo)return;dangMo=true;$('mTin').textContent='Đang mở bản đồ…';
-  const ok=await thu(VE_TINH.replace('{z}',3).replace('{y}',3).replace('{x}',6));dangMo=false;$('mTin').textContent='';
-  if(!ok){$('bdLoi').hidden=false;$('bdLy').textContent=self.claude||self!==top?'Trang xem thử này không được phép tải ảnh vệ tinh. Thầy mở tệp LaBanMinhPhuoc.html trên máy tính hoặc đưa lên website của thầy thì bản đồ chạy đủ.':'Thầy kiểm tra lại mạng rồi bấm Thử lại.';return}
+  if(map){map.resize();lePad();veBD(true);capBD();henGG();return}if(dangMo)return;
+  const hong=()=>{$('bdLoi').hidden=false;$('bdLy').textContent=self.claude||self!==top?'Trang xem thử này không được phép tải ảnh vệ tinh. Thầy mở tệp LaBanMinhPhuoc.html trên máy tính hoặc đưa lên website của thầy thì bản đồ chạy đủ.':'Thầy kiểm tra lại mạng rồi bấm Thử lại.'},mau=()=>thu(VE_TINH.replace('{z}',3).replace('{y}',3).replace('{x}',6));
+  /* nền Google thì mở ngay, dò mạng chạy phía sau; Esri hỏng mà mạng còn thì vẫn dùng Google */
+  if(S.bd.nenG&&!self.claude&&self===top&&navigator.onLine)mau().then(async ok=>{if(ok)return;try{await fetch('ban.txt?t='+Date.now(),{cache:'no-store'});bao('Ảnh Esri đang không tải được nên chưa xem được 3D. Ảnh Google vẫn dùng bình thường.',9000)}catch(_){hong()}});
+  else{dangMo=true;$('mTin').textContent='Đang mở bản đồ…';const ok=await mau();dangMo=false;$('mTin').textContent='';if(!ok){hong();return}}
   $('bdLoi').hidden=true;
   dem=new mlcontour.DemSource({url:DO_CAO,encoding:'terrarium',maxzoom:14,worker:true});dem.setupMaplibre(maplibregl);
   /* ảnh Esri nét nhất: màn hình nét cao lấy sâu thêm một cấp; nơi chưa có cấp 19 thì phóng từ cấp 18 */
@@ -745,7 +793,8 @@ async function moBanDo(){
     let l=0,d=null,loi=null;for(;l<=5&&z-l>=10||l===0;l++){try{d=await lay(z-l,x>>l,y>>l);if(d.byteLength!==2521)break}catch(e){if(ab.signal.aborted)throw e;loi=e;d=null;if(z-l<19)throw e}}
     if(!d)throw loi||new Error('Không có ảnh');if(!l||d.byteLength===2521)return{data:d};
     const i=await createImageBitmap(new Blob([d])),n=2**l,w=i.width/n,c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(i,x%n*w,y%n*w,w,w,0,0,256,256);return{data:await(await new Promise(r=>c.toBlob(r,'image/jpeg',.94))).arrayBuffer()}});
-  const B=S.bd;
+  const B=S.bd;/* lần trước tắt máy lúc đang quay 3D: mở lại thì Bắc ở trên, giữ nguyên số độ */
+  if((B.kb||B.nenG)&&B.b){if(!ghim){le=d360(le+B.b);B.le=le}B.b=0}$('bGhim').setAttribute('aria-pressed',!!ghim);
   map=new maplibregl.Map({container:'map',center:B.c,zoom:B.z,bearing:B.b,maxPitch:75,maxZoom:21,attributionControl:false,canvasContextAttributes:{antialias:(devicePixelRatio||1)<2},style:{version:8,sources:{
     vt:{type:'raster',tiles:['esri://{z}/{x}/{y}'],tileSize:devicePixelRatio>=1.5?128:256,maxzoom:19,attribution:'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics'},
     duong:{type:'raster',tiles:[NHAN_+'World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},
@@ -757,17 +806,19 @@ async function moBanDo(){
     {id:'duong',type:'raster',source:'duong',maxzoom:18.2,layout:{visibility:B.nhan&&!B.nenG?'visible':'none'}},{id:'ten',type:'raster',source:'ten',maxzoom:18.2,layout:{visibility:B.nhan&&!B.nenG?'visible':'none'}}]}});
   lePad();apKB();ganKim();map.on('zoom',()=>{if(document.activeElement!==$('rZ')||!keoZ)$('rZ').value=map.getZoom()});$('rZ').value=B.z;
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
-  const gonNguon=()=>{const at=document.querySelector('#map .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}};map.on('load',gonNguon);map.on('style.load',()=>{gonNguon();setTimeout(gonNguon,50)});
+  map.on('load',gonNguon);map.on('style.load',()=>{gonNguon();setTimeout(gonNguon,50)});
   /* hiện la bàn ngay khi khung bản đồ sẵn sàng, không đợi ảnh vệ tinh tải xong */
   map.once('style.load',()=>{san=true;gonNguon();map.addSource('lb',{type:'image',url:anhLB(),coordinates:goc4()});map.addLayer({id:'lb',type:'raster',source:'lb',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}});
     /* tia góc và kim cũng là ảnh như mặt la bàn: đặt toạ độ là đổi ngay trong cùng khung hình. Trước đây kim vẽ bằng GeoJSON, phải qua luồng phụ nên chạy trễ, kéo bản đồ thấy kim rung */
     for(const l of['tia','truc']){map.addSource(l,{type:'image',url:anhKim(l),coordinates:gocKim(l)});map.addLayer({id:l,type:'raster',source:l,paint:{'raster-fade-duration':0,'raster-resampling':'linear'}})}
     veDiem();veGoc();lePad();apGG();capBD()});
+  phucHoi(map,()=>{san=false},()=>{san=true;for(const k in cKim)delete cKim[k];gonNguon();if(xem3D)canh3D();apGG();lopNut();veBD(true);henKim()});
+  map.on('rotateend',e=>{if(e.originalEvent&&!S.bd.kb&&!xem3D&&!ghim){S.daDo.BD=true;capBD()}});
   map.scrollZoom.setZoomRate(1/60);map.on('move',()=>{
     /* số độ la kinh thầy đã đặt được giữ nguyên khi dời bản đồ sang nơi khác (độ từ thiên mỗi nơi mỗi khác) */
-    if(!ghim&&S.bd.kb&&docGiu!==null)le=docGiu+doTu()-map.getBearing();capBD(true)});map.on('moveend',henGG);map.on('moveend',henKim);map.on('moveend',capEarth2);capEarth2();map.on('moveend',()=>{const c=map.getCenter();Object.assign(B,{c:[c.lng,c.lat],z:map.getZoom(),b:map.getBearing()});luu()});
+    if(!ghim&&S.bd.kb&&docGiu!==null)le=docGiu+doTu()-map.getBearing();capBD(true)});map.on('move',()=>{dayGG()});map.on('movestart',ngungGG);map.on('moveend',henGG);map.on('moveend',henKim);map.on('moveend',capEarth2);capEarth2();map.on('moveend',()=>{const c=map.getCenter();if(!anhG)Object.assign(B,{c:[c.lng,c.lat],z:map.getZoom(),b:map.getBearing()});luu()});
   const canTam=()=>{if(!map.getContainer().clientWidth)return;const e=map.getTerrain()?map.queryTerrainElevation(map.getCenter()):0;if(e!==null&&Math.abs(e-map.getCenterElevation())>1&&!map.isMoving())map.setCenterElevation(e)};map.on('idle',canTam);map.on('render',()=>{if(map.getTerrain())canTam()});map.on('moveend',()=>setTimeout(canTam,0));
-  map.on('click',e=>{if(!datDiem)return;dsD().push({t:datDiem,p:[e.lngLat.lng,e.lngLat.lat]});thoiDiem();luu();veDiem()});
+  map.on('moveend',()=>{if(cCao)docCao(cCao.p)});map.on('click',e=>{if(!datDiem)return;if(datDiem==='cao'){docCao([e.lngLat.lng,e.lngLat.lat]);return}dsD().push({t:datDiem,p:[e.lngLat.lng,e.lngLat.lat]});thoiDiem();luu();veDiem()});
 }
 /* mở đúng chỗ đang xem bên Google Maps (link thường, không cần mã) */
 const linkGG=()=>{const c=tamBD();return'https://www.google.com/maps/@?api=1&map_action=map&center='+c[1].toFixed(6)+','+c[0].toFixed(6)+'&zoom='+Math.max(1,Math.min(21,Math.round(map.getZoom()+1)))+'&basemap=satellite'};
@@ -783,55 +834,42 @@ $('ggN').onclick=()=>{$('ggN').href=linkGG()};$('bGG').onclick=e=>{if(!map){e.pr
    Dùng khung nhúng miễn phí của Google (Chia sẻ, Nhúng bản đồ): không cần mã API. Khung nằm dưới, bản đồ trong suốt mang la bàn nằm trên;
    kéo hay phóng thì khung cũ đi theo tay, dừng lại thì nạp khung mới đúng chỗ. */
 /* 3D trên nền Google: nghiêng chính tấm ảnh (không có thế núi). 3D trên nền Esri: có địa hình nổi */
-let xem3D=false;const dangGG=()=>S.bd.nenG&&!anhG,nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
+let xem3D=false,roi3D=false;/* 3D luôn dùng ảnh Esri vì cần địa hình nổi; về 2D thì trả lại nền thầy đã chọn */
+const dangGG=()=>S.bd.nenG&&!anhG&&!xem3D&&!roi3D&&!chupE,
+TROI={'sky-color':'#8fbfe0','horizon-color':'#e8f0f2','fog-color':'#dfe8ea','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.75,'atmosphere-blend':0},
+canh3D=()=>{map.setMaxPitch(xem3D?82:Math.max(75,map.getPitch()));map.setTerrain(xem3D?{source:'dc',exaggeration:1.3}:null);map.setSky(xem3D?TROI:undefined);vis('dm',xem3D?S.bd.dm3:S.bd.dm);map.setPaintProperty('dm','line-opacity',xem3D?['match',['get','level'],1,.6,.32]:['match',['get','level'],1,.85,.5]);apKB();lopNut();setTimeout(gonNguon,60);setTimeout(gonNguon,900)},
+nut3D=v=>{$('b3D').setAttribute('aria-pressed',v);$('b3D').textContent=v?'2D':'3D'};
 let ggHen,ggKhoa='',ggLan=0,ggO=null,ggCho=null;
-const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=W>=1100?0:document.querySelector('#duoi .bang').offsetHeight;return{t,w:W,h:Math.max(60,H-t-d)}};
+const vungGG=()=>{const W=$('tBD').clientWidth,H=$('tBD').clientHeight,t=$('tim').offsetTop*2+$('tim').offsetHeight,d=(W>=1100?0:document.querySelector('#duoi .bang').offsetHeight)+nv();return{t,w:W,h:Math.max(60,H-t-d)}};
 const GOC_G=52;
-/* kéo thẳng trên khung Google: khung đứng yên và nhận tay thầy, la bàn nằm cố định giữa màn hình. Phần mềm không biết Google đã trôi tới đâu */
-const tt=()=>dangGG();
-let ttCu=null;
-function apTT(){const v=tt();$('tBD').classList.toggle('tt',v);if(!map||!san)return;for(const x of['scrollZoom','touchZoomRotate','doubleClickZoom','dragPan','keyboard'])if(v)map[x].disable();
-  if(!v&&ttCu){map.scrollZoom.enable();map.touchZoomRotate.enable();map.doubleClickZoom.enable();map.dragPan.enable();map.keyboard.enable();if(bdKhoa){bdKhoa=false;$('bKhoaBD').setAttribute('aria-pressed',false)}apKB()}
-  $('tBD').classList.toggle('khoa',v&&bdKhoa);
-  if(v&&ghim){const h=huongThat();ghim=null;le=h;$('bGhim').setAttribute('aria-pressed',false)}
-  if(v!==ttCu){ttCu=v;veDiem()}}
-const khongTT=()=>{if(!tt())return false;bao('Đang kéo thẳng trên Google nên phần mềm không biết toạ độ. Chức năng này thầy vào Lớp chọn Ảnh Esri để dùng.',7000);return true};
-
-function apGG(){const g=dangGG();if(g&&xem3D){xem3D=false;nut3D(false)}$('tBD').classList.toggle('gg',g);$('gg').hidden=$('lot').hidden=!g;$('bNenG').classList.toggle('bat',S.bd.nenG);$('bNenE').classList.toggle('bat',!S.bd.nenG);if(!map||!san)return;
+function apGG(){const g=dangGG();$('tBD').classList.toggle('gg',g);$('gg').hidden=!g;if(!map||!san)return;
   for(const l of['nen','vt'])vis(l,!g);vis('duong',!g&&S.bd.nhan);vis('ten',!g&&S.bd.nhan);
   if(g){if(map.getTerrain())map.setTerrain(null);if(!S.bd.kb||map.getBearing()||map.getPitch()>GOC_G||(!xem3D&&map.getPitch())){map.stop();const h=huongThat();S.bd.kb=true;if(!ghim)le=h;map.jumpTo({bearing:0,pitch:xem3D?Math.min(map.getPitch(),GOC_G):0});apKB()}map.setMaxPitch(xem3D?GOC_G:0);const v=vungGG();map.setMaxZoom(Math.max(19,Math.min(20,19+Math.log2(Math.min(v.w,v.h)/205))))}
-  else{map.setMaxPitch(75);map.setMaxZoom(21);$('gg').replaceChildren();clearTimeout(ggHen);$('ggN').hidden=true;ggKhoa='';ggO=ggCho=null}
-  $('rZ').max=map.getMaxZoom();lePad();if(g)datVung();apTT();napGG();capBD()}
+  else{map.setMaxPitch(xem3D?82:75);map.setMaxZoom(21);$('gg').replaceChildren();clearTimeout(ggHen);$('ggN').hidden=true;ggKhoa='';ggO=ggCho=null}
+  setTimeout(gonNguon,60);setTimeout(gonNguon,700);$('rZ').max=map.getMaxZoom();lePad();if(g)datVung();napGG();capBD()}
 /* điện thoại: Safari chạy khung Google chung luồng với trang, nạp sớm quá là khựng tay */
 const CHO_G=matchMedia('(pointer:coarse)').matches?650:420;
 function henGG(){if(!dangGG())return;clearTimeout(ggHen);ggHen=setTimeout(napGG,CHO_G)}
 /* vừa động vào bản đồ thì bỏ khung chưa hiện hình; dừng tay hẳn mới nạp lại */
 function ngungGG(){clearTimeout(ggHen);if(ggCho){ggCho.o.remove();ggCho=null;ggLan++;ggKhoa=''}}
-/* bản đồ lót: ảnh Esri ghép ô, chạy đúng theo tay, nằm dưới khung Google. Chỗ nào Google chưa kịp tải thì thấy lớp này, không còn nền trống */
-let lot=null,vg=null;
-function datVung(){vg=vungGG();for(const q of[$('gg')]){q.style.top=vg.t+'px';q.style.height=vg.h+'px'}$('lot').style.clipPath=`inset(${vg.t}px 0 ${Math.max(0,$('tBD').clientHeight-vg.t-vg.h)}px 0)`}
-function moLot(){if(lot){lot.resize();theoLot();return}
-  lot=new maplibregl.Map({container:'lot',interactive:false,center:map.getCenter(),zoom:map.getZoom(),maxPitch:75,maxZoom:21,fadeDuration:0,pixelRatio:Math.min(devicePixelRatio||1,2),attributionControl:{compact:false},style:{version:8,sources:{
-    vt:{type:'raster',tiles:['esri://{z}/{x}/{y}'],tileSize:256,maxzoom:19,attribution:'© Esri, Maxar'},
-    duong:{type:'raster',tiles:[NHAN_+'World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},ten:{type:'raster',tiles:[NHAN_+'World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18}},
-    layers:[{id:'nen',type:'background',paint:{'background-color':'#3d4a3a'}},...['vt','duong','ten'].map(l=>({id:l,type:'raster',source:l,...(l==='vt'?{}:{maxzoom:18.2}),paint:{'raster-fade-duration':0}}))]}});
-  lot.on('error',()=>{});theoLot()}
-function theoLot(){if(!lot||!dangGG())return;lot.jumpTo({center:map.getCenter(),zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing(),padding:map.getPadding()});if(lot.isStyleLoaded())lot.redraw()}
-function napGG(){if(!map||!san||!tt()||tab!=='BD'||map.isMoving())return;datVung();const v=vg,e=$('gg');if(!v.w)return;
-  /* chỉ nạp khi phần mềm dời tới chỗ khác (tìm địa chỉ, định vị, mở chỗ đã lưu); thầy kéo tay thì khung tự lo */
-  const z=Math.max(4,Math.min(19,Math.round(map.getZoom())));if(map.getZoom()!==z)map.jumpTo({zoom:z});clearTimeout(ggHen);
-  const c0=map.getCenter(),k=[c0.lng.toFixed(6),c0.lat.toFixed(6),z].join();if(k===ggKhoa)return;ggKhoa=k;
-  const c=map.unproject([v.w/2,v.t+v.h/2]),lan=++ggLan,moi=khungGG(c,{z,w:v.w,h:v.h},z+1),{o,f}=moi;o.style.cssText='left:0;top:0;width:100%;height:100%;opacity:.01';f.style.cssText='width:100%;height:100%';
-  if(ggCho)ggCho.o.remove();ggCho=moi;$('ttCho').hidden=false;let xong=false;const thay=()=>{if(xong||lan!==ggLan)return;xong=true;const cu=ggO;ggO=moi;ggCho=null;o.style.opacity=1;$('ttCho').hidden=true;setTimeout(()=>{if(cu)cu.o.remove()},320)};
-  f.onload=()=>setTimeout(thay,700);setTimeout(thay,9000);o.append(f);e.append(o)}
+let vg=null;
+function datVung(){vg=vungGG();for(const q of[$('gg')]){q.style.top=vg.t+'px';q.style.height=vg.h+'px'}}
+function napGG(){if(!map||!san||!dangGG()||tab!=='BD'||map.isMoving())return;datVung();const v=vg,e=$('gg');if(!v.w)return;
+  /* phần mặt đất đang thấy (khi nghiêng thì rộng dần về phía xa), tính bằng điểm ảnh ở cấp phóng z */
+  const z=map.getZoom(),N=512*2**z,g4=[[0,v.t],[v.w,v.t],[v.w,v.t+v.h],[0,v.t+v.h]].map(q=>{const l=map.unproject(q);return[mX(l.lng)*N,mY(l.lat)*N]}),X=g4.map(q=>q[0]),Y=g4.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y1=Math.max(...Y),y0=Math.max(Math.min(...Y),y1-5*v.h),rong=x1-x0,cao=y1-y0,ny=(y0+y1)/2/N,c={lng:(x0+x1)/2/N*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*ny)))/RD};
+  let gz=Math.max(3,Math.min(20,Math.round(z+1)));while(gz>3&&rong*cao/4**(z+1-gz)>7e6)gz--;const s=2**(z+1-gz),d=3345*156543.034*Math.cos(c.lat*RD)/2**gz,k=[c.lng.toFixed(6),c.lat.toFixed(6),z.toFixed(3),Math.round(rong),Math.round(cao)].join();if(k===ggKhoa){dayGG();return}ggKhoa=k;
+  const lan=++ggLan,moi=khungGG(c,{x:x0/N,y:y0/N,z,w:rong,h:cao},gz),{o,f}=moi;
+  /* khung mới để trong suốt cho tới khi có hình, rồi mới hiện dần lên trên khung cũ */
+  if(ggCho)ggCho.o.remove();ggCho=moi;let xong=false;const thay=()=>{if(xong||lan!==ggLan||ggCho!==moi)return;xong=true;const cu=ggO;ggO=moi;ggCho=null;dayGG();setTimeout(()=>{if(cu)cu.o.remove()},320)};
+  /* mạng yếu thì khung nạp lâu, ảnh trong khung còn lâu hơn: đợi theo tốc độ mạng, khỏi hiện mảng xám che ảnh cũ */const t0=performance.now();const coCu=ggO&&ggO.o.style.opacity!=='0';f.onload=()=>setTimeout(thay,coCu?Math.max(1300,Math.min(6000,(performance.now()-t0)*6)):200);setTimeout(thay,15000);o.style.opacity=.01;o.append(f);e.append(o);dayGG()}
 /* dựng một khung nhúng: 1d là khoảng nhìn ứng với cấp phóng gz; 5e1 là ảnh vệ tinh có tên đường */
 function khungGG(c,g,gz){const o=document.createElement('div'),f=document.createElement('iframe'),s=2**(g.z+1-gz),d=3345*156543.034*Math.cos(c.lat*RD)/2**gz;o.style.cssText=`width:${g.w}px;height:${g.h}px`;f.style.cssText=`width:${g.w/s}px;height:${g.h/s}px;transform:scale(${s})`;f.referrerPolicy='no-referrer-when-downgrade';f.title='Google Maps';f.tabIndex=-1;
   f.src=`https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d${d.toFixed(3)}!2d${c.lng.toFixed(7)}!3d${c.lat.toFixed(7)}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1svi!2s`;return{...g,o,f}}
 const mX=l=>(l+180)/360,mY=a=>(1-Math.asinh(Math.tan(a*RD))/Math.PI)/2;
 /* giữ khung đúng chỗ khi bản đồ di chuyển hay nghiêng: tìm phép chiếu đưa bốn điểm của khung tới đúng bốn điểm trên màn hình */
 function dayGG(){if(!dangGG())return;const t=parseFloat($('gg').style.top)||0;$('ggN').hidden=map.getPitch()<1;for(const g of[ggO,ggCho]){if(!g||!g.o.isConnected)continue;const N=512*2**g.z,P=(u,v)=>{const y=g.y+v/N,p=map.project([(g.x+u/N)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y)))/RD]);return[p.x,p.y-t]};
-  /* khung Google thu bé hay trôi gần hết ra ngoài thì ẩn đi, chỉ còn bản đồ lót, không để thành miếng dán giữa màn hình */
-  if(g===ggO){const k=2**(map.getZoom()-g.z),a=P(g.w/2,g.h/2),V=vg||vungGG(),mx=Math.min(V.w,a[0]+g.w*k/2)-Math.max(0,a[0]-g.w*k/2),my=Math.min(V.h,a[1]+g.h*k/2)-Math.max(0,a[1]-g.h*k/2),kin=map.getPitch()?1:Math.max(0,mx)*Math.max(0,my)/(V.w*V.h);g.o.style.opacity=k<.6||k>3.4||kin<.5?0:1}
+  /* khung Google thu bé hay trôi gần hết ra ngoài thì ẩn đi, không để thành miếng dán giữa màn hình */
+  if(g===ggO){const k=2**(map.getZoom()-g.z),a=P(g.w/2,g.h/2),V=vg||vungGG(),mx=Math.min(V.w,a[0]+g.w*k/2)-Math.max(0,a[0]-g.w*k/2),my=Math.min(V.h,a[1]+g.h*k/2)-Math.max(0,a[1]-g.h*k/2),kin=map.getPitch()?1:Math.max(0,mx)*Math.max(0,my)/(V.w*V.h);g.o.style.opacity=k<.2||k>8||kin<.03?0:1}
   if(!map.getPitch()){const a=P(0,0);g.o.style.transform=`translate(${a[0]}px,${a[1]}px) scale(${2**(map.getZoom()-g.z)})`;continue}
   /* lấy bốn điểm quanh tâm la bàn, luôn ở trước mắt nhìn */
   const c=map.getCenter(),cu=(mX(c.lng)-g.x)*N,cv=(mY(c.lat)-g.y)*N,r=160*2**(g.z-map.getZoom()),[A,B,C,D]=[P(cu-r,cv-r),P(cu+r,cv-r),P(cu+r,cv+r),P(cu-r,cv+r)];
@@ -839,8 +877,6 @@ function dayGG(){if(!dangGG())return;const t=parseFloat($('gg').style.top)||0;$(
   /* đổi từ ô vuông đơn vị về toạ độ của khung */
   const q=1/(2*r),U=(cu-r)*q,V=(cv-r)*q,w=1-G*U-H*V;
   g.o.style.transform=`matrix3d(${[a*q/w,e*q/w,0,G*q/w,b*q/w,f*q/w,0,H*q/w,0,0,1,0,(A[0]-a*U-b*V)/w,(A[1]-e*U-f*V)/w,0,1].map(x=>+x.toPrecision(12)).join()})`}}
-function datNenBD(g){if(S.bd.nenG===g)return;S.bd.nenG=g;luu();apGG();if(xem3D)ap3D()}
-$('bNenG').onclick=()=>datNenBD(true);$('bNenE').onclick=()=>datNenBD(false);
 /* đọc toạ độ từ: số thập phân, độ phút giây, hoặc link Google Maps */
 function docToaDo(s){
   let t=s.trim();try{t=decodeURIComponent(t)}catch(_){}
@@ -855,18 +891,20 @@ function docToaDo(s){
   if(m){const v=(a,b,c)=>+a+(+(b||0))/60+(+String(c||0).replace(',','.'))/3600,la=v(m[1],m[2],m[3])*(/s/i.test(m[4])?-1:1),lo=v(m[5],m[6],m[7])*(/[wt]/i.test(m[8])?-1:1);return ok(la,lo)}
   m=t.match(/(?:^|[^\d.])(-?\d{1,3}\.\d{4,})\s*[,; ]\s*(-?\d{1,3}\.\d{4,})(?!\d)/);if(m)return ok(m[1],m[2]); // toạ độ nằm lẫn trong địa chỉ
   return null}
-$('bThuLai').onclick=()=>{$('bdLoi').hidden=true;moBanDo()};
+$('bThuLai').onclick=()=>{if(map){luuNgay();location.reload();return}$('bdLoi').hidden=true;moBanDo()};
 const tamBD=()=>ghim?ghim.c:(c=>[c.lng,c.lat])(map.getCenter());
 let tuC=[],tuV=0;const doTu=()=>{if(!S.bd.tu)return 0;const c=tamBD();if(c[0]!==tuC[0]||c[1]!==tuC[1]){tuV=magDecl(c[1],c[0]);tuC=c}return tuV};
-let pad={top:0,bottom:0},anhG=null,diemA=[];const dsD=()=>anhG?diemA:tt()?[]:S.diem;
+let pad={top:0,bottom:0},anhG=null,diemA=[];const dsD=()=>anhG?diemA:S.diem;
 /* đặt ảnh chụp làm nền đo: điểm (tam) của ảnh nằm đúng tâm la bàn, vùng nhà bán kính Ra nằm gọn trong la bàn */
-function datAnh(c,tam,Ra,noi){boAnh();
-  if(ghim)doiGhim(null);if(xem3D){xem3D=false;nut3D(false);map.setTerrain(null)}const h=huongThat();le=h;map.stop();map.jumpTo({center:noi||map.getCenter(),bearing:0,pitch:0});if(!S.bd.kb){S.bd.kb=true;apKB()}
+let truocA=null;function datAnh(c,tam,Ra,noi){{const g=map.getCenter(),t=anhG?truocA:{center:[g.lng,g.lat],zoom:map.getZoom()};boAnh();truocA=t}roi3D=false;++lan3D;thoiDiem();
+  if(ghim)doiGhim(null);if(xem3D){xem3D=false;nut3D(false);canh3D()}const h=huongThat();le=h;map.stop();map.jumpTo({center:noi||map.getCenter(),bearing:0,pitch:0});if(!S.bd.kb){S.bd.kb=true;apKB()}
   const t=map.getCenter(),met=banKinh()*.62/Ra,a=(x,y)=>{const X=(x-tam[0])*met,Y=(tam[1]-y)*met,e=dich(t.lng,t.lat,90,1000),n=dich(t.lng,t.lat,0,1000);return[t.lng+(e[0]-t.lng)*X/1000,t.lat+(n[1]-t.lat)*Y/1000]},w=c.width,g=c.height;
   map.addLayer({id:'cheA',type:'background',paint:{'background-color':'#1d1512'}},'lb');map.addSource('anhG',{type:'image',url:c.toDataURL('image/jpeg',.93),coordinates:[a(0,0),a(w,0),a(w,g),a(0,g)]});map.addLayer({id:'anhG',type:'raster',source:'anhG',paint:{'raster-fade-duration':0}},'lb');anhG=c;diemA=[];veDiem();$('bAnhG').textContent='Bỏ ảnh chụp';$('bAnhG').classList.add('bat');$('pLop').hidden=true;apGG();capBD()}
-function boAnh(){if(!anhG)return;map.removeLayer('anhG');map.removeSource('anhG');map.removeLayer('cheA');anhG=null;diemA=[];veDiem();$('bAnhG').textContent='Đo từ ảnh chụp';$('bAnhG').classList.remove('bat');apGG();capBD()}
-$('bAnhG').onclick=()=>{if(anhG)boAnh();else $('bAnhD').click()};$('bAnhL').onclick=()=>$('bAnhD').click();
-function lePad(){const H=$('tBD').clientHeight;if(!H)return;const t=$('tim').offsetTop+$('tim').offsetHeight+4,rong=$('tBD').clientWidth>=1100,b=rong?14:$('duoi').offsetHeight,vb=$('duoi').offsetHeight;pad={top:t,bottom:b};if(map){const o=map.getPadding(),l=rong?340:0;if(o.top!==t||o.bottom!==b||o.left!==l)map.setPadding({top:t,bottom:b,left:l,right:0})}const c=document.querySelector('.cot'),y=c.offsetTop+c.offsetHeight+10,q=$('tBD').style;q.setProperty('--tt',y+'px');const con=H-(rong?20:vb)-y-4;$('tBD').classList.toggle('thap',con<74);q.setProperty('--th',Math.max(70,Math.min(260,con))+'px');q.setProperty('--pd',rong?'14px':document.querySelector('#duoi .bang').offsetHeight+4+'px')}
+function boAnh(ve){if(!anhG)return;map.removeLayer('anhG');map.removeSource('anhG');map.removeLayer('cheA');anhG=null;diemA=[];veDiem();$('bAnhG').textContent='Đo từ ảnh chụp';$('bAnhG').classList.remove('bat');apGG();if(ve&&truocA)map.jumpTo(truocA);truocA=null;capBD()}
+$('bAnhG').onclick=()=>{if(anhG)boAnh(true);else $('bAnhD').click()};$('bAnhL').onclick=()=>$('bAnhD').click();
+/* chiều cao phần dưới tính với lời nhắc một dòng: lời nhắc dài hai dòng không được đẩy tâm la bàn nhích đi */
+const caoDuoi=()=>{const s=getComputedStyle($('ria'));return Math.max(parseFloat(s.minHeight)||0,(parseFloat(s.paddingBottom)||0)+21)+document.querySelector('#duoi .bang').offsetHeight+nv()};
+function lePad(){const H=$('tBD').clientHeight;if(!H)return;const t=$('tim').offsetTop+$('tim').offsetHeight+4,rong=$('tBD').clientWidth>=1100,vb=caoDuoi(),b=rong?14+nv():vb;pad={top:t,bottom:b};if(map){const o=map.getPadding(),l=rong?340:0,cao=Math.max(200,H-t-b),px=Math.min($('tBD').clientWidth,cao*.83)/2*S.bd.co/100,t2=t+(dangGG()&&!rong?Math.round(Math.max(0,Math.min(50,cao-px*2.4))):0);if(o.top!==t2||o.bottom!==b||o.left!==l)map.setPadding({top:t2,bottom:b,left:l,right:0})}const c=document.querySelector('.cot'),y=c.offsetTop+c.offsetHeight+10,q=$('tBD').style;q.setProperty('--tt',y+'px');const con=H-(rong?20+nv():vb)-y-4;$('tBD').classList.toggle('thap',con<74);q.setProperty('--th',Math.max(70,Math.min(260,con))+'px');q.setProperty('--pd',(rong?14:document.querySelector('#duoi .bang').offsetHeight+4)+nv()+'px')}
 const banKinh=()=>{if(ghim)return ghim.r*S.bd.co/ghim.co;const c=map.getContainer(),px=Math.min(c.clientWidth,Math.max(200,c.clientHeight-pad.top-pad.bottom)*.83)/2*S.bd.co/100;return px*40075016.7*Math.cos(map.getCenter().lat*RD)/(512*2**map.getZoom())};
 const huongThat=()=>d360((ghim?ghim.b:map.getBearing())+le);
 const docBD=()=>r1(huongThat()-doTu());
@@ -887,27 +925,28 @@ function anhKim(l){const r=Math.max(20,bkPx()),px=Math.round(Math.max(256,Math.m
 /* cỡ la bàn trên màn hình đổi quá một nấc thì vẽ lại để nét kim không quá dày hay quá mảnh */
 const khoaKim=(l,r)=>Math.round(Math.log(r)/Math.log(1.12))+(l==='tia'?'|'+S.goc.join():'');
 let kimHen;function henKim(){clearTimeout(kimHen);kimHen=setTimeout(()=>{if(!san||!map.getContainer().clientWidth)return;/* ảnh trước chưa nạp xong mà đổi tiếp thì MapLibre báo lỗi huỷ: đợi */
-  if(map.isMoving()||!['tia','truc'].every(l=>map.getSource(l).loaded())){henKim();return}const r=Math.max(20,bkPx());for(const l of['tia','truc'])if(cKim[l]!==khoaKim(l,r))map.getSource(l).updateImage({url:anhKim(l)});if(anhK!==khoaLB())veBD(true)},90)}
+  if(map.isMoving()||!['tia','truc'].every(l=>map.getSource(l).loaded())){henKim();return}const r=Math.max(20,bkPx());for(const l of['tia','truc'])if(cKim[l]!==khoaKim(l,r)){map.getSource(l).updateImage({url:anhKim(l)});if(xem3D)for(const t of[250,900])setTimeout(()=>{if(san)capBD(true)},t)}if(anhK!==khoaLB())veBD(true)},90)}
 /* thông báo ngắn trên bản đồ: giữ đủ lâu để đọc, không bị dòng số liệu ghi đè */
 let tinHan=0,tinHen;function bao(t,ms=5000){clearTimeout(tinHen);if(!t){tinHan=0;capBD();return}$('mTin').textContent=t;tinHan=Date.now()+ms;tinHen=setTimeout(()=>{tinHan=0;capBD()},ms)}
 let docGiu=null;
 const ghi=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t};
-function capBD(dangDoi){if(!map||!map.getContainer().clientWidth)return;if(dangDoi!==true)docGiu=huongThat()-doTu();const d=docBD(),t=r1(d+180),r=banKinh();if(tab==='BD'){S.hBD=d;S.ng=S.ngDo='BD'}S.bd.le=d360(huongThat()-map.getBearing());luu();
-  ghi('mH',nhanSon(d));ghi('mHm',docSon(d).mota);ghi('mTm',docSon(t).mota);ghi('mHd',so(d)+'°');ghi('mT',nhanSon(t));ghi('mTd',so(t)+'°');if(document.activeElement!==$('iDo'))$('iDo').value=so(d);$('kimBac').style.transform=`rotate(${-map.getBearing()}deg)`;{const c=map.getCenter(),m=60*40075016.7*Math.cos(c.lat*RD)/(512*2**map.getZoom());ghi('oThuoc',m>=1000?so(m/1000,m<1e4?1:0)+' km':m>=100?Math.round(m)+' m':so(m)+' m');if(document.activeElement!==$('iTim'))$('iTim').placeholder=tt()?'Địa chỉ, toạ độ hoặc link Google Maps':anhG?'Đang đo trên ảnh chụp':c.lat.toFixed(6)+', '+c.lng.toFixed(6)}
-  $('thuoc').style.visibility=anhG?'hidden':'';if(datDiem||Date.now()<tinHan);else if(anhG)$('mTin').textContent='Đo trên ảnh chụp · Bắc của ảnh ở phía trên';else if(tt())$('mTin').textContent=(['son24','tamhop'].includes(S.mat)?'Kéo nhà vào giữa la bàn':docMat(d))+' · '+(S.bd.tu?`Bắc từ, lệch ${so(doTu()).replace('-','−')}°`:'Bắc thật');else if(!['son24','tamhop'].includes(S.mat))$('mTin').textContent=docMat(d);else $('mTin').textContent=`Bán kính ${r>=1000?so(r/1000,2)+' km':Math.round(r)+' m'} · `+(S.bd.tu?`Bắc từ, lệch ${so(doTu()).replace('-','−')}°`:'Bắc thật');
-  if(san){map.getSource('lb').setCoordinates(goc4());for(const l of['tia','truc'])map.getSource(l).setCoordinates(gocKim(l));if(dangDoi!==true)henKim();nhanDiem();datGoc();if(tt()){const c=tamBD(),R=banKinh(),h=huongThat();[[h,1.14],[h+180,1.1]].forEach(([a,k],i)=>{const q=map.project(dich(c[0],c[1],a,R*k));$('nam'+i).style.transform=`translate(${q.x-30}px,${q.y-30}px)`})}}}
+function capBD(dangDoi){if(!map||!map.getContainer().clientWidth)return;if(dangDoi!==true)docGiu=huongThat()-doTu();const d=docBD(),t=r1(d+180),r=banKinh();if(tab==='BD'&&S.daDo.BD){S.hBD=d;S.ng=S.ngDo='BD'}S.bd.le=d360(huongThat()-map.getBearing());luu();
+  ghi('mH',nhanSon(d));ghi('mHm',docSon(d).mota);ghi('mTm',docSon(t).mota);ghi('mHd',so(d)+'°');ghi('mT',nhanSon(t));ghi('mTd',so(t)+'°');if(document.activeElement!==$('iDo'))$('iDo').value=so(d);$('kimBac').style.transform=`rotate(${-map.getBearing()}deg)`;{const c=map.getCenter(),m=60*40075016.7*Math.cos(c.lat*RD)/(512*2**map.getZoom());ghi('oThuoc',m>=1000?so(m/1000,m<1e4?1:0)+' km':m>=100?Math.round(m)+' m':so(m)+' m');if(document.activeElement!==$('iTim'))$('iTim').placeholder=anhG?'Đang đo trên ảnh chụp':c.lat.toFixed(6)+', '+c.lng.toFixed(6)}
+  $('thuoc').style.visibility=anhG?'hidden':'';if(datDiem||Date.now()<tinHan);else if(anhG)$('mTin').textContent='Đo trên ảnh chụp · Bắc của ảnh ở phía trên';else if(!['son24','tamhop'].includes(S.mat))$('mTin').textContent=docMat(d);else $('mTin').textContent=`Bán kính ${r>=1000?so(r/1000,2)+' km':Math.round(r)+' m'} · `+(S.bd.tu?`Bắc từ, lệch ${so(doTu()).replace('-','−')}°`:'Bắc thật');
+  if(san){map.getSource('lb').setCoordinates(goc4());for(const l of['tia','truc'])map.getSource(l).setCoordinates(gocKim(l));if(dangDoi!==true)henKim();nhanDiem();datGoc()}}
 let veHen;function veBD(ngay){if(!map||!san)return;clearTimeout(veHen);const lam=()=>{const s=map.getSource('lb');if(!s.loaded()){veHen=setTimeout(lam,40);return}s.updateImage({url:anhLB()});capBD()};veHen=setTimeout(lam,ngay?0:120)}
 const tatTheo=()=>{if(theo){theo=false;$('bTheo').setAttribute('aria-pressed',false);bao('Đã ngừng quay theo điện thoại.',2500)}};
 function datHuongBD(doc){tatTheo();datThat(doc+doTu())}
-function datThat(b){if(ghim){ghim.b=b;le=0;capBD()}else if(S.bd.kb){le=b-map.getBearing();capBD()}else{le=0;map.setBearing(b)}}
+function datThat(b){S.daDo.BD=true;if(ghim){ghim.b=b;le=0;capBD()}else if(S.bd.kb){le=b-map.getBearing();capBD()}else{le=0;map.setBearing(b)}}
 /* điểm long, sa, thuỷ: mỗi loại đọc một bàn */
 const LOAI={long:['Long 龍',0,'Địa bàn'],sa:['Sa 砂',-7.5,'Nhân bàn'],thuy:['Thuỷ 水',7.5,'Thiên bàn']};
 const docDiem=d=>{const c=tamBD(),b=r1(phuongVi(c,d.p)-doTu()),i=sonIdx(b,LOAI[d.t][1]),m=khoangCach(c,d.p);return`${LOAI[d.t][0]}: ${SON[i]} ${HAN[i]}, ${so(b)}°${anhG?'':m>=1000?', '+so(m/1000,2)+' km':', '+Math.round(m)+' m'}`};
 function veDiem(){mk.forEach(m=>m.remove());mk=dsD().map(d=>{const e=document.createElement('div');e.className='diem';const m=new maplibregl.Marker({element:e,draggable:true,anchor:'bottom',offset:[0,-9]}).setLngLat(d.p).addTo(map);m.on('drag',()=>{const p=m.getLngLat();d.p=[p.lng,p.lat];nhanDiem()});m.on('dragend',luu);return m});nhanDiem()}
 function nhanDiem(){mk.forEach((m,i)=>{const t=docDiem(dsD()[i]);if(m._t!==t){m._t=t;m.getElement().textContent=t}})}
-function thoiDiem(){datDiem=null;$('bDiem').classList.remove('bat');capBD()}
+function thoiDiem(){datDiem=null;boCao();$('bThe').classList.remove('bat');$('bDiem').classList.remove('bat');capBD()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&datDiem)thoiDiem()});
-$('bDiem').onclick=()=>{if(!map||khongTT())return;if(datDiem){thoiDiem();return}hop('Thêm điểm xem phương vị',`<div class="hang">${Object.keys(LOAI).map(k=>`<button class="nut" data-l="${k}">${LOAI[k][0]} · ${LOAI[k][2]}</button>`).join('')}</div>${dsD().map((d,i)=>`<div class="muc"><span>${docDiem(d)}</span><button class="nut phu" data-x="${i}">Xoá</button></div>`).join('')}`);
+$('bDiem').onclick=()=>{if(!map)return;if(datDiem){thoiDiem();return}hop('Thêm điểm xem phương vị',`<div class="hang">${Object.keys(LOAI).map(k=>`<button class="nut" data-l="${k}">${LOAI[k][0]} · ${LOAI[k][2]}</button>`).join('')}</div>${dsD().map((d,i)=>`<div class="muc"><span>${docDiem(d)}</span><button class="nut phu" data-x="${i}">Xoá</button></div>`).join('')}${dsD().length>1?'<button class="nut phu" id="bXoaD">Xoá hết các điểm</button>':''}`);
+  if($('bXoaD'))$('bXoaD').onclick=()=>{dsD().length=0;luu();veDiem();dl.close()};
   $('dlN').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{datDiem=b.dataset.l;dl.close();$('bDiem').classList.add('bat');$('mTin').textContent='Chạm vào bản đồ để đặt điểm '+LOAI[datDiem][0]+'. Bấm Điểm lần nữa để thôi.'});
   $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{dsD().splice(+b.dataset.x,1);luu();veDiem();$('bDiem').click()})};
 /* Góc: kẻ thêm tia từ tâm ở độ bất kỳ trên la bàn (cổng, bếp, cột điện…) */
@@ -916,21 +955,30 @@ function veGoc(){mkG.forEach(m=>m.remove());mkG=[];if(!san||an)return;const c=ta
 function datGoc(){const c=tamBD(),R=banKinh();mkG.forEach((m,i)=>m.setLngLat(dich(c[0],c[1],S.goc[i]+doTu(),R*1.13)))}
 $('bGoc').onclick=()=>{if(!map)return;hop('Góc trên la bàn',`<form id="fG" class="hang" style="flex-wrap:nowrap"><input type="text" inputmode="decimal" id="iG" placeholder="Nhập độ, ví dụ 10" aria-label="Độ góc" style="flex:1"><button class="nut">Kẻ tia</button></form>${S.goc.map((g,i)=>{const s=docSon(g);return`<div class="muc"><span>${so(g)}° · ${nhanSon(g)}<br><small>${s.mota}, lệch hướng nhà ${so(Math.abs(lech(g,docBD())))}°</small></span><button class="nut phu" data-x="${i}">Xoá</button></div>`}).join('')}`);
   const xong=()=>{luu();veGoc();capBD();$('bGoc').classList.toggle('bat',S.goc.length>0)};
-  $('fG').onsubmit=e=>{e.preventDefault();const v=docSo($('iG').value);if(v===null){$('iG').value='';$('iG').placeholder='Chỉ nhập số, ví dụ 10';return}const g=r1(v);if(!S.goc.includes(g))S.goc.push(g);xong();dl.close()};
+  $('fG').onsubmit=e=>{e.preventDefault();const v=docSo($('iG').value);if(v===null){$('iG').value='';$('iG').placeholder=SAIDO;return}const g=r1(v);if(!S.goc.includes(g))S.goc.push(g);xong();dl.close()};
   $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.goc.splice(+b.dataset.x,1);xong();$('bGoc').click()})};
 $('bGoc').classList.toggle('bat',S.goc.length>0);
-function doiGhim(v){if(!v&&ghim){le=d360(huongThat()-map.getBearing())}ghim=v;$('bGhim').setAttribute('aria-pressed',!!v);capBD()}
-$('bGhim').onclick=()=>{if(!map||khongTT())return;if(ghim){const b=huongThat(),c=ghim.c;ghim=null;const m=S.bd.kb?0:b;le=b-m;map.jumpTo({center:c,bearing:m});doiGhim(null)}else{const c=map.getCenter(),v={c:[c.lng,c.lat],r:banKinh(),co:S.bd.co,b:huongThat()};le=0;doiGhim(v)}};
+function doiGhim(v){if(!v&&ghim){le=d360(huongThat()-map.getBearing())}ghim=S.bd.gh=v;$('bGhim').setAttribute('aria-pressed',!!v);capBD()}
+$('bGhim').onclick=()=>{if(!map)return;if(ghim){const b=huongThat(),c=ghim.c;ghim=null;const m=S.bd.kb?0:b;le=b-m;map.jumpTo({center:c,bearing:m});doiGhim(null)}else{const c=map.getCenter(),v={c:[c.lng,c.lat],r:banKinh(),co:S.bd.co,b:huongThat()};le=0;doiGhim(v)}};
 const docL=l=>r1(l.b-(S.bd.tu?magDecl(l.c[1],l.c[0]):0));
-$('bLuu').onclick=()=>{if(!map)return;hop('Vị trí đã lưu',`${tt()?'<p>Đang kéo thẳng trên Google nên chưa lưu được chỗ mới. Chỗ đã lưu vẫn mở được.</p>':''}${anhG?'<p>Đang đo trên ảnh chụp nên không có toạ độ thật để lưu. Thầy bỏ ảnh chụp rồi lưu, hoặc bấm Chụp để giữ hình.</p>':''}<form id="fL" class="hang" ${anhG||tt()?'hidden':''}><input type="text" id="iL" placeholder="Tên, ví dụ: Nhà anh An" maxlength="60" style="flex:1"><button class="nut">Lưu chỗ này</button></form>${S.luu.map((l,i)=>`<div class="muc"><span>${esc(l.ten)}<br><small>Hướng ${nhanSon(docL(l))} ${so(docL(l))}°${l.van?' · Vận '+l.van:''}</small></span><button class="nut" data-m="${i}">Mở</button><button class="nut phu" data-x="${i}">Xoá</button></div>`).join('')}`);
-  $('fL').onsubmit=e=>{e.preventDefault();const c=tamBD();S.luu.unshift({ten:$('iL').value.trim()||'Vị trí '+(S.luu.length+1),c,b:huongThat(),r:banKinh(),co:S.bd.co,z:map.getZoom(),diem:JSON.parse(JSON.stringify(S.diem)),goc:[...S.goc],van:S.van});luu();$('bLuu').click()};
-  $('dlN').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{boAnh();const l=S.luu[+b.dataset.m];le=0;S.diem=JSON.parse(JSON.stringify(l.diem||[]));S.goc=[...(l.goc||[])];$('bGoc').classList.toggle('bat',S.goc.length>0);S.van=l.van||S.van;ghim={c:l.c,r:l.r,co:l.co,b:l.b};map.jumpTo({center:l.c,zoom:l.z,bearing:S.bd.kb?0:l.b});doiGhim(ghim);if(tt()){const h=l.b;ghim=null;le=h;doiGhim(null);le=h;ggKhoa='';napGG()}veDiem();veGoc();doiMat();dl.close()});
-  $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Xoá hẳn?';b.classList.add('bat');return}S.luu.splice(+b.dataset.x,1);luu();$('bLuu').click()})};
-$('b3D').onclick=()=>{if(!san||khongTT())return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}xem3D=!xem3D;if(xem3D&&dangGG())bao('Ảnh Google nhìn nghiêng. Muốn thấy núi nổi lên, thầy vào Lớp chọn Ảnh Esri.',7000);else bao('');ap3D()};
-function ap3D(){const g=dangGG();nut3D(xem3D);map.setTerrain(xem3D&&!g?{source:'dc',exaggeration:1.3}:null);if(xem3D&&g)map.setMaxPitch(GOC_G);
+const KHONGLUU='Máy này không cho lưu (bộ nhớ đầy hoặc đang mở ở chế độ riêng tư). Vị trí sẽ mất khi đóng trang.';
+function dsLuu(tin=''){if(!map)return;dongBo();const L=[...S.luu],m=x=>JSON.stringify(x);hop('Vị trí đã lưu',`${tin?`<p role="status"><b>${tin}</b></p>`:''}${anhG?'<p>Đang đo trên ảnh chụp nên không có toạ độ thật để lưu. Thầy bỏ ảnh chụp rồi lưu, hoặc bấm Chụp để giữ hình.</p>':''}<form id="fL" class="hang" ${anhG?'hidden':''}><input type="text" id="iL" placeholder="Tên, ví dụ: Nhà anh An" maxlength="60" style="flex:1"><button class="nut">Lưu chỗ này</button></form>${L.map((l,i)=>`<div class="muc"><span>${esc(l.ten)}<br><small>Hướng ${nhanSon(docL(l))} ${so(docL(l))}°${l.van?' · Vận '+l.van:''}${l.the?' · Thế quái':''}</small></span><button class="nut" data-m="${i}">Mở</button><button class="nut phu" data-x="${i}">Xoá</button></div>`).join('')}<div class="hang" style="border-top:1px solid var(--vien);padding-top:10px">${L.length?'<button class="nut phu" id="bSao">Sao lưu ra tệp</button>':''}<button class="nut phu" id="bKhoi">Khôi phục từ tệp</button></div><p style="font-size:14px">Danh sách chỉ nằm trong máy này. Xoá dữ liệu trình duyệt là mất, nên thầy sao lưu lâu lâu một lần.</p>`);
+  $('fL').onsubmit=e=>{e.preventDefault();const v={ten:$('iL').value.trim()||'Vị trí '+(S.luu.length+1),c:tamBD(),b:huongThat(),r:banKinh(),co:S.bd.co,z:map.getZoom(),diem:JSON.parse(m(S.diem)),goc:[...S.goc],van:S.van,the:S.the},ok=suaLuu(()=>S.luu.unshift(v));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(_){}dsLuu(ok?'Đã lưu '+esc(v.ten)+'.':KHONGLUU)};
+  $('dlN').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{boAnh();const l=L[+b.dataset.m];le=0;S.diem=JSON.parse(m(l.diem||[]));S.goc=[...(l.goc||[])];$('bGoc').classList.toggle('bat',S.goc.length>0);S.van=l.van||S.van;S.the=l.the??S.the;S.daDo.BD=true;tatTheo();ghim={c:l.c,r:l.r,co:l.co,b:l.b};map.stop();map.jumpTo({center:l.c,zoom:l.z,bearing:S.bd.kb?0:l.b});doiGhim(ghim);veDiem();veGoc();doiMat();dl.close()});
+  $('dlN').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Xoá hẳn?';b.classList.add('bat');return}const k=m(L[+b.dataset.x]);suaLuu(()=>{const i=S.luu.findIndex(x=>m(x)===k);if(i>=0)S.luu.splice(i,1)});dsLuu()});
+  if($('bSao'))$('bSao').onclick=()=>guiTep(new Blob([JSON.stringify({phanMem:'La Bàn Minh Phước',ngay:new Date().toISOString(),luu:S.luu},null,1)],{type:'application/json'}),'vi-tri-la-ban-minh-phuoc.json');
+  $('bKhoi').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.id='fKhoi';f.hidden=true;f.onchange=async()=>{let ds=[];try{const o=JSON.parse(await f.files[0].text());ds=locLuu(o&&o.luu)}catch(_){}if(!ds.length){dsLuu('Tệp này không có vị trí nào đọc được.');return}const co=new Set(S.luu.map(m)),moi=ds.filter(x=>!co.has(m(x))),ok=suaLuu(()=>S.luu.push(...moi));dsLuu(ok?`Đã khôi phục ${moi.length} vị trí${moi.length<ds.length?`, ${ds.length-moi.length} chỗ đã có sẵn`:''}.`:KHONGLUU)};$('dlN').append(f);f.click()}}
+$('bLuu').onclick=()=>dsLuu();
+$('b3D').onclick=()=>{if(!san)return;if(anhG){bao('Ảnh chụp chỉ đo được ở mặt phẳng 2D.');return}xem3D=!xem3D;if(xem3D)bao(matchMedia('(pointer:coarse)').matches?'Hai ngón vuốt lên xuống để nghiêng, xoay hai ngón để quay quanh núi.':'Giữ chuột phải rồi kéo để nghiêng và quay quanh núi.',7000);else bao('');ap3D()};
+let lan3D=0;function ap3D(){nut3D(xem3D);const v=xem3D,lan=++lan3D;roi3D=!v;map.stop();if(v){apGG();canh3D()}else{map.setTerrain(null);map.setSky(undefined)}
   /* đợi khung chỉnh lề xong rồi mới nghiêng, để chuyển động không bị ngắt giữa chừng */
-  const v=xem3D;setTimeout(()=>{if(xem3D!==v||anhG)return;map.easeTo({pitch:v?(dangGG()?GOC_G:58):0,duration:700});if(!v&&dangGG())setTimeout(()=>{if(!xem3D)apGG()},900)},180)}
-$('bGPS').onclick=()=>{if(!map)return;if(!navigator.geolocation){bao('Máy không hỗ trợ định vị.');return}bao('Đang định vị…',16000);navigator.geolocation.getCurrentPosition(p=>{bao('');boAnh();if(ghim)doiGhim(null);toi([p.coords.longitude,p.coords.latitude],18)},()=>{bao('Chưa định vị được. Thầy cho phép quyền Vị trí rồi thử lại.')},{enableHighAccuracy:true,timeout:15000})};
+  setTimeout(()=>{if(lan!==lan3D||anhG)return;map.easeTo({pitch:v?66:0,...(v||!S.bd.kb?{}:{bearing:0}),duration:700});if(!v)setTimeout(()=>{if(lan!==lan3D)return;roi3D=false;canh3D();apGG()},850)},180)}
+$('bGPS').onclick=()=>{if(!map)return;if(!navigator.geolocation){bao('Máy không hỗ trợ định vị.');return}const lan=++lanTim,c0=map.getCenter(),g0=ghim;bao('Đang định vị…',16000);navigator.geolocation.getCurrentPosition(p=>{if(lan!==lanTim)return;const c=map.getCenter();
+  /* máy định vị có khi mất hơn chục giây: thầy đã kéo sang chỗ khác thì không giật bản đồ đi */
+  if(khoangCach([c0.lng,c0.lat],[c.lng,c.lat])>1||ghim!==g0){bao('Đã có vị trí, nhưng thầy đang xem chỗ khác nên bản đồ giữ nguyên. Bấm lại nút định vị để tới.',7000);return}
+  const s=Math.round(p.coords.accuracy||0);toi(p.coords.latitude,p.coords.longitude,17.5,s?`Định vị sai số khoảng ${s>=1000?so(s/1000)+' km':s+' m'}. Thầy kéo bản đồ cho đúng nhà.`:'')},()=>{if(lan===lanTim)bao('Chưa định vị được. Thầy cho phép quyền Vị trí rồi thử lại.')},{enableHighAccuracy:true,timeout:15000})};
+/* bay tới một chỗ mới; điểm long, sa, thuỷ của chỗ cũ còn lại thì nhắc */
+function toi(la,lo,z,tin=''){boAnh();if(ghim)doiGhim(null);const x=S.diem.length&&S.diem.every(d=>khoangCach(d.p,[lo,la])>5000);bao(tin||(x?`Còn ${S.diem.length} điểm long, sa, thuỷ của chỗ cũ. Bấm Điểm để xoá.`:''),6500);map[dangGG()?'jumpTo':'flyTo']({center:[lo,la],zoom:z})}
 $('bTheo').onclick=async()=>{if(!map)return;theo=!theo;$('bTheo').setAttribute('aria-pressed',theo);if(theo&&!cb){await batCB();setTimeout(()=>{if(!cb){theo=false;$('bTheo').setAttribute('aria-pressed',false);bao('Không đọc được cảm biến la bàn.')}},2700)}};
 /* bảng Lớp: nắm vào chỗ trống hoặc thanh trên cùng để kéo đi, nhớ vị trí */
 function datLop(){const p=$('pLop'),m=$('tBD');if(p.hidden)return;const W=m.clientWidth-p.offsetWidth,H=m.clientHeight-p.offsetHeight,v=S.lop||[.5,.62],x=Math.max(0,Math.min(1,v[0]))*W,y=Math.max(0,Math.min(1,v[1]))*H;p.style.left=x+'px';p.style.top=y+'px'}
@@ -938,39 +986,43 @@ $('bLop').onclick=()=>{$('pLop').hidden=!$('pLop').hidden;datLop()};$('xLop').on
 {const p=$('pLop');let g=null;p.addEventListener('pointerdown',e=>{if(e.target.closest('input,button,a'))return;g=[e.clientX-p.offsetLeft,e.clientY-p.offsetTop];p.setPointerCapture(e.pointerId);p.classList.add('keo')});
 p.addEventListener('pointermove',e=>{if(!g)return;const m=$('tBD'),W=m.clientWidth-p.offsetWidth,H=m.clientHeight-p.offsetHeight,k=(v,M)=>M>0?Math.max(0,Math.min(1,v/M)):0;S.lop=[k(e.clientX-g[0],W),k(e.clientY-g[1],H)];datLop()});
 for(const t of['pointerup','pointercancel'])p.addEventListener(t,()=>{if(g){g=null;p.classList.remove('keo');luu()}})}
-$('rCo').value=S.bd.co;$('rDam').value=S.bd.dam;$('rCo').oninput=e=>{S.bd.co=+e.target.value;luu();capBD()};$('rDam').oninput=e=>{S.bd.dam=+e.target.value;luu();veBD()};
-const lopNut=()=>{$('bDongMuc').classList.toggle('bat',S.bd.dm);$('bNhan').classList.toggle('bat',S.bd.nhan);$('bAn').lastElementChild.textContent=an?'Hiện':'Ẩn';$('bAn').setAttribute('aria-pressed',an)};lopNut();
+$('rCo').value=S.bd.co;$('rDam').value=S.bd.dam;$('rCo').oninput=e=>{S.bd.co=+e.target.value;luu();capBD()};$('rCo').onchange=()=>lePad();$('rDam').oninput=e=>{S.bd.dam=+e.target.value;luu();veBD()};
+const lopNut=()=>{$('bDongMuc').classList.toggle('bat',xem3D?S.bd.dm3:S.bd.dm);$('bNhan').classList.toggle('bat',S.bd.nhan);$('bAn').lastElementChild.textContent=an?'Hiện':'Ẩn';$('bAn').setAttribute('aria-pressed',an)};lopNut();
 const vis=(l,v)=>map&&map.getLayer(l)&&map.setLayoutProperty(l,'visibility',v?'visible':'none');
-$('bDongMuc').onclick=()=>{S.bd.dm=!S.bd.dm;vis('dm',S.bd.dm);luu();lopNut()};$('bNhan').onclick=()=>{S.bd.nhan=!S.bd.nhan;vis('duong',S.bd.nhan&&!dangGG());vis('ten',S.bd.nhan&&!dangGG());luu();lopNut()};$('bAn').onclick=()=>{an=!an;for(const l of['lb','tia','truc'])vis(l,!an);veGoc();capBD();lopNut()};
+$('bDongMuc').onclick=()=>{if(xem3D)S.bd.dm3=!S.bd.dm3;else S.bd.dm=!S.bd.dm;vis('dm',xem3D?S.bd.dm3:S.bd.dm);luu();lopNut()};$('bNhan').onclick=()=>{S.bd.nhan=!S.bd.nhan;vis('duong',S.bd.nhan&&!dangGG());vis('ten',S.bd.nhan&&!dangGG());luu();lopNut()};$('bAn').onclick=()=>{an=!an;for(const l of['lb','tia','truc'])vis(l,!an);veGoc();capBD();lopNut()};
 const nhich=d=>{if(map)quayKim(r1(docBD()+d))};
 document.querySelectorAll('.but [data-n]').forEach(b=>{const d=+b.dataset.n;let t,t2,giu=false;const dung=()=>{clearTimeout(t);clearInterval(t2)};b.onclick=()=>{if(giu){giu=false;return}nhich(d)};b.onpointerdown=()=>{giu=false;$('iDo').blur();t=setTimeout(()=>{giu=true;t2=setInterval(()=>nhich(d),70)},420)};b.onpointerup=b.onpointerleave=b.onpointercancel=dung});
 /* gõ thẳng số độ, kim quay theo từng chữ số */
-$('iDo').onfocus=()=>setTimeout(()=>$('iDo').select(),0);$('iDo').oninput=()=>{const v=docSo($('iDo').value);if(map&&v!==null)datHuongBD(d360(v))};$('iDo').onblur=()=>{if(map)capBD()};$('iDo').onkeydown=e=>{if(e.key==='Enter')$('iDo').blur()};
+let doTruoc=null;$('iDo').onfocus=()=>{doTruoc=map?docBD():null;setTimeout(()=>$('iDo').select(),0)};$('iDo').oninput=()=>{const s=$('iDo').value,v=docSo(s);$('iDo').setAttribute('aria-invalid',v===null&&s.trim()!=='');if(map&&v!==null)datHuongBD(d360(v))};
+/* gõ sai thì trả về số trước khi gõ */
+$('iDo').onblur=()=>{const e=$('iDo'),s=e.value;e.removeAttribute('aria-invalid');if(!map)return;if(docSo(s)===null&&doTruoc!==null){if(docBD()!==doTruoc)datHuongBD(doTruoc);if(s.trim())bao(`“${s.trim().slice(0,12)}” không phải số độ. ${SAIDO}.`)}capBD()};$('iDo').onkeydown=e=>{if(e.key==='Enter')$('iDo').blur()};
 let keoZ=false;$('rZ').oninput=()=>{keoZ=true;if(map)map.jumpTo({zoom:+$('rZ').value})};$('rZ').onchange=()=>keoZ=false;
 /* khoá Bắc: bản đồ đứng yên, Bắc ở trên, chỉ kim quay */
-function apKB(){const k=S.bd.kb;$('bBac').setAttribute('aria-pressed',k);if(!map)return;for(const x of['dragRotate'])map[x][k?'disable':'enable']();map.touchZoomRotate[k?'disableRotation':'enableRotation']();map.keyboard[k?'disableRotation':'enableRotation']()}
-$('bBac').onclick=()=>{if(!map)return;if(dangGG()){bao('Nền Google luôn để Bắc ở trên. Thầy kéo kim để quay la bàn.');return}S.bd.kb=!S.bd.kb;const h=huongThat(),b=S.bd.kb?0:h;if(!ghim)le=h-b;map.jumpTo({bearing:b});apKB();capBD();luu()};
+function apKB(){const k=S.bd.kb&&!xem3D;$('bBac').setAttribute('aria-pressed',S.bd.kb);if(!map)return;for(const x of['dragRotate'])map[x][k?'disable':'enable']();map.touchZoomRotate[k?'disableRotation':'enableRotation']();map.keyboard[k?'disableRotation':'enableRotation']()}
+$('bBac').onclick=()=>{if(!map)return;if(xem3D){map.easeTo({bearing:0,duration:500});return}if(dangGG()){bao('Nền Google luôn để Bắc ở trên. Thầy kéo kim để quay la bàn.');return}S.bd.kb=!S.bd.kb;const h=huongThat(),b=S.bd.kb?0:h;if(!ghim)le=h-b;map.jumpTo({bearing:b});apKB();capBD();luu()};
 /* khoá chỗ: bản đồ không trôi, kéo ở đâu kim cũng quay */
-$('bKhoaBD').onclick=()=>{if(!map)return;bdKhoa=!bdKhoa;$('bKhoaBD').setAttribute('aria-pressed',bdKhoa);const o=bdKhoa?{around:'center'}:undefined;map.dragPan[bdKhoa?'disable':'enable']();map.doubleClickZoom[bdKhoa?'disable':'enable']();map.scrollZoom.disable();map.scrollZoom.enable(o);map.touchZoomRotate.disable();map.touchZoomRotate.enable(o);apKB();if(tt())apTT();bao(bdKhoa?'Đã khoá chỗ này. Kéo ở đâu kim cũng quay.':'')};
+$('bKhoaBD').onclick=()=>{if(!map)return;bdKhoa=!bdKhoa;$('bKhoaBD').setAttribute('aria-pressed',bdKhoa);const o=bdKhoa?{around:'center'}:undefined;map.dragPan[bdKhoa?'disable':'enable']();map.doubleClickZoom[bdKhoa?'disable':'enable']();map.scrollZoom.disable();map.scrollZoom.enable(o);map.touchZoomRotate.disable();map.touchZoomRotate.enable(o);apKB();bao(bdKhoa?'Đã khoá chỗ này. Kéo ở đâu kim cũng quay.':'')};
 /* kéo đầu mũi tên hoặc đuôi kim để quay */
-function ganKim(){const K=map.getCanvasContainer(),ng=new Set();for(const i of[0,1]){const e=document.createElement('div');e.className='nam';e.id='nam'+i;K.append(e)}let g=null;const xy=e=>{const r=map.getContainer().getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function ganKim(){const K=map.getCanvasContainer(),ng=new Set();let g=null;const xy=e=>{const r=map.getContainer().getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   const trung=e=>{if(an||datDiem||e.target.closest('.maplibregl-marker'))return false;const p=xy(e),c=tamBD(),h=huongThat(),R=banKinh();if(bdKhoa)return true;return[[h,1.14],[h+180,1.1]].some(([a,k])=>{const q=map.project(dich(c[0],c[1],a,R*k));return Math.hypot(q.x-p[0],q.y-p[1])<30})};
   const goc=e=>{const q=map.unproject(xy(e));return phuongVi(tamBD(),[q.lng,q.lat])};
-  const thoi=()=>{if(!g)return;g=null;$('tBD').classList.remove('keoKim');if(!bdKhoa&&!tt())map.dragPan.enable();K.style.cursor=''};
-  K.addEventListener('pointerdown',e=>{ng.add(e.pointerId);if(ng.size>1){thoi();return}if(e.button||!trung(e))return;g={id:e.pointerId,a:goc(e),h:docBD()};map.dragPan.disable();$('tBD').classList.add('keoKim');K.style.cursor='grabbing'},true);
+  const thoi=()=>{if(!g)return;g=null;if(!bdKhoa)map.dragPan.enable();K.style.cursor=''};
+  K.addEventListener('pointerdown',e=>{ng.add(e.pointerId);if(ng.size>1){thoi();return}if(e.button||!trung(e))return;g={id:e.pointerId,a:goc(e),h:docBD()};map.dragPan.disable();K.style.cursor='grabbing'},true);
   addEventListener('pointermove',e=>{if(!g){if(e.pointerType==='mouse'&&!e.buttons&&K.contains(e.target))K.style.cursor=trung(e)?'grab':'';return}if(e.pointerId!==g.id)return;quayKim(g.h+lech(goc(e),g.a))});
   for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{ng.delete(e.pointerId);if(g&&g.id===e.pointerId)thoi()},true)}
-function quayKim(doc){tatTheo();const b=d360(doc)+doTu();if(ghim){ghim.b=b;le=0}else le=b-map.getBearing();capBD()}
+function quayKim(doc){S.daDo.BD=true;tatTheo();const b=d360(doc)+doTu();if(ghim){ghim.b=b;le=0}else le=b-map.getBearing();capBD()}
 /* sát trong năm: chạm để tô lên vòng la bàn */
 $('bDo2').onclick=()=>map&&nhapDo(docBD(),datHuongBD);
-let lanTim=0;function toi(c,z){if(tt()){ggKhoa='';map.jumpTo({center:c,zoom:Math.round(z)});napGG()}else map.flyTo({center:c,zoom:z})}
+let lanTim=0;
 $('tim').onsubmit=async e=>{e.preventDefault();$('iTim').blur();if(!map)return;const s=$('iTim').value.trim();if(!s)return;
-  const lan=++lanTim,di=(la,lo)=>{bao('');boAnh();if(ghim)doiGhim(null);toi([lo,la],Math.max(17,Math.min(19,map.getZoom())))};
+  const lan=++lanTim,di=(la,lo)=>toi(la,lo,Math.max(17,Math.min(19,map.getZoom())));
   const tra=async q=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=vi&q='+encodeURIComponent(q),{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
   const m=docToaDo(s);if(m){di(m[0],m[1]);return}
   if(/^https?:\/\//i.test(s)){bao('Link này không có sẵn toạ độ. Thầy mở link, rồi chép địa chỉ dài trên thanh trình duyệt dán vào đây.',9000);return}
   /* chỗ thầy đã lưu và nơi quen thuộc: tìm được cả khi các nguồn địa chỉ không có */
-  const bd=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),qs=bd(s),quen=[...S.luu.map(l=>[l.ten,l.c[1],l.c[0]]),['Chùa Quan Âm Cát',11.19618,108.61222]].find(q=>{const t=bd(q[0]);return t.length>3&&(t===qs||(' '+qs+' ').includes(' '+t+' '))});
+  const bd=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),qs=bd(s),quen=S.luu.map(l=>[l.ten,l.c[1],l.c[0]]).find(q=>bd(q[0])===qs)||[['Chùa Quan Âm Cát',11.19618,108.61222]].find(q=>(qs+' ').startsWith(bd(q[0])+' ')),
+  /* chỉ giống một phần tên đã lưu thì đưa vào danh sách cho thầy chọn, không tự bay tới */
+  gan=S.luu.filter(l=>{const t=bd(l.ten);return t.length>2&&qs.length>2&&((' '+qs+' ').includes(' '+t+' ')||(' '+t+' ').includes(' '+qs+' '))}).slice(0,5).map(l=>({lat:l.c[1],lon:l.c[0],display_name:'Đã lưu: '+l.ten}));
   if(quen){di(quen[1],quen[2]);return}
   bao('Đang tìm…',26000);
   try{
@@ -979,38 +1031,44 @@ $('tim').onsubmit=async e=>{e.preventDefault();$('iTim').blur();if(!map)return;c
     if(pc){const con=s.replace(pc[1],'').replace(/^[\s,]+|[\s,]+$/g,'');let gan=[map.getCenter().lat,map.getCenter().lng];if(pc[1].indexOf('+')<8&&con){const ds=con.split(',').map(x=>x.trim());for(let i=0;i<Math.min(3,ds.length);i++){const r=await tra(ds.slice(i).join(', '));if(lan!==lanTim)return;if(r.length){gan=[+r[0].lat,+r[0].lon];break}}}const v=giaiPlus(pc[1],gan);if(v){di(v[0],v[1]);return}}
     let hong=false,r=await tra(s).catch(()=>{hong=true;return[]});if(lan!==lanTim)return;
     /* OpenStreetMap thiếu nhiều chùa, quán ở Việt Nam: hỏi thêm nguồn của Esri */
-    if(!r.length){try{const j=await(await fetch('https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&countryCode=VNM&maxLocations=5&outFields=Place_addr&singleLine='+encodeURIComponent(s))).json();r=(j.candidates||[]).filter(x=>x.score>=80).map(x=>({lat:x.location.y,lon:x.location.x,display_name:x.address+(x.attributes.Place_addr&&x.attributes.Place_addr!==x.address?', '+x.attributes.Place_addr:'')}));r=r.filter((x,i)=>r.findIndex(y=>y.display_name===x.display_name)===i)}catch(_){if(hong)throw _}if(lan!==lanTim)return}
+    if(!r.length){try{const j=await(await fetch('https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&countryCode=VNM&maxLocations=5&outFields=Place_addr&singleLine='+encodeURIComponent(s))).json();r=(j.candidates||[]).filter(x=>x.score>=80).map(x=>({lat:x.location.y,lon:x.location.x,display_name:x.address+(x.attributes.Place_addr&&x.attributes.Place_addr!==x.address?', '+x.attributes.Place_addr:'')}));r=r.filter((x,i)=>r.findIndex(y=>y.display_name===x.display_name)===i)}catch(_){if(hong&&!gan.length)throw _}if(lan!==lanTim)return}
+    if(gan.length)r=[...gan,...r];
     if(!r.length){bao('');hop('Không tìm thấy',`<p>Nguồn địa chỉ miễn phí chưa có “${esc(s)}”. Thầy bấm nút dưới để tìm bên Google Maps, nhấn giữ vào đúng căn nhà, chép dãy số toạ độ rồi dán vào ô tìm.</p><a class="nut" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s)}">Tìm trên Google Maps</a>`);return}bao('');if(r.length===1&&r[0].importance!==undefined){di(+r[0].lat,+r[0].lon);return}
     hop('Chọn địa điểm',r.map((x,i)=>`<div class="muc"><span>${esc(x.display_name)}</span><button class="nut" data-i="${i}">Đến</button></div>`).join('')+`<p style="margin:0;font-size:14px">Dữ liệu địa danh © OpenStreetMap</p>`);
     $('dlN').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=r[+b.dataset.i];dl.close();di(+x.lat,+x.lon)})
   }catch(_){if(lan===lanTim)bao('Không tìm được địa chỉ. Thầy kiểm tra mạng hoặc dán toạ độ.',8000)}};
-$('bChup').onclick=()=>{if(!san)return;if(dangGG()){hop('Lưu hình nền Google','<p>Trình duyệt không cho phần mềm lưu ảnh trong khung của Google. Thầy chụp màn hình bằng nút của máy, hoặc đổi sang ảnh Esri rồi bấm Chụp.</p><button class="nut" id="bSangE">Đổi sang ảnh Esri</button>');$('bSangE').onclick=()=>{dl.close();datNenBD(false)};return}map.redraw();const g=map.getCanvas(),c=document.createElement('canvas'),k=g.width/g.clientWidth,h=Math.round(76*k);c.width=g.width;c.height=g.height+h;const x=c.getContext('2d');x.fillStyle='#8F0F14';x.fillRect(0,0,c.width,h);x.drawImage(g,0,h);x.textAlign='center';x.fillStyle='#FFD24A';x.font=`700 ${22*k}px ${FONT}`;const d=docBD(),t=r1(d+180);x.fillText(`Hướng ${nhanSon(d)} ${so(d)}°`,c.width/2,28*k,c.width-16*k);x.fillText(`Toạ ${nhanSon(t)} ${so(t)}°`,c.width/2,54*k,c.width-16*k);x.fillStyle='#fff';x.font=`600 ${13*k}px ${FONT}`;{const o=tamBD();x.fillText('Phong Thuỷ Huyền Không Minh Phước'+(anhG?'':' · '+o[1].toFixed(6)+', '+o[0].toFixed(6)),c.width/2,70*k,c.width-16*k)}
+/* khung Google không cho đọc hình: tạm hiện ảnh Esri đúng chỗ ấy, chụp, rồi trả lại nền Google */
+let chupE=false;$('bChup').onclick=async()=>{if(!san||chupE)return;if(!dangGG()){guiHinh(hinhBD(),'la-ban-minh-phuoc.png');return}
+  chupE=true;bao('Đang ghép hình…',15000);apGG();await new Promise(r=>{const t=setTimeout(r,9000);map.once('idle',()=>{clearTimeout(t);r()});map.triggerRepaint()});let c=null;try{if(san&&tab==='BD')c=hinhBD()}finally{chupE=false;bao('');apGG()}if(!c)return;
+  hop('Hình đã chụp',`<img id="hinhC" alt="Hình la bàn trên bản đồ" style="width:100%;max-height:56dvh;object-fit:contain;border-radius:10px"><button class="nut" id="bGui">Lưu hoặc gửi hình</button><p style="font-size:14px">Nền trong hình là ảnh Esri, vì Google không cho phần mềm lưu ảnh của họ. Vị trí và số độ như đang xem.</p>`);$('hinhC').src=c.toDataURL('image/jpeg',.92);$('bGui').onclick=()=>guiHinh(c,'la-ban-minh-phuoc.png')};
+function hinhBD(){map.redraw();const g=map.getCanvas(),c=document.createElement('canvas'),k=g.width/g.clientWidth,h=Math.round(76*k);c.width=g.width;c.height=g.height+h;const x=c.getContext('2d');x.fillStyle='#8F0F14';x.fillRect(0,0,c.width,h);x.drawImage(g,0,h);x.textAlign='center';x.fillStyle='#FFD24A';x.font=`700 ${22*k}px ${FONT}`;const d=docBD(),t=r1(d+180);x.fillText(`Hướng ${nhanSon(d)} ${so(d)}°`,c.width/2,28*k,c.width-16*k);x.fillText(`Toạ ${nhanSon(t)} ${so(t)}°`,c.width/2,54*k,c.width-16*k);x.fillStyle='#fff';x.font=`600 ${13*k}px ${FONT}`;{const o=tamBD();x.fillText('Phong Thuỷ Huyền Không Minh Phước'+(anhG?'':' · '+o[1].toFixed(6)+', '+o[0].toFixed(6)),c.width/2,70*k,c.width-16*k)}
   mk.forEach((m,i)=>{const p=map.project(dsD()[i].p),s=docDiem(dsD()[i]);x.font=`700 ${14*k}px ${FONT}`;const w=x.measureText(s).width+12*k;x.fillStyle='#5E090D';x.fillRect(p.x*k-w/2,p.y*k+h-32*k,w,22*k);x.fillStyle='#fff';x.fillText(s,p.x*k,p.y*k+h-16*k)});
   if(!an)S.goc.forEach((g,i)=>{const p=map.project(mkG[i].getLngLat()),s=mkG[i].getElement().textContent;x.font=`700 ${14*k}px ${FONT}`;const w=x.measureText(s).width+14*k;x.fillStyle='#1F63D6';x.fillRect(p.x*k-w/2,p.y*k+h-11*k,w,22*k);x.fillStyle='#fff';x.fillText(s,p.x*k,p.y*k+h+5*k)});
   x.textAlign='left';x.font=`500 ${10*k}px sans-serif`;x.fillStyle='#fff';x.fillText(anhG?'Đo trên ảnh chụp do người dùng chèn':'© Esri, Maxar, Earthstar Geographics; Mapzen/AWS',6*k,c.height-6*k);
-  guiHinh(c,'la-ban-minh-phuoc.png')};
-function guiHinh(c,ten){c.toBlob(async b=>{if(!b)return;const f=new File([b],ten,{type:'image/png'});try{if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},'image/png')}
+  return c}
+function guiHinh(c,ten){c.toBlob(b=>{if(b)guiTep(b,ten)},'image/png')}
+async function guiTep(b,ten){const f=new File([b],ten,{type:b.type});try{if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
-function veSatN(){$('satN').innerHTML=satNam(S.nam).map(x=>`<button data-k="${x.k}" style="--c:${x.mau}" aria-pressed="${S.sat.includes(x.k)}">${x.ten}</button>`).join('');$('bSat').classList.toggle('co',S.sat.length>0)}
+function veSatN(){$('satN').innerHTML=(S.nam!==nayN?`<b>${S.nam}</b>`:'')+satNam(S.nam).map(x=>`<button data-k="${x.k}" style="--c:${x.mau}" aria-pressed="${S.sat.includes(x.k)}">${x.ten}</button>`).join('');$('bSat').classList.toggle('co',S.sat.length>0)}
 function moSat(){$('satN').hidden=!S.satMo;$('bSat').setAttribute('aria-expanded',S.satMo);$('bSat').classList.toggle('bat',S.satMo)}
 $('bSat').onclick=()=>{S.satMo=!S.satMo;moSat();lePad();capBD();luu()};moSat();
 $('satN').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.sat=S.sat.includes(k)?S.sat.filter(x=>x!==k):[...S.sat,k];doiMat()};
 
 /* ---- THẺ BẢN VẼ NHÀ ---- */
 let nha=null,nT={x:0,y:0,s:1},laMau=true;
-function nhaMau(){const c=document.createElement('canvas');c.width=500;c.height=900;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,500,900);x.strokeStyle='#333';x.lineWidth=12;x.strokeRect(20,20,460,860);x.lineWidth=7;const L=(a,b,d,e)=>{x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()};L(20,330,330,330);L(20,520,190,520);L(190,330,190,440);L(20,640,480,640);x.clearRect(170,8,160,24);x.fillStyle='#C8161D';x.fillRect(170,14,160,10);x.fillStyle='#333';x.textAlign='center';x.font='600 34px '+FONT;for(const[t,a,b]of[['Cửa chính',250,62],['Phòng khách',250,190],['Cầu thang',345,480],['WC',105,440],['Bếp ăn',330,585],['Phòng ngủ',250,770]])x.fillText(t,a,b);return c}
+function nhaMau(){const c=document.createElement('canvas');c.width=500;c.height=900;const x=c.getContext('2d');x.strokeStyle='#333';x.lineWidth=12;x.strokeRect(20,20,460,860);x.lineWidth=7;const L=(a,b,d,e)=>{x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()};L(20,330,330,330);L(20,520,190,520);L(190,330,190,440);L(20,640,480,640);x.clearRect(170,8,160,24);x.fillStyle='#C8161D';x.fillRect(170,14,160,10);x.fillStyle='#333';x.textAlign='center';x.font='600 34px '+FONT;for(const[t,a,b]of[['Cửa chính',250,62],['Phòng khách',250,190],['Cầu thang',345,480],['WC',105,440],['Bếp ăn',330,585],['Phòng ngủ',250,770]])x.fillText(t,a,b);return c}
 function veMB(){if($('tMB').hidden)return;const k=$('khung'),dpr=Math.min(devicePixelRatio||1,3),w=k.clientWidth,h=k.clientHeight,c=$('cNha');if(!w)return;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');if(!nha)nha=nhaMau();
   const kw=nha.naturalWidth||nha.width,kh=nha.naturalHeight||nha.height,v=Math.min(w/kw,h/kh)*.86*nT.s;
-  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fff';x.fillRect(0,0,w,h);x.translate(w/2+nT.x,h/2+nT.y);x.rotate(S.mb.xoay*RD);x.scale(v,v);x.drawImage(nha,-kw/2,-kh/2);
+  x.setTransform(dpr,0,0,dpr,0,0);x.translate(w/2+nT.x,h/2+nT.y);x.rotate(S.mb.xoay*RD);x.scale(v,v);x.drawImage(nha,-kw/2,-kh/2);
   const m=$('cMB');m.width=w*dpr;m.height=h*dpr;const y=m.getContext('2d'),D=Math.min(w,h*1.02)*S.mb.co/100*.96,t=document.createElement('canvas');
   veLaBan(t,{px:Math.min(2400,Math.round(D*dpr*1.2)),...veO(),nen:0,vach:true,vien:true});
   y.setTransform(dpr,0,0,dpr,0,0);y.translate(w/2,h/2);y.save();y.rotate(-S.mb.h*RD);y.drawImage(t,-D/2,-D/2,D,D);y.restore();y.strokeStyle=y.fillStyle='#E5121A';y.lineWidth=2;y.beginPath();y.moveTo(0,-D/2-6);y.lineTo(0,D/2+6);y.stroke();y.beginPath();y.moveTo(0,-D/2-12);y.lineTo(-9,-D/2+3);y.lineTo(9,-D/2+3);y.fill();
   $('nH').textContent=`Hướng ${nhanSon(S.mb.h)}, toạ ${nhanSon(S.mb.h+180)}`;$('oNH').textContent=so(S.mb.h)+'°';$('oNX').textContent=so(S.mb.xoay)+'°';$('oNC').textContent=S.mb.co+'%';$('rNH').value=S.mb.h;$('rNX').value=S.mb.xoay;$('rNC').value=S.mb.co;
   $('mbNhan').textContent=laMau?'Bản vẽ mẫu, mặt tiền quay lên trên':'Mặt tiền quay lên trên';}
 let rq;const veMB2=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(veMB)};
-$('rNH').oninput=e=>{S.mb.h=+e.target.value;luu();veMB2()};$('rNX').oninput=e=>{S.mb.xoay=+e.target.value;luu();veMB2()};$('rNC').oninput=e=>{S.mb.co=+e.target.value;luu();veMB2()};
-$('bLayH').onclick=()=>{S.mb.h=Math.min(359.9,hNg(S.ngDo));luu();veMB()};$('bAnh').onclick=()=>$('fAnh').click();
-$('fAnh').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{nha=i;laMau=false;nT={x:0,y:0,s:1};S.mb.xoay=0;veMB()};i.onerror=()=>{$('mbNhan').textContent='Không đọc được ảnh này. Thầy chọn ảnh JPG hoặc PNG.'};i.src=u;e.target.value=''};
+const doMB=()=>{S.daDo.MB=true;S.ng='MB'};$('rNH').oninput=e=>{S.mb.h=+e.target.value;doMB();luu();veMB2()};$('rNX').oninput=e=>{S.mb.xoay=+e.target.value;luu();veMB2()};$('rNC').oninput=e=>{S.mb.co=+e.target.value;luu();veMB2()};
+$('bLayH').onclick=()=>{S.mb.h=Math.min(359.9,hNg(S.ngDo));doMB();luu();veMB();$('mbNhan').textContent=`Đã lấy ${so(S.mb.h)}° từ ${NGUON[S.ngDo]}`};$('bAnh').onclick=()=>$('fAnh').click();
+$('fAnh').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);nha=c;laMau=false;nT={x:0,y:0,s:1};S.mb.xoay=0;veMB()};i.onerror=()=>{$('mbNhan').textContent='Không đọc được ảnh này. Thầy chọn ảnh JPG hoặc PNG.'};i.src=u;e.target.value=''};
 {const p=new Map(),k=$('khung');let c=null;const tt=()=>{const a=[...p.values()];return a.length<2?{x:a[0][0],y:a[0][1],d:0}:{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}};
 k.onpointerdown=e=>{p.set(e.pointerId,[e.clientX,e.clientY]);try{k.setPointerCapture(e.pointerId)}catch(_){}c=tt()};
 k.onpointermove=e=>{if(!p.has(e.pointerId))return;p.set(e.pointerId,[e.clientX,e.clientY]);const n=tt();nT.x+=n.x-c.x;nT.y+=n.y-c.y;if(c.d&&n.d)nT.s=Math.max(.2,Math.min(8,nT.s*n.d/c.d));c=n;veMB2()};
@@ -1028,14 +1086,14 @@ function luan(){
   const Y={'Vượng sơn vượng hướng':'Sơn tinh vượng về toạ, hướng tinh vượng về hướng: sau có tựa, trước thoáng thì vượng cả người lẫn của.','Song tinh đáo hướng':'Hai sao vượng cùng về hướng: hợp phía trước có nước, đường hoặc minh đường rộng.','Song tinh đáo toạ':'Hai sao vượng cùng về toạ: hợp phía sau có nước, xa hơn có núi.','Thượng sơn hạ thuỷ':'Sơn tinh và hướng tinh vượng đặt sai chỗ: cần xử lý loan đầu hoặc đổi hướng.'};
   const lk=(t,h,v,y)=>`<tr><th>${t} ${h}</th><td>${v}</td><td>${y}</td></tr>`,cT=SO8[cungIdx(b.i)],L_=longMon(cT);
   $('lu').innerHTML=`<div class="khoi"><div class="dau"><div><small>Hướng 向</small><b>${a.ten} ${a.han}</b><span>${TINH8[cungIdx(a.i)]} · ${DUONG.has(a.ten)?'Dương':'Âm'}</span></div><div><small>Toạ 坐</small><b>${b.ten} ${b.han}</b><span>${TINH8[cungIdx(b.i)]} · ${DUONG.has(b.ten)?'Dương':'Âm'}</span></div><div><small>Vận 運</small><b>Vận ${S.van}</b><span>${NGUYEN[nguyen(a.i)]}</span></div><div><small>Độ hướng / lệch tâm</small><b>${so(h)}° / ${so(Math.abs(a.lech))}°</b><span>${a.mota}</span></div></div>
-  <p class="mu" style="margin:11px 0 0">Đang luận theo hướng đo ở:</p><div class="hang" style="margin-top:5px">${['LB','BD','MB','TAY'].filter(k=>k===S.ng||k==='LB'||k==='MB'||(k==='BD'&&S.hBD!==null)).map(k=>`<button class="nut ${S.ng===k?'bat':'phu'}" data-ng="${k}" aria-pressed="${S.ng===k}">${NGUON[k]} ${so(hNg(k))}°</button>`).join('')}</div>
+  <p class="mu" style="margin:11px 0 0">Đang luận theo hướng đo ở:</p><div class="hang" style="margin-top:5px">${['LB','BD','MB','TAY'].filter(k=>k===S.ng||k==='LB'||k==='MB'||(k==='BD'&&S.hBD!==null)||(k==='TAY'&&S.hTay!==null)).map(k=>`<button class="nut ${S.ng===k?'bat':'phu'}" data-ng="${k}" aria-pressed="${S.ng===k}">${NGUON[k]} ${so(hNg(k))}°</button>`).join('')}</div>
   <div class="hang">${[...new Set([S.van,7,8,9,1])].sort((x,y)=>(x+3)%9-(y+3)%9).map(v=>`<button class="nut ${S.van===v?'bat':'phu'}" data-v="${v}">Vận ${v}</button>`).join('')}<button class="nut ${S.the?'bat':'phu'}" data-the>Thế quái 替卦</button><button class="nut phu" data-do>Đổi hướng</button></div></div>
   <div class="khoi"><h2>Tinh bàn Sơn – Hướng – Vận</h2><p class="mu">Niên ${S.nam} ${tenNam(S.nam)}, sao ${nN} nhập trung · Nguyệt từ tiết ${TIET12[tg]}, sao ${nT} nhập trung${S.the?' · Đang dùng thế quái':''}</p>
   <div class="ban">${[4,9,2,3,5,7,8,1,6].map(oC).join('')}</div>
   <div class="elg"><span class="e-t"><i></i>Thuỷ 1</span><span class="e-m"><i></i>Mộc 3, 4</span><span class="e-h"><i></i>Hoả 9</span><span class="e-o"><i></i>Thổ 2, 5, 8</span><span class="e-k"><i></i>Kim 6, 7</span></div>
   <p class="mu" style="text-align:center;margin:7px 0 0">Màu số theo ngũ hành của sao. Số gạch chân là sao hung. Phía Nam ở trên.</p>
   ${T.cuc.length?T.cuc.map(c=>`<div class="hop ${c[2]>0?'t':c[2]<0?'x':''}"><b>${c[0]} ${c[1]}</b>${Y[c[0]]?': '+Y[c[0]]:''}</div>`).join(''):'<div class="hop">Không rơi vào cách cục đặc biệt.</div>'}
-  ${a.muc!=='chinh'&&!S.the?`<div class="hop">Hướng này lệch tâm sơn ${so(Math.abs(a.lech))}°, ${a.mota}. Thầy cân nhắc bật Thế quái.</div>`:''}</div>
+  ${a.muc!=='chinh'&&!S.the?`<div class="hop">Hướng này lệch tâm sơn ${so(Math.abs(a.lech))}°, ${a.mota}. Thầy cân nhắc dùng Thế quái 替卦.</div>`:a.muc==='chinh'&&S.the?`<div class="hop x"><b>Đang bật Thế quái 替卦 cho nhà chính hướng</b>: chỉ lệch tâm sơn ${so(Math.abs(a.lech))}°. Trong ±4,5° thường dùng Hạ quái 下卦.</div>`:''}</div>
   <div class="khoi"><h2>Sao từng cung</h2><table><tr><th>Cung</th><th>Sơn tinh 山星</th><th>Hướng tinh 向星</th></tr>${SO8.map((c,k)=>`<tr><td>${CUNG8[k]} ${CUNGHAN[k]}, ${TINH8[k]}${c===T.ch?' (hướng)':c===T.ct?' (toạ)':''}</td><td>${x_(T.S.ban[c])} ${khiThay(T.S.ban[c],S.van)}</td><td>${x_(T.H.ban[c])} ${khiThay(T.H.ban[c],S.van)}</td></tr>`).join('')}</table></div>
   <div class="khoi"><h2>Chi tiết toạ hướng</h2><table><tr><th></th><th>Hướng ${so(h)}°</th><th>Toạ ${so(t)}°</th></tr>
   ${td('Địa bàn 地盤',ba[0],bb[0])}${td('Nhân bàn 人盤',ba[1],bb[1])}${td('Thiên bàn 天盤',ba[2],bb[2])}
@@ -1047,12 +1105,12 @@ function luan(){
   <div class="khoi"><h2>Sát trong năm ${S.nam}, ${tenNam(S.nam)}</h2><div class="hang"><button class="nut phu" data-n="-1">‹ ${S.nam-1}</button><button class="nut phu" data-n="1">${S.nam+1} ›</button></div>
   <table><tr><th>Sát</th><th>Ở sơn</th><th>Nhà này</th></tr>${satNam(S.nam).map(s=>{const x=trongSat(s,t),y=trongSat(s,h);return`<tr><th style="color:${s.mau==='#E0A800'?'#8a6500':s.mau==='#F07A13'?'#B4560A':s.mau}">${s.ten} ${s.han}</th><td>${s.son.join(', ')}</td><td>${x?'<b style="color:#C8161D">Toạ phạm</b>':y?(s.k==='ts'?'Hướng Tam Sát, không kỵ':'Hướng gặp'):'Không phạm'}</td></tr>`}).join('')}</table>
   <p class="mu" style="margin:8px 0 0">Năm tính từ Lập Xuân 立春, khoảng ngày 4 tháng 2 dương lịch.</p></div><p class="mu" style="text-align:center"><b>Phong Thuỷ Huyền Không Minh Phước</b><br>088808.1050 · lichphongthuy.vn</p>`;
-  const L=$('lu');L.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{S.van=+x.dataset.v;luu();luan()});L.querySelector('[data-the]').onclick=()=>{S.the=!S.the;luu();luan()};L.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{S.nam+=+x.dataset.n;luu();luan()});L.querySelector('[data-do]').onclick=()=>nhapDo(h,v=>{S.hTay=r1(v);S.ng='TAY';luu();luan()});L.querySelectorAll('[data-ng]').forEach(x=>x.onclick=()=>{S.ng=x.dataset.ng;luu();luan()})}
+  const L=$('lu');L.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{S.van=+x.dataset.v;luu();luan()});L.querySelector('[data-the]').onclick=()=>{S.the=!S.the;luu();luan()};L.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{S.nam+=+x.dataset.n;luu();luan()});L.querySelector('[data-do]').onclick=()=>nhapDo(h,v=>{S.hTay=r1(v);S.ng=S.ngDo='TAY';luu();luan()});L.querySelectorAll('[data-ng]').forEach(x=>x.onclick=()=>{S.ng=x.dataset.ng;if(S.ng!=='MB')S.ngDo=S.ng;luu();luan()})}
 
 /* nền kem vân sóng: phần sáng đặt đúng tâm la bàn */
 function datNen(){const m=document.querySelector('main'),W=m.clientWidth,H=m.clientHeight;if(!W)return;let cx=W/2,cy=H/2;if(tab==='LB'){const a=m.getBoundingClientRect(),r=$('san').getBoundingClientRect();cx=r.left-a.left+r.width/2;cy=r.top-a.top+r.height/2}
   const q=m.style,k=Math.min(Math.max(W*1.04,H*.8),1250);q.setProperty('--ks',k+'px');q.setProperty('--kx',cx-k*.478+'px');q.setProperty('--ky',cy-k*1.3382*.5+'px')}
-const roV=new ResizeObserver(()=>{datNen();if(tab==='LB'){if(Z>1)datZ();veLB()}if(tab==='MB')veMB2();if(tab==='BD'){datLop();if(map){map.resize();if(lot)lot.resize();lePad();capBD();if(san&&dangGG())apGG()}else lePad()}});roV.observe(document.querySelector('main'));new ResizeObserver(()=>{if(tab==='BD'){lePad();if(map){capBD();henGG()}}}).observe($('duoi'));
+const roV=new ResizeObserver(()=>{apTran();datNen();if(tab==='LB'){if(Z>1)datZ();veLB()}if(tab==='MB')veMB2();if(tab==='BD'){datLop();if(map){map.resize();lePad();capBD();if(san&&dangGG())apGG()}else lePad()}});roV.observe(document.querySelector('main'));new ResizeObserver(()=>{if(tab==='BD'){lePad();if(map){capBD();henGG()}}}).observe($('duoi'));
 /* ===== ĐO HƯỚNG TỪ ẢNH CHỤP =====
    Ảnh chụp thẳng từ trên xuống, Bắc ở phía trên. Chạm vào mái nhà: phần mềm dò mép mái, vẽ đường và tính độ. */
 {
@@ -1143,7 +1201,7 @@ let henR;$('aR').oninput=e=>{DA.R=e.target.value/100*Math.min(DA.c.width,DA.c.he
 $('aHuong').onclick=e=>{const b=e.target.closest('button');if(!b)return;DA.chon=+b.dataset.i;capA();veA()};
 /* đặt la bàn lên chính tấm ảnh, tâm ở căn nhà, đúng độ vừa đo */
 $('aDat').onclick=()=>{const h=DA.chon===null?null:huongA(DA.chon);if(!san){noiA('Bản đồ chưa mở được nên chưa đặt la bàn lên ảnh. Thầy bấm Luận tinh bàn vẫn dùng được độ này.',true);return}{const o=oA();datAnh(DA.c,DA.tam||[DA.c.width/2,DA.c.height/2],DA.R,o)}if(h!==null)datHuongBD(h);dongA()};
-$('aLuan').onclick=()=>{const h=huongA(DA.chon);S.hTay=h;dongA();S.ng='TAY';luu();mo('LU')};
+$('aLuan').onclick=()=>{const h=huongA(DA.chon);S.hTay=h;dongA();S.ng=S.ngDo='TAY';luu();mo('LU')};
 /* hình lưu: cả tấm ảnh đang xem, các đường đã vẽ và kết quả */
 $('aLuu').onclick=()=>{if(!DA.c)return;const w=kA.clientWidth,h=kA.clientHeight,k=Math.max(2,Math.min(devicePixelRatio||1,3)),H=78*k,c=document.createElement('canvas');c.width=w*k;c.height=h*k+H;const x=c.getContext('2d');x.save();x.translate(0,H);x.beginPath();x.rect(0,0,c.width,h*k);x.clip();x.fillStyle='#1d1512';x.fillRect(0,0,c.width,h*k);veLopA(x,DA.k*k,DA.ox*k,DA.oy*k,k,c.width,h*k);x.restore();x.fillStyle='#8F0F14';x.fillRect(0,0,c.width,H);x.textAlign='center';x.fillStyle='#FFD24A';x.font=`700 ${21*k}px ${FONT}`;
   if(DA.kq&&DA.chon!==null){const a=huongA(DA.chon),b=r1(a+180);x.fillText(`Hướng ${nhanSon(a)} ${so(a)}° (±${so(DA.kq.sai)}°)`,c.width/2,27*k,c.width-16*k);x.fillText(`Toạ ${nhanSon(b)} ${so(b)}°`,c.width/2,53*k,c.width-16*k)}else x.fillText('Đo hướng nhà từ ảnh chụp',c.width/2,40*k,c.width-16*k);
@@ -1156,8 +1214,52 @@ let cuA=null;new ResizeObserver(()=>{const w=kA.clientWidth,h=kA.clientHeight;if
 self.__da={DA,huongA,raMan,raAnh};
 }
 
-self.__lb={S,dat,mui(){const c=tamBD(),q=map.project(dich(c[0],c[1],huongThat(),banKinh()*1.14)),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},tam(){const q=map.project(tamBD()),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},get map(){return map},get lot(){return lot},docBD,get Hdang(){return hNg(S.ng)},batCB};
-doiMat();mo(/^#do/.test(location.hash)?'BD':'LB');khoiDong=false;document.fonts.load("700 20px BC",'Ấ字A').then(()=>{if(tab==='LB')veLB();datNen()});
+/* ---- THẾ ĐẤT ---- cao độ từng điểm và mặt cắt toạ – nhà – hướng, đọc từ ô địa hình (Mapzen/AWS) */
+const oDat=new Map();
+function oCao(z,x,y){const k=z+'/'+x+'/'+y;let p=oDat.get(k);if(!p){if(oDat.size>60)oDat.delete(oDat.keys().next().value);
+  p=fetch(DO_CAO.replace('{z}',z).replace('{x}',x).replace('{y}',y)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);return g.getImageData(0,0,i.width,i.height)});p.catch(()=>oDat.delete(k));oDat.set(k,p)}return p}
+/* nội suy bốn điểm quanh, biển tính là 0 */
+async function layCao(lo,la,z){const n=2**z*256,X=(lo+180)/360*n-.5,Y=(1-Math.asinh(Math.tan(la*RD))/Math.PI)/2*n-.5,i=Math.floor(X),j=Math.floor(Y),u=X-i,v=Y-j;
+  const o=async(a,b)=>{a=(a+n)%n;const d=await oCao(z,a>>8,b>>8),q=((b&255)*d.width+(a&255))*4;return d.data[q]*256+d.data[q+1]+d.data[q+2]/256-32768};
+  const[a,b,c,d]=await Promise.all([o(i,j),o(i+1,j),o(i,j+1),o(i+1,j+1)]);return Math.max(0,(a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v)}
+const cachM=m=>m>=1000?so(m/1000,m%1000?1:0)+' km':Math.round(m)+' m',hon=(d)=>{const r=Math.round(d);return r>0?`cao hơn nhà ${r} m`:r<0?`thấp hơn nhà ${-r} m`:'ngang nhà'},tru=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const capZ=R=>R<=1000?14:R<=2000?13:12;
+/* d âm là phía toạ, d dương là phía hướng */
+async function matCat(c,h,R){const n=60,z=capZ(R);return Promise.all(Array.from({length:2*n+1},async(_,i)=>{const d=(i-n)/n*R,p=d?dich(c[0],c[1],d<0?h+180:h,Math.abs(d)):c;return{d,e:await layCao(p[0],p[1],z)}}))}
+let lanDat=0;
+function theDat(){if(!map)return;if(datDiem==='cao'){thoiDiem();return}if(anhG){bao('Ảnh chụp không có toạ độ thật nên không đọc được thế đất.');return}
+  hop('Thế đất 地勢',`<div class="hang" id="dR">${[500,1000,2000,5000].map(r=>`<button class="nut ${S.bd.rd===r?'bat':'phu'}" data-r="${r}" aria-pressed="${S.bd.rd===r}">${cachM(r)}</button>`).join('')}</div><div id="dVe"><p>Đang đọc địa hình…</p></div><button class="nut" id="dCham">Chạm bản đồ để xem cao độ</button>`);
+  $('dlN').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.bd.rd=+b.dataset.r;luu();theDat()});
+  $('dCham').onclick=()=>{dl.close();if(datDiem)thoiDiem();datDiem='cao';$('bThe').classList.add('bat');$('mTin').textContent='Chạm chỗ cần xem cao độ. Bấm Thế đất lần nữa để thôi.'};
+  const lan=++lanDat,c=tamBD(),h=huongThat(),R=S.bd.rd;matCat(c,h,R).then(ds=>{if(lan===lanDat&&$('dVe'))veDat(ds,R)}).catch(()=>{if(lan===lanDat&&$('dVe'))$('dVe').innerHTML='<p>Không tải được dữ liệu địa hình. Thầy kiểm tra mạng rồi mở lại.</p>'})}
+function veDat(ds,R){const o=$('dVe'),n=(ds.length-1)/2,e0=ds[n].e,E=ds.map(q=>q.e),lo=Math.min(...E),hi=Math.max(...E),d=docBD(),t=r1(d+180);
+  const nhat=(a,f)=>a.reduce((x,y)=>f(y.e,x.e)?y:x),sau=ds.slice(0,n).reverse(),truoc=ds.slice(n+1),lon=(a,b)=>a>b,be=(a,b)=>a<b,oE=q=>`<b>${tru(Math.round(q.e-e0))} m</b><br><small>cách ${cachM(Math.round(Math.abs(q.d)/10)*10)}</small>`;
+  const W=Math.max(260,o.clientWidth),H=216,L=38,P=10,T=24,B=40,w=W-L-P,g=H-T-B,giua=(lo+hi)/2,sp=Math.max(30,(hi-lo)*1.15),b0=Math.max(0,Math.min(giua-sp/2,lo-sp*.05)),b1=b0+sp*1.05,x=v=>L+(v+R)/(2*R)*w,y=v=>T+(b1-v)/(b1-b0)*g;
+  const bu=[5,10,20,50,100,200,500,1000].find(s=>sp/s<=4)||2000,vach=[];for(let v=Math.ceil(b0/bu)*bu;v<=b1;v+=bu)vach.push(v);
+  const net=ds.map((q,i)=>(i?'L':'M')+x(q.d).toFixed(1)+' '+y(q.e).toFixed(1)).join(''),ph=(g/(b1-b0))/(w/(2*R)),S1=s=>s.ten+' '+s.han;
+  o.innerHTML=`<p id="dDoc">Rê ngón tay trên hình để đọc từng chỗ.</p><svg id="dSvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Mặt cắt thế đất từ phía toạ qua nhà tới phía hướng">
+   ${vach.map(v=>`<path d="M${L} ${y(v).toFixed(1)}H${W-P}" class="vl"/><text x="${L-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}<text x="2" y="13">mét</text>
+   <path d="${net}L${x(R)} ${T+g}L${x(-R)} ${T+g}Z" class="dt"/><path d="${net}" class="dn"/>
+   <path d="M${x(0)} ${T-4}V${T+g}" class="nh"/><circle cx="${x(0)}" cy="${y(e0).toFixed(1)}" r="5" class="nc"/><text x="${x(0)}" y="14" text-anchor="middle" class="dm">Nhà, cao ${Math.round(e0)} m</text>
+   ${[-R,-R/2,0,R/2,R].map((v,i)=>`<text x="${x(v)}" y="${T+g+15}" text-anchor="${i===0?'start':i===4?'end':'middle'}">${v?cachM(Math.abs(v)):'0'}</text>`).join('')}
+   <text x="${L}" y="${H-5}" class="dm">◂ Toạ 坐 ${S1(docSon(t))}</text><text x="${W-P}" y="${H-5}" text-anchor="end" class="dm">Hướng 向 ${S1(docSon(d))} ▸</text>
+   <g id="dRe" visibility="hidden"><path d="M0 ${T}V${T+g}" class="rv"/><circle r="5" class="rc"/></g><rect x="${L}" y="0" width="${w}" height="${T+g}" fill="transparent"/></svg>
+   <table><tr><th>So với nhà</th><th>Cao nhất</th><th>Thấp nhất</th></tr><tr><th>Phía sau, toạ</th><td>${oE(nhat(sau,lon))}</td><td>${oE(nhat(sau,be))}</td></tr><tr><th>Phía trước, hướng</th><td>${oE(nhat(truoc,lon))}</td><td>${oE(nhat(truoc,be))}</td></tr></table>
+   <p class="nho">${hi-lo<10?'Vùng này gần như bằng phẳng, chênh lệch nằm trong sai số của dữ liệu. ':''}Chiều cao trong hình vẽ phóng ${ph>=10?Math.round(ph):so(ph)} lần. Dữ liệu địa hình có thể lệch nhiều mét, không thấy nhà cửa hay chênh lệch nhỏ quanh nhà. Nguồn: Mapzen/AWS.</p>`;
+  const v=$('dSvg'),re=$('dRe');v.onpointermove=v.onpointerdown=ev=>{const r=v.getBoundingClientRect(),q=ds[Math.max(0,Math.min(2*n,Math.round(((ev.clientX-r.left)*W/r.width-L)/w*2*n)))];re.setAttribute('visibility','visible');re.firstElementChild.setAttribute('transform',`translate(${x(q.d)} 0)`);re.lastElementChild.setAttribute('cx',x(q.d));re.lastElementChild.setAttribute('cy',y(q.e));$('dDoc').textContent=q.d?`${q.d<0?'Phía sau':'Phía trước'}, cách ${cachM(Math.abs(Math.round(q.d)))}: cao ${Math.round(q.e)} m, ${hon(q.e-e0)}`:`Tại nhà: cao ${Math.round(e0)} m`}}
+/* chạm bản đồ xem cao độ một chỗ */
+let cCao=null,lanCao=0;
+function boCao(){lanCao++;if(cCao){cCao.m.remove();cCao=null}}
+async function docCao(p){if(!cCao){const e=document.createElement('div');e.className='diem cao';cCao={m:new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-9]}).setLngLat(p).addTo(map)}}cCao.p=p;cCao.m.setLngLat(p);const lan=++lanCao,e=cCao.m.getElement(),c=tamBD(),b=r1(phuongVi(c,p)-doTu()),m=khoangCach(c,p),dau=`${nhanSon(b)} ${so(b)}°, cách ${m>=1000?so(m/1000,1)+' km':Math.round(m)+' m'}`;e.textContent=dau+' · đang đọc…';
+  try{const z=capZ(m),[a,n]=await Promise.all([layCao(p[0],p[1],z),layCao(c[0],c[1],z)]);if(lan!==lanCao||!cCao)return;e.innerHTML=`${dau}<br>Cao ${Math.round(a)} m, ${hon(a-n)}`}catch(_){if(lan===lanCao)e.textContent=dau+' · chưa đọc được cao độ'}}
+$('bThe').onclick=theDat;
+
+{const mo2=new MutationObserver(()=>{const c=document.body.classList.contains('tran');apTran();if(c!==document.body.classList.contains('tran')&&map){map.resize();lePad();if(san&&dangGG())apGG()}});for(const i of['dA','bdLoi'])mo2.observe($(i),{attributes:true,attributeFilter:['hidden']})}
+/* tự lên bản mới: mở phần mềm hoặc quay lại sau khi rời đi thì hỏi số bản trên trang, khác thì tải lại đúng thẻ đang xem */
+{let hoi=0;const xem=async()=>{if(!/^http/.test(location.protocol)||document.hidden||Date.now()-hoi<6e4)return;hoi=Date.now();try{const r=await fetch('ban.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const b=(await r.text()).trim();if(!/^\d\d\.\d\d\.\d{4}-\d+$/.test(b)||b===BAN||location.search==='?v='+b||dl.open||!$('dA').hidden||anhG||!laMau||chupE)return;luuNgay();location.replace(location.pathname+'?v='+b)}catch(_){}};document.addEventListener('visibilitychange',xem);addEventListener('pageshow',xem);setTimeout(xem,300)}
+self.__lb={S,dat,mui(){const c=tamBD(),q=map.project(dich(c[0],c[1],huongThat(),banKinh()*1.14)),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},tam(){const q=map.project(tamBD()),r=map.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top]},get map(){return map},docBD,get Hdang(){return hNg(S.ng)},batCB};
+doiMat();/* tải lại trang (tự lên bản mới, iPhone dọn bộ nhớ) thì mở đúng thẻ đang dùng */
+mo((()=>{if(/^#do/.test(location.hash))return'BD';try{const m=(sessionStorage.getItem('mp-the')||'').match(/^(LB|BD|MB|LU)(\d+)$/);if(m&&Date.now()-m[2]<18e5)return m[1]}catch(e){}return'LB'})());khoiDong=false;document.fonts.load("700 20px BC",'Ấ字A').then(()=>{if(tab==='LB')veLB();datNen()});
 }
 
 </script>
